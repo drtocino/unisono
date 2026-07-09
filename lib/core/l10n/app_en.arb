@@ -1,0 +1,18 @@
+{
+  "appTitle": "Unisono",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "libraryTab": "Library",
+  "@libraryTab": {
+    "description": "Tab for personal library"
+  },
+  "groupsTab": "Groups",
+  "@groupsTab": {
+    "description": "Tab for groups and collaboration"
+  },
+  "settingsTab": "Settings",
+  "@settingsTab": {
+    "description": "Tab for application settings"
+  }
+}

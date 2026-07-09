@@ -12,12 +12,12 @@
 
 **Purpose**: Project initialization, core dependency configuration, and base framework setup.
 
-- [ ] T001 Create core directory structure for Clean/Hexagonal architecture under `lib/` and `test/`
-- [ ] T002 Configure `pubspec.yaml` with core dependencies (drift, sqflite, flutter_bloc, get_it, injectable, verovio_flutter, path_provider, fpdart, dio, supabase_flutter)
-- [ ] T003 [P] Configure code generation tools and options in `build.yaml`
-- [ ] T004 [P] Configure strict static analysis and formatting rules in `analysis_options.yaml`
-- [ ] T005 [P] Implement MuseScore 4-inspired base color scheme and ThemeData in `lib/app/theme/unisono_theme.dart`
-- [ ] T006 [P] Configure application localization support and define standard strings in `lib/core/l10n/app_en.arb`
+- [x] T001 Create core directory structure for Clean/Hexagonal architecture under `lib/` and `test/`
+- [x] T002 Configure `pubspec.yaml` with core dependencies (drift, sqflite, flutter_bloc, get_it, injectable, verovio_flutter, path_provider, fpdart, dio, supabase_flutter)
+- [x] T003 [P] Configure code generation tools and options in `build.yaml`
+- [x] T004 [P] Configure strict static analysis and formatting rules in `analysis_options.yaml`
+- [x] T005 [P] Implement MuseScore 4-inspired base color scheme and ThemeData in `lib/app/theme/unisono_theme.dart`
+- [x] T006 [P] Configure application localization support and define standard strings in `lib/core/l10n/app_en.arb`
 
 ---
 
@@ -27,14 +27,14 @@
 
 **⚠️ CRITICAL**: These components must be complete and tested before any user story implementation begins.
 
-- [ ] T007 Implement the core SQLite Drift database schema definition in `lib/core/storage/unisono_database.dart` (tables: users, songs, song_formats, annotations, groups, group_members, playlists, playlist_items, outbox_entries, conflicts, sync_checkpoints)
-- [ ] T008 [P] Implement base database adapter and transaction helper in `lib/core/storage/database_adapter.dart`
-- [ ] T009 [P] Create domain authentication failure definitions and AuthPort in `lib/core/auth/ports/auth_port.dart`
-- [ ] T010 Implement the Supabase authentication adapter in `lib/core/auth/adapters/supabase_auth_adapter.dart`
-- [ ] T011 Create domain SyncPort interface in `lib/core/sync/ports/sync_port.dart`
-- [ ] T012 Implement base HLC (Hybrid Logical Clock) generation and ordering logic in `lib/core/sync/models/hlc.dart`
-- [ ] T013 Create Dependency Injection (DI) Composition Root configuration in `lib/app/injection.dart`
-- [ ] T014 Implement central application routing and navigation logic in `lib/app/router.dart`
+- [x] T007 Implement the core SQLite Drift database schema definition in `lib/core/storage/unisono_database.dart` (tables: users, songs, song_formats, annotations, groups, group_members, playlists, playlist_items, outbox_entries, conflicts, sync_checkpoints)
+- [x] T008 [P] Implement base database adapter and transaction helper in `lib/core/storage/database_adapter.dart`
+- [x] T009 [P] Create domain authentication failure definitions and AuthPort in `lib/core/auth/ports/auth_port.dart`
+- [x] T010 Implement the Supabase authentication adapter in `lib/core/auth/adapters/supabase_auth_adapter.dart`
+- [x] T011 Create domain SyncPort interface in `lib/core/sync/ports/sync_port.dart`
+- [x] T012 Implement base HLC (Hybrid Logical Clock) generation and ordering logic in `lib/core/sync/models/hlc.dart`
+- [x] T013 Create Dependency Injection (DI) Composition Root configuration in `lib/app/injection.dart`
+- [x] T014 Implement central application routing and navigation logic in `lib/app/router.dart`
 
 **Checkpoint**: Foundation ready - local-first storage and core adapters are testable.
 
@@ -47,19 +47,21 @@
 **Independent Test**: VS-01 in `quickstart.md` (airplane mode, cold-start, add song, view song, search song, verify no network hit).
 
 ### Tests for User Story 1 (TDD)
-- [ ] T015 [P] [US1] Implement unit test for CreateSong and SearchSongs use cases in `test/unit/features/songbook/domain/usecases_test.dart`
-- [ ] T016 [P] [US1] Implement repository implementation contract tests in `test/unit/features/songbook/data/song_repository_impl_test.dart` (mocking the local and remote data sources)
-- [ ] T017 [US1] Implement integration test validating offline library persistence and query in `test/integration/personal_library_persistence_test.dart`
+- [x] T015 [P] [US1] Implement unit test for CreateSong and SearchSongs use cases in `test/unit/features/songbook/domain/usecases_test.dart`
+- [x] T016 [P] [US1] Implement repository implementation contract tests in `test/unit/features/songbook/data/song_repository_impl_test.dart` (mocking the local and remote data sources)
+- [x] T017 [US1] Implement integration test validating offline library persistence and query in `test/integration/personal_library_persistence_test.dart`
 
 ### Implementation for User Story 1
-- [ ] T018 [P] [US1] Create Song, SongFormat, and PersonalCollection domain entities in `lib/features/songbook/domain/entities/`
-- [ ] T019 [P] [US1] Define SongRepository interface in `lib/features/songbook/domain/repositories/song_repository.dart`
-- [ ] T020 [P] [US1] Implement CreateSong, SearchSongs, and UpdateCollection use cases in `lib/features/songbook/domain/usecases/`
-- [ ] T021 [US1] Create database DAOs (SongDao, CollectionDao) for local storage operations in `lib/features/songbook/data/datasources/song_local_data_source.dart`
-- [ ] T022 [US1] Implement SongRepositoryImpl in `lib/features/songbook/data/repositories/song_repository_impl.dart`
-- [ ] T023 [US1] Implement SongbookBloc and SongbookEvents for library management in `lib/features/songbook/presentation/bloc/songbook_bloc.dart`
-- [ ] T024 [US1] Design LibraryPage UI with search bar and collection filter chips in `lib/features/songbook/presentation/pages/library_page.dart`
-- [ ] T025 [US1] Create SongDetailPage UI for viewing personal songs in `lib/features/songbook/presentation/pages/song_detail_page.dart`
+- [x] T018 [P] [US1] Create Song, SongFormat, and PersonalCollection domain entities in `lib/features/songbook/domain/entities/`
+- [x] T019 [P] [US1] Define SongRepository interface in `lib/features/songbook/domain/repositories/song_repository.dart`
+- [x] T020 [P] [US1] Implement CreateSong, SearchSongs, and UpdateCollection use cases in `lib/features/songbook/domain/usecases/`
+- [x] T021 [US1] Create database DAOs (SongDao, CollectionDao) for local storage operations in `lib/features/songbook/data/datasources/song_local_data_source.dart`
+- [x] T022 [US1] Implement SongRepositoryImpl in `lib/features/songbook/data/repositories/song_repository_impl.dart`
+- [x] T023 [US1] Implement SongbookBloc and SongbookEvents for library management in `lib/features/songbook/presentation/bloc/songbook_bloc.dart`
+- [x] T024 [US1] Design LibraryPage UI with search bar and collection filter chips in `lib/features/songbook/presentation/pages/library_page.dart`
+- [x] T025 [US1] Create SongDetailPage UI for viewing personal songs in `lib/features/songbook/presentation/pages/song_detail_page.dart`
+- [x] T026 [US1] Integrate SongbookBloc with LibraryPage to display current library state
+- [x] T027 [US1] Implement CreateSong flow (UI -> Bloc -> Domain) with offline caching
 
 **Checkpoint**: Personal song creation and retrieval work completely offline.
 

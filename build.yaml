@@ -1,0 +1,10 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          generate_connect_constructor: true
+          # other drift options if needed
+      injectable_generator:injectable_builder:
+        options:
+          auto_register: true
