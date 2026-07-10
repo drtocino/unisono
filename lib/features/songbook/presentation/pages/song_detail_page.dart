@@ -12,7 +12,14 @@ class SongDetailPage extends StatelessWidget {
         title: const Text('Song Viewer'),
       ),
       body: Center(
-        child: Text('Viewing song: $songId\n(Verovio viewer integration goes here)'),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('Viewing song: $songId'),
+            const SizedBox(height: 16),
+            const Text('(Song rendering engine will be integrated in Phase 4)'),
+          ],
+        ),
       ),
     );
   }

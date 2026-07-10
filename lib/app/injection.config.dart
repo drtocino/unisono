@@ -18,6 +18,12 @@ import '../core/auth/adapters/supabase_auth_adapter.dart' as _i915;
 import '../core/auth/ports/auth_port.dart' as _i230;
 import '../core/storage/database_adapter.dart' as _i313;
 import '../core/storage/unisono_database.dart' as _i468;
+import '../features/chord_chart/data/engines/chord_mark_parser.dart' as _i1067;
+import '../features/chord_chart/data/engines/chord_transposer.dart' as _i411;
+import '../features/chord_chart/domain/usecases/parse_chord_mark.dart' as _i790;
+import '../features/chord_chart/domain/usecases/transpose_chart.dart' as _i155;
+import '../features/chord_chart/presentation/bloc/chord_chart_bloc.dart'
+    as _i671;
 import '../features/songbook/data/datasources/drift_song_local_data_source.dart'
     as _i605;
 import '../features/songbook/data/datasources/song_local_data_source.dart'
@@ -28,7 +34,9 @@ import '../features/songbook/data/repositories/song_repository_impl.dart'
     as _i1030;
 import '../features/songbook/domain/repositories/song_repository.dart'
     as _i1028;
+import '../features/songbook/domain/usecases/create_collection.dart' as _i697;
 import '../features/songbook/domain/usecases/create_song.dart' as _i937;
+import '../features/songbook/domain/usecases/get_collections.dart' as _i1041;
 import '../features/songbook/domain/usecases/search_songs.dart' as _i59;
 import '../features/songbook/presentation/bloc/songbook_bloc.dart' as _i514;
 import 'modules/core_module.dart' as _i134;
@@ -41,14 +49,22 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final coreModule = _$CoreModule();
+    gh.factory<_i1067.ChordMarkParser>(() => _i1067.ChordMarkParser());
+    gh.factory<_i411.ChordTransposer>(() => _i411.ChordTransposer());
     gh.lazySingleton<_i454.SupabaseClient>(() => coreModule.supabaseClient);
     gh.lazySingleton<_i468.UnisonoDatabase>(() => coreModule.database);
     gh.lazySingleton<_i706.Uuid>(() => coreModule.uuid);
     gh.lazySingleton<_i844.SongRemoteDataSource>(
       () => _i844.SongRemoteDataSourceImpl(),
     );
+    gh.factory<_i155.TransposeChart>(
+      () => _i155.TransposeChart(gh<_i411.ChordTransposer>()),
+    );
     gh.lazySingleton<_i518.SongLocalDataSource>(
       () => _i605.DriftSongLocalDataSource(gh<_i468.UnisonoDatabase>()),
+    );
+    gh.factory<_i790.ParseChordMark>(
+      () => _i790.ParseChordMark(gh<_i1067.ChordMarkParser>()),
     );
     gh.factory<_i313.DatabaseAdapter>(
       () => _i313.DatabaseAdapter(gh<_i468.UnisonoDatabase>()),
@@ -63,8 +79,20 @@ extension GetItInjectableX on _i174.GetIt {
         uuid: gh<_i706.Uuid>(),
       ),
     );
+    gh.factory<_i671.ChordChartBloc>(
+      () => _i671.ChordChartBloc(
+        parseChordMark: gh<_i790.ParseChordMark>(),
+        transposeChart: gh<_i155.TransposeChart>(),
+      ),
+    );
+    gh.factory<_i697.CreateCollection>(
+      () => _i697.CreateCollection(gh<_i1028.SongRepository>()),
+    );
     gh.factory<_i937.CreateSong>(
       () => _i937.CreateSong(gh<_i1028.SongRepository>()),
+    );
+    gh.factory<_i1041.GetCollections>(
+      () => _i1041.GetCollections(gh<_i1028.SongRepository>()),
     );
     gh.factory<_i59.SearchSongs>(
       () => _i59.SearchSongs(gh<_i1028.SongRepository>()),
@@ -73,6 +101,8 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i514.SongbookBloc(
         createSong: gh<_i937.CreateSong>(),
         searchSongs: gh<_i59.SearchSongs>(),
+        getCollections: gh<_i1041.GetCollections>(),
+        createCollection: gh<_i697.CreateCollection>(),
       ),
     );
     return this;

@@ -29,14 +29,17 @@ void main() {
       // arrange
       const title = 'Test Song';
       const ownerId = 'user1';
+      const formatType = 'chord_chart';
       
       when(mockLocalDataSource.cacheSong(any)).thenAnswer((_) async => Future.value());
+      when(mockLocalDataSource.cacheSongFormat(any)).thenAnswer((_) async => Future.value());
       when(mockRemoteDataSource.createSong(any)).thenAnswer((_) async => Future.value());
 
       // act
       final result = await repository.createSong(
         title: title,
         ownerId: ownerId,
+        formatType: formatType,
       );
 
       // assert
@@ -45,6 +48,8 @@ void main() {
       final songCaptured = verify(mockLocalDataSource.cacheSong(captureAny)).captured.single as Song;
       expect(songCaptured.title, title);
       expect(songCaptured.ownerId, ownerId);
+      
+      verify(mockLocalDataSource.cacheSongFormat(any));
       
       verify(mockRemoteDataSource.createSong(songCaptured));
     });

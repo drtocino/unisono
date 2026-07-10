@@ -8,6 +8,8 @@ import 'dart:async' as _i3;
 import 'package:fpdart/fpdart.dart' as _i4;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mockito/src/dummies.dart' as _i5;
+import 'package:unisono/features/songbook/domain/entities/personal_collection.dart'
+    as _i7;
 import 'package:unisono/features/songbook/domain/entities/song.dart' as _i6;
 import 'package:unisono/features/songbook/domain/repositories/song_repository.dart'
     as _i2;
@@ -40,12 +42,16 @@ class MockSongRepository extends _i1.Mock implements _i2.SongRepository {
     required String? title,
     String? artist,
     required String? ownerId,
+    required String? formatType,
+    String? content,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#createSong, [], {
               #title: title,
               #artist: artist,
               #ownerId: ownerId,
+              #formatType: formatType,
+              #content: content,
             }),
             returnValue: _i3.Future<_i4.Either<String, String>>.value(
               _i5.dummyValue<_i4.Either<String, String>>(
@@ -54,6 +60,8 @@ class MockSongRepository extends _i1.Mock implements _i2.SongRepository {
                   #title: title,
                   #artist: artist,
                   #ownerId: ownerId,
+                  #formatType: formatType,
+                  #content: content,
                 }),
               ),
             ),
@@ -72,6 +80,45 @@ class MockSongRepository extends _i1.Mock implements _i2.SongRepository {
             ),
           )
           as _i3.Future<_i4.Either<String, List<_i6.Song>>>);
+
+  @override
+  _i3.Future<_i4.Either<String, String>> createCollection({
+    required String? name,
+    required String? ownerId,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#createCollection, [], {
+              #name: name,
+              #ownerId: ownerId,
+            }),
+            returnValue: _i3.Future<_i4.Either<String, String>>.value(
+              _i5.dummyValue<_i4.Either<String, String>>(
+                this,
+                Invocation.method(#createCollection, [], {
+                  #name: name,
+                  #ownerId: ownerId,
+                }),
+              ),
+            ),
+          )
+          as _i3.Future<_i4.Either<String, String>>);
+
+  @override
+  _i3.Future<_i4.Either<String, List<_i7.PersonalCollection>>> getCollections(
+    String? userId,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#getCollections, [userId]),
+            returnValue:
+                _i3.Future<
+                  _i4.Either<String, List<_i7.PersonalCollection>>
+                >.value(
+                  _i5.dummyValue<
+                    _i4.Either<String, List<_i7.PersonalCollection>>
+                  >(this, Invocation.method(#getCollections, [userId])),
+                ),
+          )
+          as _i3.Future<_i4.Either<String, List<_i7.PersonalCollection>>>);
 
   @override
   _i3.Future<_i4.Either<String, void>> updateCollection({

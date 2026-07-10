@@ -29,15 +29,17 @@ void main() {
       const title = 'Amazing Grace';
       const artist = 'John Newton';
       const ownerId = 'user_123';
+      const formatType = 'chord_chart';
       
       when(mockSongRepository.createSong(
         title: title, 
         artist: artist, 
         ownerId: ownerId,
+        formatType: formatType,
       )).thenAnswer((_) async => const Right('song_123'));
 
       // act
-      final result = await createSong(title: title, artist: artist, ownerId: ownerId);
+      final result = await createSong(title: title, artist: artist, ownerId: ownerId, formatType: formatType);
 
       // assert
       expect(result.isRight(), isTrue);
@@ -49,6 +51,7 @@ void main() {
         title: title, 
         artist: artist, 
         ownerId: ownerId,
+        formatType: formatType,
       ));
       verifyNoMoreInteractions(mockSongRepository);
     });

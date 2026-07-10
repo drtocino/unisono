@@ -14,6 +14,7 @@ class _CreateSongPageState extends State<CreateSongPage> {
   final _titleController = TextEditingController();
   final _artistController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  String _selectedFormat = 'chord_chart';
 
   @override
   void dispose() {
@@ -28,6 +29,7 @@ class _CreateSongPageState extends State<CreateSongPage> {
         SongbookEvent.createSong(
           _titleController.text.trim(),
           _artistController.text.trim().isEmpty ? null : _artistController.text.trim(),
+          _selectedFormat,
         ),
       );
       context.pop();
@@ -53,6 +55,23 @@ class _CreateSongPageState extends State<CreateSongPage> {
               TextFormField(
                 controller: _artistController,
                 decoration: const InputDecoration(labelText: 'Artist (Optional)'),
+              ),
+              const SizedBox(height: 16),
+              DropdownButtonFormField<String>(
+                value: _selectedFormat,
+                decoration: const InputDecoration(labelText: 'Format'),
+                items: const [
+                  DropdownMenuItem(value: 'chord_chart', child: Text('Chord Chart')),
+                  DropdownMenuItem(value: 'lyrics', child: Text('Lyric Sheet')),
+                  DropdownMenuItem(value: 'sheet_music', child: Text('Sheet Music')),
+                ],
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() {
+                      _selectedFormat = value;
+                    });
+                  }
+                },
               ),
               const SizedBox(height: 32),
               ElevatedButton(

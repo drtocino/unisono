@@ -30,6 +30,44 @@ class _LibraryPageState extends State<LibraryPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Library'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.create_new_folder),
+            tooltip: 'New Collection',
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (dialogContext) {
+                  final controller = TextEditingController();
+                  return AlertDialog(
+                    title: const Text('New Collection'),
+                    content: TextField(
+                      controller: controller,
+                      decoration: const InputDecoration(hintText: 'Collection Name'),
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(dialogContext),
+                        child: const Text('Cancel'),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          if (controller.text.trim().isNotEmpty) {
+                            context.read<SongbookBloc>().add(
+                              SongbookEvent.createCollection(controller.text.trim())
+                            );
+                            Navigator.pop(dialogContext);
+                          }
+                        },
+                        child: const Text('Create'),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+          ),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(60.0),
           child: Padding(
@@ -57,22 +95,68 @@ class _LibraryPageState extends State<LibraryPage> {
           return state.when(
             initial: () => const Center(child: Text('Start searching...')),
             loading: () => const Center(child: CircularProgressIndicator()),
-            loaded: (songs) {
-              if (songs.isEmpty) {
-                return const Center(child: Text('No songs found.'));
-              }
-              return ListView.builder(
-                itemCount: songs.length,
-                itemBuilder: (context, index) {
-                  final song = songs[index];
-                  return ListTile(
-                    title: Text(song.title),
-                    subtitle: Text(song.artist ?? 'Unknown Artist'),
-                    onTap: () {
-                      context.push('/song/${song.id}');
-                    },
-                  );
-                },
+            loaded: (songs, collections, selectedCollectionId) {
+              final filteredSongs = selectedCollectionId == null
+                  ? songs
+                  : songs.where((s) {
+                      final collection = collections.firstWhere((c) => c.id == selectedCollectionId);
+                      return collection.songIds.contains(s.id);
+                    }).toList();
+                    
+              return Column(
+                children: [
+                  if (collections.isNotEmpty)
+                    SizedBox(
+                      height: 50,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        itemCount: collections.length + 1,
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            return Padding(
+                              padding: const EdgeInsets.all(4.0),
+                              child: FilterChip(
+                                label: const Text('All Songs'),
+                                selected: selectedCollectionId == null,
+                                onSelected: (_) {
+                                  context.read<SongbookBloc>().add(const SongbookEvent.selectCollection(null));
+                                },
+                              ),
+                            );
+                          }
+                          final collection = collections[index - 1];
+                          return Padding(
+                            padding: const EdgeInsets.all(4.0),
+                            child: FilterChip(
+                              label: Text(collection.name),
+                              selected: selectedCollectionId == collection.id,
+                              onSelected: (_) {
+                                context.read<SongbookBloc>().add(SongbookEvent.selectCollection(collection.id));
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  Expanded(
+                    child: filteredSongs.isEmpty
+                        ? const Center(child: Text('No songs found.'))
+                        : ListView.builder(
+                            itemCount: filteredSongs.length,
+                            itemBuilder: (context, index) {
+                              final song = filteredSongs[index];
+                              return ListTile(
+                                title: Text(song.title),
+                                subtitle: Text(song.artist ?? 'Unknown Artist'),
+                                onTap: () {
+                                  context.push('/song/${song.id}');
+                                },
+                              );
+                            },
+                          ),
+                  ),
+                ],
               );
             },
             error: (message) => Center(child: Text('Error: $message')),

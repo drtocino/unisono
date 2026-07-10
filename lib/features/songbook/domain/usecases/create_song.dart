@@ -12,11 +12,13 @@ class CreateSong {
     required String title,
     String? artist,
     required String ownerId,
+    required String formatType,
   }) async {
     return repository.createSong(
       title: title,
       artist: artist,
       ownerId: ownerId,
+      formatType: formatType,
     );
   }
 }

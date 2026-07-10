@@ -74,19 +74,19 @@
 **Independent Test**: VS-02 in `quickstart.md` (load large chord chart, transpose Bb, verify correct enharmonic letters and chord-lyric alignment).
 
 ### Tests for User Story 2 (TDD)
-- [ ] T026 [P] [US2] Implement unit tests for ChordMark parser and AST node alignment in `test/unit/features/chord_chart/chord_mark_parser_test.dart`
-- [ ] T027 [P] [US2] Implement unit tests for chord parser and transposer in `test/unit/features/chord_chart/chord_transposer_test.dart`
-- [ ] T028 [US2] Implement Golden tests for chord chart rendering in `test/widget/features/chord_chart/chord_chart_renderer_test.dart`
+- [x] T026 [P] [US2] Implement unit tests for ChordMark parser and AST node alignment in `test/unit/features/chord_chart/chord_mark_parser_test.dart`
+- [x] T027 [P] [US2] Implement unit tests for chord parser and transposer in `test/unit/features/chord_chart/chord_transposer_test.dart`
+- [x] T028 [US2] Implement Golden tests for chord chart rendering in `test/widget/features/chord_chart/chord_chart_renderer_test.dart`
 
 ### Implementation for User Story 2
-- [ ] T029 [P] [US2] Create ChordChart, ChordPosition, and Section domain entities in `lib/features/chord_chart/domain/entities/`
-- [ ] T030 [P] [US2] Implement TransposeChart and ParseChordMark use cases in `lib/features/chord_chart/domain/usecases/`
-- [ ] T031 [US2] Implement ChordMark Dart parsing engine in `lib/features/chord_chart/data/engines/chord_mark_parser.dart`
-- [ ] T032 [US2] Implement ChordSymbol transposer logic in `lib/features/chord_chart/data/engines/chord_transposer.dart`
-- [ ] T033 [US2] Build custom interactive editor component with syllable selectors in `lib/features/chord_chart/presentation/widgets/chord_editor.dart`
-- [ ] T034 [US2] Design custom canvas-based painter to render chord symbols directly aligned over lyric syllables in `lib/features/chord_chart/presentation/widgets/chord_painter.dart`
-- [ ] T035 [US2] Implement ChordChartBloc to manage editor state and transpositions in `lib/features/chord_chart/presentation/bloc/chord_chart_bloc.dart`
-- [ ] T036 [US2] Create ChordChartEditorPage UI in `lib/features/chord_chart/presentation/pages/chord_chart_editor_page.dart`
+- [x] T029 [P] [US2] Create ChordChart, ChordPosition, and Section domain entities in `lib/features/chord_chart/domain/entities/`
+- [x] T030 [P] [US2] Implement TransposeChart and ParseChordMark use cases in `lib/features/chord_chart/domain/usecases/`
+- [x] T031 [US2] Implement ChordMark Dart parsing engine in `lib/features/chord_chart/data/engines/chord_mark_parser.dart`
+- [x] T032 [US2] Implement ChordSymbol transposer logic in `lib/features/chord_chart/data/engines/chord_transposer.dart`
+- [x] T033 [US2] Build custom interactive editor component with syllable selectors in `lib/features/chord_chart/presentation/widgets/chord_editor.dart`
+- [x] T034 [US2] Design custom canvas-based painter to render chord symbols directly aligned over lyric syllables in `lib/features/chord_chart/presentation/widgets/chord_painter.dart`
+- [x] T035 [US2] Implement ChordChartBloc to manage editor state and transpositions in `lib/features/chord_chart/presentation/bloc/chord_chart_bloc.dart`
+- [x] T036 [US2] Create ChordChartEditorPage UI in `lib/features/chord_chart/presentation/pages/chord_chart_editor_page.dart`
 
 **Checkpoint**: Chord charts can be edited, transposed, and rendered with custom painter offline.
 
@@ -336,3 +336,12 @@ Task: "Create Song, SongFormat, and PersonalCollection domain entities in lib/fe
 5. User Story 5 & 6 → Group collaboration containers and shared setlist arrangements.
 6. User Story 7 → Cloud synchronization and conflict merging.
 7. User Story 8 & 9 → Format linking and full OLED performance mode screen.
+
+---
+
+## Phase 13: Convergence
+
+- [x] T104 Add format selection (chord chart, lyrics, sheet music) and initial editor state to CreateSong flow per US1/AC1 (missing)
+- [x] T105 Implement Personal Collections UI (chips, organization) in LibraryPage per US1/AC4 (missing)
+- [x] T106 Implement local database logic for personal collections in SongRepositoryImpl per US1/AC4 (missing)
+- [x] T107 Implement song viewing/rendering capabilities in SongDetailPage per US1/AC2 (partial)

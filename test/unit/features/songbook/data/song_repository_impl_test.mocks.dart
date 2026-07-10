@@ -9,8 +9,12 @@ import 'package:mockito/mockito.dart' as _i1;
 import 'package:unisono/features/songbook/data/datasources/song_local_data_source.dart'
     as _i2;
 import 'package:unisono/features/songbook/data/datasources/song_remote_data_source.dart'
-    as _i5;
+    as _i7;
+import 'package:unisono/features/songbook/domain/entities/personal_collection.dart'
+    as _i6;
 import 'package:unisono/features/songbook/domain/entities/song.dart' as _i4;
+import 'package:unisono/features/songbook/domain/entities/song_format.dart'
+    as _i5;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -46,19 +50,47 @@ class MockSongLocalDataSource extends _i1.Mock
           as _i3.Future<void>);
 
   @override
+  _i3.Future<void> cacheSongFormat(_i5.SongFormat? format) =>
+      (super.noSuchMethod(
+            Invocation.method(#cacheSongFormat, [format]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
   _i3.Future<List<_i4.Song>> searchSongs(String? query) =>
       (super.noSuchMethod(
             Invocation.method(#searchSongs, [query]),
             returnValue: _i3.Future<List<_i4.Song>>.value(<_i4.Song>[]),
           )
           as _i3.Future<List<_i4.Song>>);
+
+  @override
+  _i3.Future<void> cacheCollection(_i6.PersonalCollection? collection) =>
+      (super.noSuchMethod(
+            Invocation.method(#cacheCollection, [collection]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
+  _i3.Future<List<_i6.PersonalCollection>> getCollections(String? userId) =>
+      (super.noSuchMethod(
+            Invocation.method(#getCollections, [userId]),
+            returnValue: _i3.Future<List<_i6.PersonalCollection>>.value(
+              <_i6.PersonalCollection>[],
+            ),
+          )
+          as _i3.Future<List<_i6.PersonalCollection>>);
 }
 
 /// A class which mocks [SongRemoteDataSource].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockSongRemoteDataSource extends _i1.Mock
-    implements _i5.SongRemoteDataSource {
+    implements _i7.SongRemoteDataSource {
   MockSongRemoteDataSource() {
     _i1.throwOnMissingStub(this);
   }

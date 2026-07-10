@@ -55,12 +55,14 @@ extension SongbookEventPatterns on SongbookEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _SearchSongs value)?  searchSongs,TResult Function( _CreateSong value)?  createSong,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _SearchSongs value)?  searchSongs,TResult Function( _CreateSong value)?  createSong,TResult Function( _CreateCollection value)?  createCollection,TResult Function( _SelectCollection value)?  selectCollection,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _SearchSongs() when searchSongs != null:
 return searchSongs(_that);case _CreateSong() when createSong != null:
-return createSong(_that);case _:
+return createSong(_that);case _CreateCollection() when createCollection != null:
+return createCollection(_that);case _SelectCollection() when selectCollection != null:
+return selectCollection(_that);case _:
   return orElse();
 
 }
@@ -78,12 +80,14 @@ return createSong(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _SearchSongs value)  searchSongs,required TResult Function( _CreateSong value)  createSong,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _SearchSongs value)  searchSongs,required TResult Function( _CreateSong value)  createSong,required TResult Function( _CreateCollection value)  createCollection,required TResult Function( _SelectCollection value)  selectCollection,}){
 final _that = this;
 switch (_that) {
 case _SearchSongs():
 return searchSongs(_that);case _CreateSong():
-return createSong(_that);case _:
+return createSong(_that);case _CreateCollection():
+return createCollection(_that);case _SelectCollection():
+return selectCollection(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -100,12 +104,14 @@ return createSong(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _SearchSongs value)?  searchSongs,TResult? Function( _CreateSong value)?  createSong,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _SearchSongs value)?  searchSongs,TResult? Function( _CreateSong value)?  createSong,TResult? Function( _CreateCollection value)?  createCollection,TResult? Function( _SelectCollection value)?  selectCollection,}){
 final _that = this;
 switch (_that) {
 case _SearchSongs() when searchSongs != null:
 return searchSongs(_that);case _CreateSong() when createSong != null:
-return createSong(_that);case _:
+return createSong(_that);case _CreateCollection() when createCollection != null:
+return createCollection(_that);case _SelectCollection() when selectCollection != null:
+return selectCollection(_that);case _:
   return null;
 
 }
@@ -122,11 +128,13 @@ return createSong(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String query)?  searchSongs,TResult Function( String title,  String? artist)?  createSong,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String query)?  searchSongs,TResult Function( String title,  String? artist,  String formatType)?  createSong,TResult Function( String name)?  createCollection,TResult Function( String? collectionId)?  selectCollection,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SearchSongs() when searchSongs != null:
 return searchSongs(_that.query);case _CreateSong() when createSong != null:
-return createSong(_that.title,_that.artist);case _:
+return createSong(_that.title,_that.artist,_that.formatType);case _CreateCollection() when createCollection != null:
+return createCollection(_that.name);case _SelectCollection() when selectCollection != null:
+return selectCollection(_that.collectionId);case _:
   return orElse();
 
 }
@@ -144,11 +152,13 @@ return createSong(_that.title,_that.artist);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String query)  searchSongs,required TResult Function( String title,  String? artist)  createSong,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String query)  searchSongs,required TResult Function( String title,  String? artist,  String formatType)  createSong,required TResult Function( String name)  createCollection,required TResult Function( String? collectionId)  selectCollection,}) {final _that = this;
 switch (_that) {
 case _SearchSongs():
 return searchSongs(_that.query);case _CreateSong():
-return createSong(_that.title,_that.artist);case _:
+return createSong(_that.title,_that.artist,_that.formatType);case _CreateCollection():
+return createCollection(_that.name);case _SelectCollection():
+return selectCollection(_that.collectionId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -165,11 +175,13 @@ return createSong(_that.title,_that.artist);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String query)?  searchSongs,TResult? Function( String title,  String? artist)?  createSong,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String query)?  searchSongs,TResult? Function( String title,  String? artist,  String formatType)?  createSong,TResult? Function( String name)?  createCollection,TResult? Function( String? collectionId)?  selectCollection,}) {final _that = this;
 switch (_that) {
 case _SearchSongs() when searchSongs != null:
 return searchSongs(_that.query);case _CreateSong() when createSong != null:
-return createSong(_that.title,_that.artist);case _:
+return createSong(_that.title,_that.artist,_that.formatType);case _CreateCollection() when createCollection != null:
+return createCollection(_that.name);case _SelectCollection() when selectCollection != null:
+return selectCollection(_that.collectionId);case _:
   return null;
 
 }
@@ -247,11 +259,12 @@ as String,
 
 
 class _CreateSong implements SongbookEvent {
-  const _CreateSong(this.title, this.artist);
+  const _CreateSong(this.title, this.artist, this.formatType);
   
 
  final  String title;
  final  String? artist;
+ final  String formatType;
 
 /// Create a copy of SongbookEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -263,16 +276,16 @@ _$CreateSongCopyWith<_CreateSong> get copyWith => __$CreateSongCopyWithImpl<_Cre
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateSong&&(identical(other.title, title) || other.title == title)&&(identical(other.artist, artist) || other.artist == artist));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateSong&&(identical(other.title, title) || other.title == title)&&(identical(other.artist, artist) || other.artist == artist)&&(identical(other.formatType, formatType) || other.formatType == formatType));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,title,artist);
+int get hashCode => Object.hash(runtimeType,title,artist,formatType);
 
 @override
 String toString() {
-  return 'SongbookEvent.createSong(title: $title, artist: $artist)';
+  return 'SongbookEvent.createSong(title: $title, artist: $artist, formatType: $formatType)';
 }
 
 
@@ -283,7 +296,7 @@ abstract mixin class _$CreateSongCopyWith<$Res> implements $SongbookEventCopyWit
   factory _$CreateSongCopyWith(_CreateSong value, $Res Function(_CreateSong) _then) = __$CreateSongCopyWithImpl;
 @useResult
 $Res call({
- String title, String? artist
+ String title, String? artist, String formatType
 });
 
 
@@ -300,10 +313,143 @@ class __$CreateSongCopyWithImpl<$Res>
 
 /// Create a copy of SongbookEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? title = null,Object? artist = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? title = null,Object? artist = freezed,Object? formatType = null,}) {
   return _then(_CreateSong(
 null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,freezed == artist ? _self.artist : artist // ignore: cast_nullable_to_non_nullable
+as String?,null == formatType ? _self.formatType : formatType // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _CreateCollection implements SongbookEvent {
+  const _CreateCollection(this.name);
+  
+
+ final  String name;
+
+/// Create a copy of SongbookEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CreateCollectionCopyWith<_CreateCollection> get copyWith => __$CreateCollectionCopyWithImpl<_CreateCollection>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateCollection&&(identical(other.name, name) || other.name == name));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,name);
+
+@override
+String toString() {
+  return 'SongbookEvent.createCollection(name: $name)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CreateCollectionCopyWith<$Res> implements $SongbookEventCopyWith<$Res> {
+  factory _$CreateCollectionCopyWith(_CreateCollection value, $Res Function(_CreateCollection) _then) = __$CreateCollectionCopyWithImpl;
+@useResult
+$Res call({
+ String name
+});
+
+
+
+
+}
+/// @nodoc
+class __$CreateCollectionCopyWithImpl<$Res>
+    implements _$CreateCollectionCopyWith<$Res> {
+  __$CreateCollectionCopyWithImpl(this._self, this._then);
+
+  final _CreateCollection _self;
+  final $Res Function(_CreateCollection) _then;
+
+/// Create a copy of SongbookEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? name = null,}) {
+  return _then(_CreateCollection(
+null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _SelectCollection implements SongbookEvent {
+  const _SelectCollection(this.collectionId);
+  
+
+ final  String? collectionId;
+
+/// Create a copy of SongbookEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SelectCollectionCopyWith<_SelectCollection> get copyWith => __$SelectCollectionCopyWithImpl<_SelectCollection>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SelectCollection&&(identical(other.collectionId, collectionId) || other.collectionId == collectionId));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,collectionId);
+
+@override
+String toString() {
+  return 'SongbookEvent.selectCollection(collectionId: $collectionId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SelectCollectionCopyWith<$Res> implements $SongbookEventCopyWith<$Res> {
+  factory _$SelectCollectionCopyWith(_SelectCollection value, $Res Function(_SelectCollection) _then) = __$SelectCollectionCopyWithImpl;
+@useResult
+$Res call({
+ String? collectionId
+});
+
+
+
+
+}
+/// @nodoc
+class __$SelectCollectionCopyWithImpl<$Res>
+    implements _$SelectCollectionCopyWith<$Res> {
+  __$SelectCollectionCopyWithImpl(this._self, this._then);
+
+  final _SelectCollection _self;
+  final $Res Function(_SelectCollection) _then;
+
+/// Create a copy of SongbookEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? collectionId = freezed,}) {
+  return _then(_SelectCollection(
+freezed == collectionId ? _self.collectionId : collectionId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -428,12 +574,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<Song> songs)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<Song> songs,  List<PersonalCollection> collections,  String? selectedCollectionId)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Loaded() when loaded != null:
-return loaded(_that.songs);case _Error() when error != null:
+return loaded(_that.songs,_that.collections,_that.selectedCollectionId);case _Error() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -452,12 +598,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<Song> songs)  loaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<Song> songs,  List<PersonalCollection> collections,  String? selectedCollectionId)  loaded,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
 return loading();case _Loaded():
-return loaded(_that.songs);case _Error():
+return loaded(_that.songs,_that.collections,_that.selectedCollectionId);case _Error():
 return error(_that.message);case _:
   throw StateError('Unexpected subclass');
 
@@ -475,12 +621,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<Song> songs)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<Song> songs,  List<PersonalCollection> collections,  String? selectedCollectionId)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Loaded() when loaded != null:
-return loaded(_that.songs);case _Error() when error != null:
+return loaded(_that.songs,_that.collections,_that.selectedCollectionId);case _Error() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -557,7 +703,7 @@ String toString() {
 
 
 class _Loaded implements SongbookState {
-  const _Loaded(final  List<Song> songs): _songs = songs;
+  const _Loaded({required final  List<Song> songs, final  List<PersonalCollection> collections = const [], this.selectedCollectionId}): _songs = songs,_collections = collections;
   
 
  final  List<Song> _songs;
@@ -567,6 +713,14 @@ class _Loaded implements SongbookState {
   return EqualUnmodifiableListView(_songs);
 }
 
+ final  List<PersonalCollection> _collections;
+@JsonKey() List<PersonalCollection> get collections {
+  if (_collections is EqualUnmodifiableListView) return _collections;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_collections);
+}
+
+ final  String? selectedCollectionId;
 
 /// Create a copy of SongbookState
 /// with the given fields replaced by the non-null parameter values.
@@ -578,16 +732,16 @@ _$LoadedCopyWith<_Loaded> get copyWith => __$LoadedCopyWithImpl<_Loaded>(this, _
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&const DeepCollectionEquality().equals(other._songs, _songs));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&const DeepCollectionEquality().equals(other._songs, _songs)&&const DeepCollectionEquality().equals(other._collections, _collections)&&(identical(other.selectedCollectionId, selectedCollectionId) || other.selectedCollectionId == selectedCollectionId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_songs));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_songs),const DeepCollectionEquality().hash(_collections),selectedCollectionId);
 
 @override
 String toString() {
-  return 'SongbookState.loaded(songs: $songs)';
+  return 'SongbookState.loaded(songs: $songs, collections: $collections, selectedCollectionId: $selectedCollectionId)';
 }
 
 
@@ -598,7 +752,7 @@ abstract mixin class _$LoadedCopyWith<$Res> implements $SongbookStateCopyWith<$R
   factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
 @useResult
 $Res call({
- List<Song> songs
+ List<Song> songs, List<PersonalCollection> collections, String? selectedCollectionId
 });
 
 
@@ -615,10 +769,12 @@ class __$LoadedCopyWithImpl<$Res>
 
 /// Create a copy of SongbookState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? songs = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? songs = null,Object? collections = null,Object? selectedCollectionId = freezed,}) {
   return _then(_Loaded(
-null == songs ? _self._songs : songs // ignore: cast_nullable_to_non_nullable
-as List<Song>,
+songs: null == songs ? _self._songs : songs // ignore: cast_nullable_to_non_nullable
+as List<Song>,collections: null == collections ? _self._collections : collections // ignore: cast_nullable_to_non_nullable
+as List<PersonalCollection>,selectedCollectionId: freezed == selectedCollectionId ? _self.selectedCollectionId : selectedCollectionId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
