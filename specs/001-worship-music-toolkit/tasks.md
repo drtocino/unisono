@@ -122,18 +122,18 @@
 **Independent Test**: Import a MusicXML/MEI score, view with correct pagination, annotate canvas, verify zoom/pan overlays.
 
 ### Tests for User Story 4 (TDD)
-- [ ] T046 [P] [US4] Implement unit tests for Verovio render adapter in `test/unit/features/sheet_music/verovio_adapter_test.dart` (mocking verovio_flutter FFI plugin API)
-- [ ] T047 [US4] Implement integration tests for importing documents via file pickers in `test/integration/sheet_music_import_test.dart`
+- [x] T046 [P] [US4] Implement unit tests for Verovio render adapter in `test/unit/features/sheet_music/verovio_adapter_test.dart` (mocking verovio_flutter FFI plugin API)
+- [x] T047 [US4] Implement integration tests for importing documents via file pickers in `test/integration/sheet_music_import_test.dart`
 
 ### Implementation for User Story 4
-- [ ] T048 [P] [US4] Create Annotation, AnnotationStroke, and SheetMusic domain entities in `lib/features/sheet_music/domain/entities/`
-- [ ] T049 [P] [US4] Define SheetMusicRenderPort and AnnotationRepository ports in `lib/features/sheet_music/domain/repositories/`
-- [ ] T050 [US4] Implement VerovioRenderAdapter using `verovio_flutter` v0.3.1 package in `lib/features/sheet_music/data/engines/verovio_render_adapter.dart`
-- [ ] T051 [US4] Implement AnnotationRepositoryImpl in `lib/features/sheet_music/data/repositories/annotation_repository_impl.dart`
-- [ ] T052 [US4] Build sheet music canvas component with gestures (pinch-to-zoom, pan) in `lib/features/sheet_music/presentation/widgets/sheet_music_canvas.dart`
-- [ ] T053 [US4] Design annotation overlay widget supporting text inputs and freehand sketches in `lib/features/sheet_music/presentation/widgets/annotation_overlay.dart`
-- [ ] T054 [US4] Implement SheetMusicBloc in `lib/features/sheet_music/presentation/bloc/sheet_music_bloc.dart`
-- [ ] T055 [US4] Create SheetMusicViewerPage UI in `lib/features/sheet_music/presentation/pages/sheet_music_viewer_page.dart`
+- [x] T048 [P] [US4] Create Annotation, AnnotationStroke, and SheetMusic domain entities in `lib/features/sheet_music/domain/entities/`
+- [x] T049 [P] [US4] Define SheetMusicRenderPort and AnnotationRepository ports in `lib/features/sheet_music/domain/repositories/`
+- [x] T050 [US4] Implement VerovioRenderAdapter using `verovio_flutter` v0.3.1 package in `lib/features/sheet_music/data/engines/verovio_render_adapter.dart`
+- [x] T051 [US4] Implement AnnotationRepositoryImpl in `lib/features/sheet_music/data/repositories/annotation_repository_impl.dart`
+- [x] T052 [US4] Build sheet music canvas component with gestures (pinch-to-zoom, pan) in `lib/features/sheet_music/presentation/widgets/sheet_music_canvas.dart`
+- [x] T053 [US4] Design annotation overlay widget supporting text inputs and freehand sketches in `lib/features/sheet_music/presentation/widgets/annotation_overlay.dart`
+- [x] T054 [US4] Implement SheetMusicBloc in `lib/features/sheet_music/presentation/bloc/sheet_music_bloc.dart`
+- [x] T055 [US4] Create SheetMusicViewerPage UI in `lib/features/sheet_music/presentation/pages/sheet_music_viewer_page.dart`
 
 **Checkpoint**: Sheet music renders via FFI engine with local personal overlays.
 

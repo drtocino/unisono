@@ -1,0 +1,9 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'sheet_music_event.freezed.dart';
+
+@freezed
+class SheetMusicEvent with _$SheetMusicEvent {
+  const factory SheetMusicEvent.loadFileContent(String sheetId, String rawData) = _LoadFileContent;
+  const factory SheetMusicEvent.changePage(int page) = _ChangePage;
+}
