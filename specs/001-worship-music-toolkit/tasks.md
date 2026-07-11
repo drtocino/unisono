@@ -99,17 +99,17 @@
 **Independent Test**: Create a lyric songbook, verify auto-save triggers on edits, verify repetition displays, scroll to sections.
 
 ### Tests for User Story 3 (TDD)
-- [ ] T037 [P] [US3] Implement unit tests for lyric parsing and repetition expansion in `test/unit/features/lyrics/lyric_parser_test.dart`
-- [ ] T038 [US3] Implement integration test validating auto-save triggers and database updates in `test/integration/lyric_auto_save_test.dart`
+- [x] T037 [P] [US3] Implement unit tests for lyric parsing and repetition expansion in `test/unit/features/lyrics/lyric_parser_test.dart`
+- [x] T038 [US3] Implement integration test validating auto-save triggers and database updates in `test/integration/lyric_auto_save_test.dart`
 
 ### Implementation for User Story 3
-- [ ] T039 [P] [US3] Create LyricSheet domain entity in `lib/features/lyrics/domain/entities/lyric_sheet.dart`
-- [ ] T040 [P] [US3] Implement ParseLyrics and AutoSaveLyrics use cases in `lib/features/lyrics/domain/usecases/`
-- [ ] T041 [US3] Implement lyric parser in `lib/features/lyrics/data/engines/lyric_parser.dart`
-- [ ] T042 [US3] Design editor field with auto-save callback hooks in `lib/features/lyrics/presentation/widgets/lyric_editor_field.dart`
-- [ ] T043 [US3] Create section navigation overlay widget for rapid jumping in `lib/features/lyrics/presentation/widgets/lyric_section_navigator.dart`
-- [ ] T044 [US3] Implement LyricBloc to handle document states and timer-based save events in `lib/features/lyrics/presentation/bloc/lyric_bloc.dart`
-- [ ] T045 [US3] Create LyricEditorPage UI in `lib/features/lyrics/presentation/pages/lyric_editor_page.dart`
+- [x] T039 [P] [US3] Create LyricSheet domain entity in `lib/features/lyrics/domain/entities/lyric_sheet.dart`
+- [x] T040 [P] [US3] Implement ParseLyrics and AutoSaveLyrics use cases in `lib/features/lyrics/domain/usecases/`
+- [x] T041 [US3] Implement lyric parser in `lib/features/lyrics/data/engines/lyric_parser.dart`
+- [x] T042 [US3] Design editor field with auto-save callback hooks in `lib/features/lyrics/presentation/widgets/lyric_editor_field.dart`
+- [x] T043 [US3] Create section navigation overlay widget for rapid jumping in `lib/features/lyrics/presentation/widgets/lyric_section_navigator.dart`
+- [x] T044 [US3] Implement LyricBloc to handle document states and timer-based save events in `lib/features/lyrics/presentation/bloc/lyric_bloc.dart`
+- [x] T045 [US3] Create LyricEditorPage UI in `lib/features/lyrics/presentation/pages/lyric_editor_page.dart`
 
 **Checkpoint**: Lyrics-only sheets auto-save and can be navigated by section.
 

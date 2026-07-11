@@ -24,6 +24,10 @@ import '../features/chord_chart/domain/usecases/parse_chord_mark.dart' as _i790;
 import '../features/chord_chart/domain/usecases/transpose_chart.dart' as _i155;
 import '../features/chord_chart/presentation/bloc/chord_chart_bloc.dart'
     as _i671;
+import '../features/lyrics/data/engines/lyric_parser.dart' as _i133;
+import '../features/lyrics/domain/usecases/auto_save_lyrics.dart' as _i618;
+import '../features/lyrics/domain/usecases/parse_lyrics.dart' as _i479;
+import '../features/lyrics/presentation/bloc/lyric_bloc.dart' as _i591;
 import '../features/songbook/data/datasources/drift_song_local_data_source.dart'
     as _i605;
 import '../features/songbook/data/datasources/song_local_data_source.dart'
@@ -51,6 +55,7 @@ extension GetItInjectableX on _i174.GetIt {
     final coreModule = _$CoreModule();
     gh.factory<_i1067.ChordMarkParser>(() => _i1067.ChordMarkParser());
     gh.factory<_i411.ChordTransposer>(() => _i411.ChordTransposer());
+    gh.factory<_i133.LyricParser>(() => _i133.LyricParser());
     gh.lazySingleton<_i454.SupabaseClient>(() => coreModule.supabaseClient);
     gh.lazySingleton<_i468.UnisonoDatabase>(() => coreModule.database);
     gh.lazySingleton<_i706.Uuid>(() => coreModule.uuid);
@@ -69,6 +74,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i313.DatabaseAdapter>(
       () => _i313.DatabaseAdapter(gh<_i468.UnisonoDatabase>()),
     );
+    gh.factory<_i479.ParseLyrics>(
+      () => _i479.ParseLyrics(gh<_i133.LyricParser>()),
+    );
     gh.factory<_i230.AuthPort>(
       () => _i915.SupabaseAuthAdapter(gh<_i454.SupabaseClient>()),
     );
@@ -84,6 +92,9 @@ extension GetItInjectableX on _i174.GetIt {
         parseChordMark: gh<_i790.ParseChordMark>(),
         transposeChart: gh<_i155.TransposeChart>(),
       ),
+    );
+    gh.factory<_i618.AutoSaveLyrics>(
+      () => _i618.AutoSaveLyrics(gh<_i1028.SongRepository>()),
     );
     gh.factory<_i697.CreateCollection>(
       () => _i697.CreateCollection(gh<_i1028.SongRepository>()),
@@ -103,6 +114,12 @@ extension GetItInjectableX on _i174.GetIt {
         searchSongs: gh<_i59.SearchSongs>(),
         getCollections: gh<_i1041.GetCollections>(),
         createCollection: gh<_i697.CreateCollection>(),
+      ),
+    );
+    gh.factory<_i591.LyricBloc>(
+      () => _i591.LyricBloc(
+        autoSaveLyrics: gh<_i618.AutoSaveLyrics>(),
+        parseLyrics: gh<_i479.ParseLyrics>(),
       ),
     );
     return this;
