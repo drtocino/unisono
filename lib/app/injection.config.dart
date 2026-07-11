@@ -25,6 +25,17 @@ import '../features/chord_chart/domain/usecases/parse_chord_mark.dart' as _i790;
 import '../features/chord_chart/domain/usecases/transpose_chart.dart' as _i155;
 import '../features/chord_chart/presentation/bloc/chord_chart_bloc.dart'
     as _i671;
+import '../features/groups/data/datasources/group_local_data_source.dart'
+    as _i16;
+import '../features/groups/data/datasources/group_local_data_source_impl.dart'
+    as _i279;
+import '../features/groups/data/repositories/group_repository_impl.dart'
+    as _i868;
+import '../features/groups/domain/repositories/group_repository.dart' as _i1048;
+import '../features/groups/domain/usecases/create_group.dart' as _i812;
+import '../features/groups/domain/usecases/join_group.dart' as _i902;
+import '../features/groups/domain/usecases/update_member_role.dart' as _i573;
+import '../features/groups/presentation/bloc/groups_bloc.dart' as _i350;
 import '../features/lyrics/data/engines/lyric_parser.dart' as _i133;
 import '../features/lyrics/domain/usecases/auto_save_lyrics.dart' as _i618;
 import '../features/lyrics/domain/usecases/parse_lyrics.dart' as _i479;
@@ -75,6 +86,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i844.SongRemoteDataSource>(
       () => _i844.SongRemoteDataSourceImpl(),
     );
+    gh.factory<_i16.GroupLocalDataSource>(
+      () => _i279.GroupLocalDataSourceImpl(gh<_i468.UnisonoDatabase>()),
+    );
     gh.factory<_i155.TransposeChart>(
       () => _i155.TransposeChart(gh<_i411.ChordTransposer>()),
     );
@@ -118,6 +132,12 @@ extension GetItInjectableX on _i174.GetIt {
         transposeChart: gh<_i155.TransposeChart>(),
       ),
     );
+    gh.factory<_i1048.GroupRepository>(
+      () => _i868.GroupRepositoryImpl(
+        gh<_i16.GroupLocalDataSource>(),
+        gh<_i230.AuthPort>(),
+      ),
+    );
     gh.factory<_i618.AutoSaveLyrics>(
       () => _i618.AutoSaveLyrics(gh<_i1028.SongRepository>()),
     );
@@ -133,12 +153,29 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i59.SearchSongs>(
       () => _i59.SearchSongs(gh<_i1028.SongRepository>()),
     );
+    gh.factory<_i812.CreateGroup>(
+      () => _i812.CreateGroup(gh<_i1048.GroupRepository>()),
+    );
+    gh.factory<_i902.JoinGroup>(
+      () => _i902.JoinGroup(gh<_i1048.GroupRepository>()),
+    );
+    gh.factory<_i573.UpdateMemberRole>(
+      () => _i573.UpdateMemberRole(gh<_i1048.GroupRepository>()),
+    );
     gh.factory<_i514.SongbookBloc>(
       () => _i514.SongbookBloc(
         createSong: gh<_i937.CreateSong>(),
         searchSongs: gh<_i59.SearchSongs>(),
         getCollections: gh<_i1041.GetCollections>(),
         createCollection: gh<_i697.CreateCollection>(),
+      ),
+    );
+    gh.factory<_i350.GroupsBloc>(
+      () => _i350.GroupsBloc(
+        gh<_i1048.GroupRepository>(),
+        gh<_i812.CreateGroup>(),
+        gh<_i902.JoinGroup>(),
+        gh<_i573.UpdateMemberRole>(),
       ),
     );
     gh.factory<_i591.LyricBloc>(

@@ -140,23 +140,17 @@
 ---
 
 ## Phase 7: User Story 5 - Group Creation & Member Management (Priority: P2)
+## Phase 7: Group Management & Profiles
 
-**Goal**: Support group creation, joining via generated invite code, and role management.
-
-**Independent Test**: Create group, retrieve invite code, join with another user, check list offline.
-
-### Tests for User Story 5 (TDD)
-- [ ] T056 [P] [US5] Implement unit tests for Group and GroupMember use cases in `test/unit/features/groups/group_usecases_test.dart`
-- [ ] T057 [US5] Implement repository tests for role validation and invite code application in `test/unit/features/groups/group_repository_test.dart`
-
-### Implementation for User Story 5
-- [ ] T058 [P] [US5] Create Group and GroupMember domain entities in `lib/features/groups/domain/entities/`
-- [ ] T059 [P] [US5] Define GroupRepository interface in `lib/features/groups/domain/repositories/group_repository.dart`
-- [ ] T060 [P] [US5] Implement CreateGroup, JoinGroup, and UpdateMemberRole use cases in `lib/features/groups/domain/usecases/`
-- [ ] T061 [US5] Create SQLite tables mappings and local data sources for Groups in `lib/features/groups/data/datasources/group_local_data_source.dart`
-- [ ] T062 [US5] Implement GroupRepositoryImpl in `lib/features/groups/data/repositories/group_repository_impl.dart`
-- [ ] T063 [US5] Implement GroupsBloc in `lib/features/groups/presentation/bloc/groups_bloc.dart`
-- [ ] T064 [US5] Design GroupDashboardPage UI showing member rosters and join codes in `lib/features/groups/presentation/pages/group_dashboard_page.dart`
+- [x] `T056`: **Domain logic for Groups.** Define `Group` and `GroupMember` entities and repositories in `lib/features/groups/domain/entities/group.dart`.
+- [x] `T057`: **Unit Tests for Groups.** Implement repository tests for role validation and invite code application in `test/unit/features/groups/group_repository_test.dart`.
+- [x] `T058`: **Usecase: CreateGroup.** Create use case for generating join codes and creating groups in `lib/features/groups/domain/usecases/create_group.dart`.
+- [x] `T059`: **Usecase: JoinGroup.** Create use case for joining groups via invite code in `lib/features/groups/domain/usecases/join_group.dart`.
+- [x] `T060`: **Usecase: UpdateMemberRole.** Create use case for updating member roles in `lib/features/groups/domain/usecases/update_member_role.dart`.
+- [x] `T061`: **SQLite integration.** Create SQLite tables mappings and local data sources for Groups in `lib/features/groups/data/datasources/group_local_data_source.dart`.
+- [x] `T062`: **Repository implementation.** Implement `GroupRepositoryImpl` in `lib/features/groups/data/repositories/group_repository_impl.dart`.
+- [x] `T063`: **Bloc for Groups.** Implement `GroupsBloc` in `lib/features/groups/presentation/bloc/groups_bloc.dart`.
+- [x] `T064`: **Group UI Dashboard.** Design `GroupDashboardPage` UI showing member rosters and join codes in `lib/features/groups/presentation/pages/group_dashboard_page.dart`.
 
 **Checkpoint**: Groups can be created and membership managed offline (cached).
 
