@@ -82,6 +82,19 @@ class MockSongRepository extends _i1.Mock implements _i2.SongRepository {
           as _i3.Future<_i4.Either<String, List<_i6.Song>>>);
 
   @override
+  _i3.Future<_i4.Either<String, _i6.Song>> getSongById(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#getSongById, [id]),
+            returnValue: _i3.Future<_i4.Either<String, _i6.Song>>.value(
+              _i5.dummyValue<_i4.Either<String, _i6.Song>>(
+                this,
+                Invocation.method(#getSongById, [id]),
+              ),
+            ),
+          )
+          as _i3.Future<_i4.Either<String, _i6.Song>>);
+
+  @override
   _i3.Future<_i4.Either<String, String>> createCollection({
     required String? name,
     required String? ownerId,

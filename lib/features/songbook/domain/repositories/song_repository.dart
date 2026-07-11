@@ -13,6 +13,8 @@ abstract class SongRepository {
 
   Future<Either<String, List<Song>>> searchSongs(String query);
 
+  Future<Either<String, Song>> getSongById(String id);
+
   Future<Either<String, String>> createCollection({
     required String name,
     required String ownerId,

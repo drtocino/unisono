@@ -163,17 +163,17 @@
 **Independent Test**: VS-04 in `quickstart.md` (create playlist, add songs, drag-and-drop reorder, lock, verify edit blocked).
 
 ### Tests for User Story 6 (TDD)
-- [ ] T065 [P] [US6] Implement unit tests for Playlist and PlaylistItem use cases in `test/unit/features/playlists/playlist_usecases_test.dart`
-- [ ] T066 [US6] Implement widget test verifying drag-and-drop reordering UI in `test/widget/features/playlists/playlist_reorder_test.dart`
+- [x] T065 [P] [US6] Implement unit tests for Playlist and PlaylistItem use cases in `test/unit/features/playlists/playlist_usecases_test.dart`
+- [x] T066 [US6] Implement widget test verifying drag-and-drop reordering UI in `test/widget/features/playlists/playlist_reorder_test.dart`
 
 ### Implementation for User Story 6
-- [ ] T067 [P] [US6] Create Playlist and PlaylistItem domain entities in `lib/features/playlists/domain/entities/`
-- [ ] T068 [P] [US6] Define PlaylistRepository interface in `lib/features/playlists/domain/repositories/playlist_repository.dart`
-- [ ] T069 [P] [US6] Implement CreatePlaylist, AddSongToPlaylist, ReorderPlaylist, and LockPlaylist use cases in `lib/features/playlists/domain/usecases/`
-- [ ] T070 [US6] Implement local playlist DAOs in `lib/features/playlists/data/datasources/playlist_local_data_source.dart`
-- [ ] T071 [US6] Implement PlaylistRepositoryImpl in `lib/features/playlists/data/repositories/playlist_repository_impl.dart`
-- [ ] T072 [US6] Implement PlaylistsBloc to manage setlist changes and toggle lock status in `lib/features/playlists/presentation/bloc/playlists_bloc.dart`
-- [ ] T073 [US6] Create PlaylistDetailPage UI with drag-reorderable list and finalized lock toggle in `lib/features/playlists/presentation/pages/playlist_detail_page.dart`
+- [x] T067 [P] [US6] Create Playlist and PlaylistItem domain entities in `lib/features/playlists/domain/entities/`
+- [x] T068 [P] [US6] Define PlaylistRepository interface in `lib/features/playlists/domain/repositories/playlist_repository.dart`
+- [x] T069 [P] [US6] Implement CreatePlaylist, AddSongToPlaylist, ReorderPlaylist, and LockPlaylist use cases in `lib/features/playlists/domain/usecases/`
+- [x] T070 [US6] Implement local playlist DAOs in `lib/features/playlists/data/datasources/playlist_local_data_source.dart`
+- [x] T071 [US6] Implement PlaylistRepositoryImpl in `lib/features/playlists/data/repositories/playlist_repository_impl.dart`
+- [x] T072 [US6] Implement PlaylistsBloc to manage setlist changes and toggle lock status in `lib/features/playlists/presentation/bloc/playlists_bloc.dart`
+- [x] T073 [US6] Create PlaylistDetailPage UI with drag-reorderable list and finalized lock toggle in `lib/features/playlists/presentation/pages/playlist_detail_page.dart`
 
 **Checkpoint**: Shared setlists can be created, arranged, and finalized.
 

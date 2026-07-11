@@ -40,6 +40,20 @@ import '../features/lyrics/data/engines/lyric_parser.dart' as _i133;
 import '../features/lyrics/domain/usecases/auto_save_lyrics.dart' as _i618;
 import '../features/lyrics/domain/usecases/parse_lyrics.dart' as _i479;
 import '../features/lyrics/presentation/bloc/lyric_bloc.dart' as _i591;
+import '../features/playlists/data/datasources/playlist_local_data_source.dart'
+    as _i1026;
+import '../features/playlists/data/datasources/playlist_local_data_source_impl.dart'
+    as _i254;
+import '../features/playlists/data/repositories/playlist_repository_impl.dart'
+    as _i964;
+import '../features/playlists/domain/repositories/playlist_repository.dart'
+    as _i835;
+import '../features/playlists/domain/usecases/add_song_to_playlist.dart'
+    as _i541;
+import '../features/playlists/domain/usecases/create_playlist.dart' as _i144;
+import '../features/playlists/domain/usecases/lock_playlist.dart' as _i793;
+import '../features/playlists/domain/usecases/reorder_playlist.dart' as _i1049;
+import '../features/playlists/presentation/bloc/playlists_bloc.dart' as _i67;
 import '../features/sheet_music/data/engines/verovio_render_adapter.dart'
     as _i200;
 import '../features/sheet_music/data/repositories/annotation_repository_impl.dart'
@@ -95,6 +109,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i257.AnnotationRepository>(
       () => _i397.AnnotationRepositoryImpl(),
     );
+    gh.factory<_i1026.PlaylistLocalDataSource>(
+      () => _i254.PlaylistLocalDataSourceImpl(gh<_i468.UnisonoDatabase>()),
+    );
     gh.factory<_i257.SheetMusicRenderPort>(
       () => _i200.VerovioRenderAdapter(gh<_i573.VerovioAsyncService>()),
     );
@@ -131,6 +148,24 @@ extension GetItInjectableX on _i174.GetIt {
         parseChordMark: gh<_i790.ParseChordMark>(),
         transposeChart: gh<_i155.TransposeChart>(),
       ),
+    );
+    gh.factory<_i835.PlaylistRepository>(
+      () => _i964.PlaylistRepositoryImpl(
+        gh<_i1026.PlaylistLocalDataSource>(),
+        gh<_i230.AuthPort>(),
+      ),
+    );
+    gh.factory<_i541.AddSongToPlaylist>(
+      () => _i541.AddSongToPlaylist(gh<_i835.PlaylistRepository>()),
+    );
+    gh.factory<_i144.CreatePlaylist>(
+      () => _i144.CreatePlaylist(gh<_i835.PlaylistRepository>()),
+    );
+    gh.factory<_i793.LockPlaylist>(
+      () => _i793.LockPlaylist(gh<_i835.PlaylistRepository>()),
+    );
+    gh.factory<_i1049.ReorderPlaylist>(
+      () => _i1049.ReorderPlaylist(gh<_i835.PlaylistRepository>()),
     );
     gh.factory<_i1048.GroupRepository>(
       () => _i868.GroupRepositoryImpl(
@@ -182,6 +217,16 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i591.LyricBloc(
         autoSaveLyrics: gh<_i618.AutoSaveLyrics>(),
         parseLyrics: gh<_i479.ParseLyrics>(),
+      ),
+    );
+    gh.factory<_i67.PlaylistsBloc>(
+      () => _i67.PlaylistsBloc(
+        gh<_i835.PlaylistRepository>(),
+        gh<_i1028.SongRepository>(),
+        gh<_i144.CreatePlaylist>(),
+        gh<_i541.AddSongToPlaylist>(),
+        gh<_i1049.ReorderPlaylist>(),
+        gh<_i793.LockPlaylist>(),
       ),
     );
     return this;
