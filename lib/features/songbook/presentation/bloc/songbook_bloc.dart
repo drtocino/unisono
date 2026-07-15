@@ -44,6 +44,7 @@ class SongbookBloc extends Bloc<SongbookEvent, SongbookState> {
       artist: event.artist,
       ownerId: 'current_user',
       formatType: event.formatType,
+      content: event.content,
     );
     
     await result.fold(

@@ -5,7 +5,7 @@ import 'package:unisono/features/groups/domain/entities/group_member.dart';
 part 'groups_state.freezed.dart';
 
 @freezed
-class GroupsState with _$GroupsState {
+abstract class GroupsState with _$GroupsState {
   const factory GroupsState({
     @Default(false) bool isLoading,
     @Default([]) List<Group> myGroups,

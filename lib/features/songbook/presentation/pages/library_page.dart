@@ -1,6 +1,10 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:unisono/app/injection.dart';
+import 'package:unisono/core/services/file_import_service.dart';
 import '../bloc/songbook_bloc.dart';
 
 class LibraryPage extends StatefulWidget {
@@ -25,12 +29,58 @@ class _LibraryPageState extends State<LibraryPage> {
     super.dispose();
   }
 
+  Future<void> _importSong(BuildContext context) async {
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pro', 'pro6', 'pro7', 'xml'],
+    );
+
+    if (result != null && result.files.single.path != null) {
+      final file = File(result.files.single.path!);
+      final importService = getIt<FileImportService>();
+      
+      // Show loading indicator
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Importing file...')),
+      );
+
+      final parseResult = await importService.importFile(file);
+      
+      if (!context.mounted) return;
+      
+      parseResult.fold(
+        (error) => ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Import Error: $error'), backgroundColor: Colors.red),
+        ),
+        (parsedSong) {
+          context.read<SongbookBloc>().add(
+            SongbookEvent.createSong(
+              parsedSong.title,
+              parsedSong.artist ?? 'Unknown',
+              'lyrics',
+              parsedSong.lyrics,
+            ),
+          );
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Successfully imported: ${parsedSong.title}')),
+          );
+        },
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Library'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.file_upload),
+            tooltip: 'Import Song',
+            onPressed: () => _importSong(context),
+          ),
           IconButton(
             icon: const Icon(Icons.create_new_folder),
             tooltip: 'New Collection',
@@ -136,6 +186,20 @@ class _LibraryPageState extends State<LibraryPage> {
                               },
                             ),
                           );
+                        },
+                      ),
+                    ),
+                  if (filteredSongs.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+                      child: ElevatedButton.icon(
+                        icon: const Icon(Icons.play_arrow),
+                        label: const Text('Start Performance'),
+                        style: ElevatedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                        onPressed: () {
+                          context.push('/performance', extra: filteredSongs);
                         },
                       ),
                     ),

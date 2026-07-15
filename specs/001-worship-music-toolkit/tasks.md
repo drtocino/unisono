@@ -186,19 +186,19 @@
 **Independent Test**: VS-05 in `quickstart.md` (Test A: auto-merge edits; Test B: trigger conflict resolution UI, pick option).
 
 ### Tests for User Story 7 (TDD)
-- [ ] T074 [P] [US7] Implement property-based tests verifying the Commutative, Associative, and Idempotent properties of the HLC merge algorithm in `test/unit/core/sync/hlc_merge_properties_test.dart`
-- [ ] T075 [US7] Implement integration test validating complete push/pull pipeline with mock endpoints in `test/integration/sync_pipeline_integration_test.dart`
+- [x] T074 [P] [US7] Implement property-based tests verifying the Commutative, Associative, and Idempotent properties of the HLC merge algorithm in `test/unit/core/sync/hlc_merge_properties_test.dart`
+- [x] T075 [US7] Implement integration test validating complete push/pull pipeline with mock endpoints in `test/integration/sync_pipeline_integration_test.dart`
 
 ### Implementation for User Story 7
-- [ ] T076 [P] [US7] Create OutboxEntry, Conflict, and SyncCheckpoint domain entities in `lib/features/sync/domain/entities/`
-- [ ] T077 [P] [US7] Define SyncPort interface in `lib/features/sync/domain/repositories/sync_repository.dart`
-- [ ] T078 [P] [US7] Implement SyncPush, SyncPull, and ResolveConflict use cases in `lib/features/sync/domain/usecases/`
-- [ ] T079 [US7] Implement Outbox database logger in `lib/core/storage/outbox_logger.dart` to intercept SQLite writes and queue outbox records
-- [ ] T080 [US7] Implement Supabase REST Sync Adapter in `lib/features/sync/data/repositories/supabase_sync_adapter.dart`
-- [ ] T081 [US7] Implement central SyncEngine orchestrator coordinating queue flush, checkpoint fetch, and HLC merge logic in `lib/core/sync/engine/sync_engine.dart`
-- [ ] T082 [US7] Implement SyncStatusBloc tracking sync metrics in `lib/features/sync/presentation/bloc/sync_status_bloc.dart`
-- [ ] T083 [US7] Create persistent SyncStatusIndicator widget (green/orange/red status dots) in `lib/features/sync/presentation/widgets/sync_status_indicator.dart`
-- [ ] T084 [US7] Create side-by-side ConflictResolutionSheet UI in `lib/features/sync/presentation/widgets/conflict_resolution_sheet.dart`
+- [x] T076 [P] [US7] Create OutboxEntry, Conflict, and SyncCheckpoint domain entities in `lib/features/sync/domain/entities/`
+- [x] T077 [P] [US7] Define SyncPort interface in `lib/features/sync/domain/repositories/sync_repository.dart`
+- [x] T078 [P] [US7] Implement SyncPush, SyncPull, and ResolveConflict use cases in `lib/features/sync/domain/usecases/`
+- [x] T079 [US7] Implement Outbox database logger in `lib/core/storage/outbox_logger.dart` to intercept SQLite writes and queue outbox records
+- [x] T080 [US7] Implement Supabase REST Sync Adapter in `lib/features/sync/data/repositories/supabase_sync_adapter.dart`
+- [x] T081 [US7] Implement central SyncEngine orchestrator coordinating queue flush, checkpoint fetch, and HLC merge logic in `lib/core/sync/engine/sync_engine.dart`
+- [x] T082 [US7] Implement SyncStatusBloc tracking sync metrics in `lib/features/sync/presentation/bloc/sync_status_bloc.dart`
+- [x] T083 [US7] Create persistent SyncStatusIndicator widget (green/orange/red status dots) in `lib/features/sync/presentation/widgets/sync_status_indicator.dart`
+- [x] T084 [US7] Create side-by-side ConflictResolutionSheet UI in `lib/features/sync/presentation/widgets/conflict_resolution_sheet.dart`
 
 **Checkpoint**: Client database synchronizes with Supabase using convergent outbox merges.
 
@@ -211,14 +211,14 @@
 **Independent Test**: Link chord chart + lyrics, edit lyrics on one, verify update displays automatically on the other.
 
 ### Tests for User Story 8 (TDD)
-- [ ] T085 [P] [US8] Implement unit tests for format linkage and entity relationships in `test/unit/features/song_linking/linking_test.dart`
-- [ ] T086 [US8] Implement integration tests verifying common lyric edits propagate to linked database records in `test/integration/linked_lyric_sync_test.dart`
+- [x] T085 [P] [US8] Implement unit tests for format linkage and entity relationships in `test/unit/features/song_linking/linking_test.dart`
+- [x] T086 [US8] Implement integration tests verifying common lyric edits propagate to linked database records in `test/integration/linked_lyric_sync_test.dart`
 
 ### Implementation for User Story 8
-- [ ] T087 [P] [US8] Define LinkFormats and PropagateFormatEdits use cases in `lib/features/song_linking/domain/usecases/`
-- [ ] T088 [US8] Implement linked-song lookup and batch modifications in local database DAO in `lib/features/song_linking/data/datasources/linking_local_data_source.dart`
-- [ ] T089 [US8] Build LinkFormatsDialog UI in `lib/features/song_linking/presentation/widgets/link_formats_dialog.dart`
-- [ ] T090 [US8] Create multi-format tab-switch widget in `lib/features/song_linking/presentation/widgets/format_tab_switcher.dart`
+- [x] T087 [P] [US8] Define LinkFormats and PropagateFormatEdits use cases in `lib/features/song_linking/domain/usecases/`
+- [x] T088 [US8] Implement linked-song lookup and batch modifications in local database DAO in `lib/features/song_linking/data/datasources/linking_local_data_source.dart`
+- [x] T089 [US8] Build LinkFormatsDialog UI in `lib/features/song_linking/presentation/widgets/link_formats_dialog.dart`
+- [x] T090 [US8] Create multi-format tab-switch widget in `lib/features/song_linking/presentation/widgets/format_tab_switcher.dart`
 
 **Checkpoint**: Linked song formats share common lyric edits and support swift UI toggling.
 
@@ -231,16 +231,16 @@
 **Independent Test**: VS-03 in `quickstart.md` (Launch performance mode, trigger auto-scroll, verify 60fps, advance via pedal, perform exit lock).
 
 ### Tests for User Story 9 (TDD)
-- [ ] T091 [P] [US9] Implement unit tests for key-event mapping and pedal configuration in `test/unit/features/performance/pedal_input_test.dart`
-- [ ] T092 [US9] Implement frame-rate constraint integration test (asserting ≤1% frame drops during scroll) in `test/integration/scroll_performance_test.dart`
+- [x] T091 [P] [US9] Implement unit tests for key-event mapping and pedal configuration in `test/unit/features/performance/pedal_input_test.dart`
+- [x] T092 [US9] Implement frame-rate constraint integration test (asserting ≤1% frame drops during scroll) in `test/integration/scroll_performance_test.dart`
 
 ### Implementation for User Story 9
-- [ ] T093 [P] [US9] Define StartPerformance, ConfigureAutoScroll, and RegisterPedalInput use cases in `lib/features/performance/domain/usecases/`
-- [ ] T094 [US9] Implement Bluetooth foot pedal input listener mapping hardware keys (Page Up/Down, Arrow Keys) to actions in `lib/features/performance/data/engines/pedal_input_handler.dart`
-- [ ] T095 [US9] Build ticker-based auto-scroll engine utilizing Ticker/AnimationController in `lib/features/performance/data/engines/ticker_auto_scroll.dart`
-- [ ] T096 [US9] Implement PerformanceBloc to handle navigation queue and gestures in `lib/features/performance/presentation/bloc/performance_bloc.dart`
-- [ ] T097 [US9] Create full-screen OLED-optimized high-contrast dark layout in `lib/features/performance/presentation/pages/performance_page.dart`
-- [ ] T098 [US9] Implement deliberate multi-step exit gesture listener (long-press + swipe indicator) in `lib/features/performance/presentation/widgets/exit_lock_guard.dart`
+- [x] T093 [P] [US9] Define StartPerformance, ConfigureAutoScroll, and RegisterPedalInput use cases in `lib/features/performance/domain/usecases/`
+- [x] T094 [US9] Implement Bluetooth foot pedal input listener mapping hardware keys (Page Up/Down, Arrow Keys) to actions in `lib/features/performance/data/engines/pedal_input_handler.dart`
+- [x] T095 [US9] Build ticker-based auto-scroll engine utilizing Ticker/AnimationController in `lib/features/performance/data/engines/ticker_auto_scroll.dart`
+- [x] T096 [US9] Implement PerformanceBloc to handle navigation queue and gestures in `lib/features/performance/presentation/bloc/performance_bloc.dart`
+- [x] T097 [US9] Create full-screen OLED-optimized high-contrast dark layout in `lib/features/performance/presentation/pages/performance_page.dart`
+- [x] T098 [US9] Implement deliberate multi-step exit gesture listener (long-press + swipe indicator) in `lib/features/performance/presentation/widgets/exit_lock_guard.dart`
 
 **Checkpoint**: Performance mode runs distraction-free at 60fps with external pedal inputs.
 
@@ -339,3 +339,11 @@ Task: "Create Song, SongFormat, and PersonalCollection domain entities in lib/fe
 - [x] T105 Implement Personal Collections UI (chips, organization) in LibraryPage per US1/AC4 (missing)
 - [x] T106 Implement local database logic for personal collections in SongRepositoryImpl per US1/AC4 (missing)
 - [x] T107 Implement song viewing/rendering capabilities in SongDetailPage per US1/AC2 (partial)
+
+
+## Phase 14: Convergence
+
+- [ ] T108 Implement updateSongFormat in SongRepository and SongLocalDataSource to persist song format content changes per FR-004 (missing)
+- [ ] T109 Replace mocked AutoSaveLyrics usecase implementation with actual SongRepository.updateSongFormat calls per FR-014 (partial)
+- [ ] T110 Implement SaveChart usecase and wire it into ChordChartBloc to persist text and transposition changes per FR-002, FR-004 (missing)
+- [ ] T111 Ensure PropagateFormatEdits is called when saving linked formats (lyrics) so edits propagate to all linked instances per FR-048 (missing)

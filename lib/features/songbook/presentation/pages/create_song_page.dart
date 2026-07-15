@@ -30,6 +30,7 @@ class _CreateSongPageState extends State<CreateSongPage> {
           _titleController.text.trim(),
           _artistController.text.trim().isEmpty ? null : _artistController.text.trim(),
           _selectedFormat,
+          null, // No initial content
         ),
       );
       context.pop();

@@ -75,6 +75,47 @@ class DriftSongLocalDataSource implements SongLocalDataSource {
   }
 
   @override
+  Future<entity.Song?> getSongById(String id) async {
+    final queryExpr = database.select(database.songs)
+      ..where((t) => t.id.equals(id));
+      
+    final row = await queryExpr.getSingleOrNull();
+    
+    if (row == null) return null;
+    
+    return entity.Song(
+      id: row.id,
+      title: row.title,
+      artist: row.artist,
+      key: row.key,
+      tempo: row.tempo,
+      timeSignature: row.timeSignature,
+      ownerType: row.ownerType,
+      ownerId: row.ownerId,
+      linkedSongId: row.linkedSongId,
+      syncStatus: row.syncStatus,
+      version: row.version,
+    );
+  }
+
+  @override
+  Future<List<entity_format.SongFormat>> getSongFormats(String songId) async {
+    final queryExpr = database.select(database.songFormats)
+      ..where((t) => t.songId.equals(songId));
+
+    final results = await queryExpr.get();
+
+    return results.map((row) => entity_format.SongFormat(
+      id: row.id,
+      songId: row.songId,
+      formatType: row.formatType,
+      content: row.content,
+      syncStatus: row.syncStatus,
+      version: row.version,
+    )).toList();
+  }
+
+  @override
   Future<void> cacheCollection(entity_collection.PersonalCollection collection) async {
     await database.transaction(() async {
       await database.into(database.personalCollections).insert(

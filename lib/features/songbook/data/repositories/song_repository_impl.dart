@@ -76,6 +76,29 @@ class SongRepositoryImpl implements SongRepository {
   }
 
   @override
+  Future<Either<String, Song>> getSongById(String id) async {
+    try {
+      final song = await localDataSource.getSongById(id);
+      if (song == null) {
+        return const Left('Song not found');
+      }
+      return Right(song);
+    } catch (e) {
+      return Left(e.toString());
+    }
+  }
+
+  @override
+  Future<Either<String, List<SongFormat>>> getSongFormats(String songId) async {
+    try {
+      final formats = await localDataSource.getSongFormats(songId);
+      return Right(formats);
+    } catch (e) {
+      return Left(e.toString());
+    }
+  }
+
+  @override
   Future<Either<String, String>> createCollection({
     required String name,
     required String ownerId,

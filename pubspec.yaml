@@ -35,7 +35,6 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   drift: any
-  sqflite: ^2.4.2+1
   flutter_bloc: ^9.1.1
   get_it: any
   injectable: any
@@ -46,7 +45,7 @@ dependencies:
   supabase_flutter: ^2.16.0
   flutter_svg: ^2.3.0
   intl: any
-  sqlite3_flutter_libs: ^0.6.0+eol
+  sqlite3_flutter_libs: 0.5.42
   flutter_localizations:
     sdk: flutter
   freezed_annotation: any
@@ -55,6 +54,7 @@ dependencies:
   bloc: ^9.2.1
   file_picker: ^11.0.2
   json_annotation: ^4.9.0
+  xml: ^6.6.1
 
 dev_dependencies:
   flutter_test:

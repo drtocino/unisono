@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import '../entities/song.dart';
+import '../entities/song_format.dart';
 import '../entities/personal_collection.dart';
 
 abstract class SongRepository {
@@ -14,6 +15,8 @@ abstract class SongRepository {
   Future<Either<String, List<Song>>> searchSongs(String query);
 
   Future<Either<String, Song>> getSongById(String id);
+
+  Future<Either<String, List<SongFormat>>> getSongFormats(String songId);
 
   Future<Either<String, String>> createCollection({
     required String name,

@@ -6,7 +6,9 @@ abstract class SongLocalDataSource {
   Future<void> cacheSong(Song song);
   Future<void> cacheSongFormat(SongFormat format);
   Future<List<Song>> searchSongs(String query);
-  
+  Future<Song?> getSongById(String id);
+  Future<List<SongFormat>> getSongFormats(String songId);
+
   Future<void> cacheCollection(PersonalCollection collection);
   Future<List<PersonalCollection>> getCollections(String userId);
 }
