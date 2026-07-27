@@ -33,12 +33,16 @@ class ProPresenterParser implements SongParser {
         }
       }
 
+      final lyricsText = lyricsBuffer.toString().trim();
+
       return Right(ParsedSong(
         title: title,
-        lyrics: lyricsBuffer.toString().trim(),
+        artist: null, // Extract artist if available in ProPresenter format
+        formatType: 'lyrics',
+        content: lyricsText,
       ));
     } catch (e) {
-      return Left('Failed to parse ProPresenter file: \${e.toString()}');
+      return Left('Failed to parse ProPresenter file: ${e.toString()}');
     }
   }
 }

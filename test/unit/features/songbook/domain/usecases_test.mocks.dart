@@ -9,8 +9,10 @@ import 'package:fpdart/fpdart.dart' as _i4;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mockito/src/dummies.dart' as _i5;
 import 'package:unisono/features/songbook/domain/entities/personal_collection.dart'
-    as _i7;
+    as _i8;
 import 'package:unisono/features/songbook/domain/entities/song.dart' as _i6;
+import 'package:unisono/features/songbook/domain/entities/song_format.dart'
+    as _i7;
 import 'package:unisono/features/songbook/domain/repositories/song_repository.dart'
     as _i2;
 
@@ -95,6 +97,47 @@ class MockSongRepository extends _i1.Mock implements _i2.SongRepository {
           as _i3.Future<_i4.Either<String, _i6.Song>>);
 
   @override
+  _i3.Future<_i4.Either<String, List<_i7.SongFormat>>> getSongFormats(
+    String? songId,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#getSongFormats, [songId]),
+            returnValue:
+                _i3.Future<_i4.Either<String, List<_i7.SongFormat>>>.value(
+                  _i5.dummyValue<_i4.Either<String, List<_i7.SongFormat>>>(
+                    this,
+                    Invocation.method(#getSongFormats, [songId]),
+                  ),
+                ),
+          )
+          as _i3.Future<_i4.Either<String, List<_i7.SongFormat>>>);
+
+  @override
+  _i3.Future<_i4.Either<String, void>> updateSongFormat({
+    required String? songId,
+    required String? formatType,
+    required String? content,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#updateSongFormat, [], {
+              #songId: songId,
+              #formatType: formatType,
+              #content: content,
+            }),
+            returnValue: _i3.Future<_i4.Either<String, void>>.value(
+              _i5.dummyValue<_i4.Either<String, void>>(
+                this,
+                Invocation.method(#updateSongFormat, [], {
+                  #songId: songId,
+                  #formatType: formatType,
+                  #content: content,
+                }),
+              ),
+            ),
+          )
+          as _i3.Future<_i4.Either<String, void>>);
+
+  @override
   _i3.Future<_i4.Either<String, String>> createCollection({
     required String? name,
     required String? ownerId,
@@ -117,21 +160,21 @@ class MockSongRepository extends _i1.Mock implements _i2.SongRepository {
           as _i3.Future<_i4.Either<String, String>>);
 
   @override
-  _i3.Future<_i4.Either<String, List<_i7.PersonalCollection>>> getCollections(
+  _i3.Future<_i4.Either<String, List<_i8.PersonalCollection>>> getCollections(
     String? userId,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#getCollections, [userId]),
             returnValue:
                 _i3.Future<
-                  _i4.Either<String, List<_i7.PersonalCollection>>
+                  _i4.Either<String, List<_i8.PersonalCollection>>
                 >.value(
                   _i5.dummyValue<
-                    _i4.Either<String, List<_i7.PersonalCollection>>
+                    _i4.Either<String, List<_i8.PersonalCollection>>
                   >(this, Invocation.method(#getCollections, [userId])),
                 ),
           )
-          as _i3.Future<_i4.Either<String, List<_i7.PersonalCollection>>>);
+          as _i3.Future<_i4.Either<String, List<_i8.PersonalCollection>>>);
 
   @override
   _i3.Future<_i4.Either<String, void>> updateCollection({

@@ -1,9 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:get_it/get_it.dart';
 import 'package:unisono/features/lyrics/presentation/bloc/lyric_bloc.dart';
 import 'package:unisono/features/lyrics/domain/usecases/auto_save_lyrics.dart';
 import 'package:unisono/features/lyrics/domain/usecases/parse_lyrics.dart';
 import 'package:unisono/features/lyrics/data/engines/lyric_parser.dart';
+import 'package:unisono/features/song_linking/domain/usecases/propagate_format_edits.dart';
 import 'package:unisono/features/songbook/domain/repositories/song_repository.dart';
 
 class FakeSongRepository implements SongRepository {
@@ -12,7 +14,8 @@ class FakeSongRepository implements SongRepository {
 }
 
 class FakeAutoSaveLyrics extends AutoSaveLyrics {
-  FakeAutoSaveLyrics() : super(FakeSongRepository());
+  FakeAutoSaveLyrics()
+    : super(FakeSongRepository(), GetIt.I<PropagateFormatEdits>());
   int calls = 0;
 
   @override
@@ -51,7 +54,7 @@ void main() {
         await Future.delayed(const Duration(milliseconds: 100)); // allow load
         bloc.add(const LyricEvent.textChanged('Updated Lyrics'));
         // The bloc should debounce saves by some amount (e.g. 500ms)
-        await Future.delayed(const Duration(milliseconds: 600)); 
+        await Future.delayed(const Duration(milliseconds: 600));
       },
       verify: (_) {
         expect(fakeAutoSaveLyrics.calls, 1);

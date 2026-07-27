@@ -41,10 +41,10 @@ void main() {
       mockVerovio.shouldFailLoad = false;
       mockVerovio.renderResult = svgOutput;
 
-      final result = await adapter.renderSheet(musicXml, page: 1);
+      final result = await adapter.renderSheet(musicXml);
 
       expect(result, isNotNull);
-      expect(result!.svgContent, svgOutput);
+      expect(result!.pages.first, svgOutput);
       expect(result.totalPages, 1);
       expect(mockVerovio.lastLoadedData, musicXml);
     });
@@ -54,7 +54,7 @@ void main() {
 
       mockVerovio.shouldFailLoad = true;
 
-      final result = await adapter.renderSheet(invalidData, page: 1);
+      final result = await adapter.renderSheet(invalidData);
 
       expect(result, isNull);
       expect(mockVerovio.lastLoadedData, invalidData);

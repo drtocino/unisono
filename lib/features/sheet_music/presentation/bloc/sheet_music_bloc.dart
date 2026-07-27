@@ -19,17 +19,16 @@ class SheetMusicBloc extends Bloc<SheetMusicEvent, SheetMusicState> {
         loadFileContent: (e) async {
           emit(const SheetMusicState.loading());
           try {
-            final rendered = await renderPort.renderSheet(e.rawData, page: 1);
+            final rendered = await renderPort.renderSheet(e.rawData);
             if (rendered == null) {
               emit(const SheetMusicState.error('Failed to parse sheet music data'));
               return;
             }
-
             final annotations = await annotationRepository.getAnnotationsForSheet(e.sheetId);
 
             emit(SheetMusicState.viewing(
               sheetId: e.sheetId,
-              svgContent: rendered.svgContent,
+              pagesSvgContent: rendered.pages,
               currentPage: 1,
               totalPages: rendered.totalPages,
               annotations: annotations,
@@ -39,9 +38,16 @@ class SheetMusicBloc extends Bloc<SheetMusicEvent, SheetMusicState> {
           }
         },
         changePage: (e) async {
-          // We would need the rawData stored in the state or re-fetched.
-          // For now, if we don't have it, we just keep the current state.
-          // Or we store rawData in the viewing state.
+          await state.mapOrNull(
+            viewing: (viewingState) async {
+              if (e.page < 1 || e.page > viewingState.totalPages) return;
+              if (e.page == viewingState.currentPage) return;
+              
+              emit(viewingState.copyWith(
+                currentPage: e.page,
+              ));
+            },
+          );
         },
       );
     });

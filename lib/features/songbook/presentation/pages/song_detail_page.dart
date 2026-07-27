@@ -10,6 +10,7 @@ import 'package:unisono/features/lyrics/presentation/bloc/lyric_bloc.dart';
 import 'package:unisono/features/lyrics/presentation/widgets/lyric_editor_field.dart';
 import 'package:unisono/features/lyrics/presentation/widgets/lyric_section_navigator.dart';
 import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_bloc.dart';
+import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_event.dart';
 import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_state.dart';
 import 'package:unisono/features/sheet_music/presentation/widgets/sheet_music_canvas.dart';
 import 'package:unisono/features/sheet_music/presentation/widgets/annotation_overlay.dart';
@@ -189,6 +190,7 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
         return BlocProvider(
           create: (_) => GetIt.I<ChordChartBloc>(),
           child: ChordEditor(
+            songId: widget.songId,
             initialText: format.content.isEmpty ? '# Verse 1\nC' : format.content,
           ),
         );
@@ -212,7 +214,8 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
       case 'sheet_music':
         // Embed the sheet music body without the file picker AppBar
         return BlocProvider(
-          create: (_) => GetIt.I<SheetMusicBloc>(),
+          create: (_) => GetIt.I<SheetMusicBloc>()
+            ..add(SheetMusicEvent.loadFileContent(format.songId, format.content)),
           child: BlocBuilder<SheetMusicBloc, SheetMusicState>(
             builder: (context, state) {
               return state.map(
@@ -224,7 +227,9 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
                 viewing: (viewingState) => Stack(
                   children: [
                     SheetMusicCanvas(
-                      svgString: viewingState.svgContent,
+                      svgString: viewingState.pagesSvgContent.isNotEmpty
+                          ? viewingState.pagesSvgContent[viewingState.currentPage - 1]
+                          : '',
                       overlay: AnnotationOverlay(
                           annotations: viewingState.annotations),
                     ),
@@ -233,9 +238,30 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
                       right: 16,
                       child: Card(
                         child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            'Page \${viewingState.currentPage} / \${viewingState.totalPages}',
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                icon: const Icon(Icons.chevron_left),
+                                onPressed: viewingState.currentPage > 1
+                                    ? () => context.read<SheetMusicBloc>().add(
+                                          SheetMusicEvent.changePage(viewingState.currentPage - 1),
+                                        )
+                                    : null,
+                              ),
+                              Text(
+                                'Page ${viewingState.currentPage} / ${viewingState.totalPages}',
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.chevron_right),
+                                onPressed: viewingState.currentPage < viewingState.totalPages
+                                    ? () => context.read<SheetMusicBloc>().add(
+                                          SheetMusicEvent.changePage(viewingState.currentPage + 1),
+                                        )
+                                    : null,
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -243,7 +269,7 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
                   ],
                 ),
                 error: (e) => Center(
-                  child: Text('Error: \${e.message}',
+                  child: Text('Error: ${e.message}',
                       style: const TextStyle(color: Colors.red)),
                 ),
               );

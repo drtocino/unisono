@@ -18,6 +18,12 @@ abstract class SongRepository {
 
   Future<Either<String, List<SongFormat>>> getSongFormats(String songId);
 
+  Future<Either<String, void>> updateSongFormat({
+    required String songId,
+    required String formatType,
+    required String content,
+  });
+
   Future<Either<String, String>> createCollection({
     required String name,
     required String ownerId,

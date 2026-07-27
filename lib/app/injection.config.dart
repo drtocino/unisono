@@ -25,6 +25,7 @@ import '../core/sync/engine/sync_engine.dart' as _i828;
 import '../features/chord_chart/data/engines/chord_mark_parser.dart' as _i1067;
 import '../features/chord_chart/data/engines/chord_transposer.dart' as _i411;
 import '../features/chord_chart/domain/usecases/parse_chord_mark.dart' as _i790;
+import '../features/chord_chart/domain/usecases/save_chart.dart' as _i429;
 import '../features/chord_chart/domain/usecases/transpose_chart.dart' as _i155;
 import '../features/chord_chart/presentation/bloc/chord_chart_bloc.dart'
     as _i671;
@@ -217,12 +218,6 @@ extension GetItInjectableX on _i174.GetIt {
         uuid: gh<_i706.Uuid>(),
       ),
     );
-    gh.factory<_i671.ChordChartBloc>(
-      () => _i671.ChordChartBloc(
-        parseChordMark: gh<_i790.ParseChordMark>(),
-        transposeChart: gh<_i155.TransposeChart>(),
-      ),
-    );
     gh.factory<_i835.PlaylistRepository>(
       () => _i964.PlaylistRepositoryImpl(
         gh<_i1026.PlaylistLocalDataSource>(),
@@ -247,8 +242,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i230.AuthPort>(),
       ),
     );
-    gh.factory<_i618.AutoSaveLyrics>(
-      () => _i618.AutoSaveLyrics(gh<_i1028.SongRepository>()),
+    gh.factory<_i429.SaveChart>(
+      () => _i429.SaveChart(gh<_i1028.SongRepository>()),
     );
     gh.factory<_i697.CreateCollection>(
       () => _i697.CreateCollection(gh<_i1028.SongRepository>()),
@@ -261,6 +256,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i59.SearchSongs>(
       () => _i59.SearchSongs(gh<_i1028.SongRepository>()),
+    );
+    gh.factory<_i618.AutoSaveLyrics>(
+      () => _i618.AutoSaveLyrics(
+        gh<_i1028.SongRepository>(),
+        gh<_i781.PropagateFormatEdits>(),
+      ),
     );
     gh.factory<_i812.CreateGroup>(
       () => _i812.CreateGroup(gh<_i1048.GroupRepository>()),
@@ -277,6 +278,13 @@ extension GetItInjectableX on _i174.GetIt {
         searchSongs: gh<_i59.SearchSongs>(),
         getCollections: gh<_i1041.GetCollections>(),
         createCollection: gh<_i697.CreateCollection>(),
+      ),
+    );
+    gh.factory<_i671.ChordChartBloc>(
+      () => _i671.ChordChartBloc(
+        gh<_i790.ParseChordMark>(),
+        gh<_i155.TransposeChart>(),
+        gh<_i429.SaveChart>(),
       ),
     );
     gh.factory<_i350.GroupsBloc>(

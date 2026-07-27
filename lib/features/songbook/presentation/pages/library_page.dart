@@ -32,7 +32,7 @@ class _LibraryPageState extends State<LibraryPage> {
   Future<void> _importSong(BuildContext context) async {
     final result = await FilePicker.pickFiles(
       type: FileType.custom,
-      allowedExtensions: ['pro', 'pro6', 'pro7', 'xml'],
+      allowedExtensions: ['pro', 'pro6', 'pro7', 'xml', 'musicxml', 'mxl', 'mei'],
     );
 
     if (result != null && result.files.single.path != null) {
@@ -58,8 +58,8 @@ class _LibraryPageState extends State<LibraryPage> {
             SongbookEvent.createSong(
               parsedSong.title,
               parsedSong.artist ?? 'Unknown',
-              'lyrics',
-              parsedSong.lyrics,
+              parsedSong.formatType,
+              parsedSong.content,
             ),
           );
           ScaffoldMessenger.of(context).showSnackBar(

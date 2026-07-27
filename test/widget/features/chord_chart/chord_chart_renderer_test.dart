@@ -5,7 +5,9 @@ import 'package:unisono/features/chord_chart/domain/entities/chord_chart.dart';
 
 void main() {
   group('ChordChartRenderer Golden Tests', () {
-    testWidgets('renders a simple chord chart correctly', (WidgetTester tester) async {
+    testWidgets('renders a simple chord chart correctly', (
+      WidgetTester tester,
+    ) async {
       // We will set up a dummy chart and render it using a CustomPaint
       final chart = ChordChart(
         sections: [
@@ -33,7 +35,7 @@ void main() {
                 height: 200,
                 child: CustomPaint(
                   key: const Key('chord_painter'),
-                  painter: ChordPainter(chart: chart),
+                  painter: ChordPainter(chart: chart, textColor: Colors.black),
                 ),
               ),
             ),

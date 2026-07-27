@@ -128,12 +128,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String sheetId,  String svgContent,  int currentPage,  int totalPages,  List<Annotation> annotations)?  viewing,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String sheetId,  List<String> pagesSvgContent,  int currentPage,  int totalPages,  List<Annotation> annotations)?  viewing,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Viewing() when viewing != null:
-return viewing(_that.sheetId,_that.svgContent,_that.currentPage,_that.totalPages,_that.annotations);case _Error() when error != null:
+return viewing(_that.sheetId,_that.pagesSvgContent,_that.currentPage,_that.totalPages,_that.annotations);case _Error() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -152,12 +152,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String sheetId,  String svgContent,  int currentPage,  int totalPages,  List<Annotation> annotations)  viewing,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String sheetId,  List<String> pagesSvgContent,  int currentPage,  int totalPages,  List<Annotation> annotations)  viewing,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
 return loading();case _Viewing():
-return viewing(_that.sheetId,_that.svgContent,_that.currentPage,_that.totalPages,_that.annotations);case _Error():
+return viewing(_that.sheetId,_that.pagesSvgContent,_that.currentPage,_that.totalPages,_that.annotations);case _Error():
 return error(_that.message);case _:
   throw StateError('Unexpected subclass');
 
@@ -175,12 +175,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String sheetId,  String svgContent,  int currentPage,  int totalPages,  List<Annotation> annotations)?  viewing,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String sheetId,  List<String> pagesSvgContent,  int currentPage,  int totalPages,  List<Annotation> annotations)?  viewing,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Viewing() when viewing != null:
-return viewing(_that.sheetId,_that.svgContent,_that.currentPage,_that.totalPages,_that.annotations);case _Error() when error != null:
+return viewing(_that.sheetId,_that.pagesSvgContent,_that.currentPage,_that.totalPages,_that.annotations);case _Error() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -257,11 +257,17 @@ String toString() {
 
 
 class _Viewing implements SheetMusicState {
-  const _Viewing({required this.sheetId, required this.svgContent, required this.currentPage, required this.totalPages, required final  List<Annotation> annotations}): _annotations = annotations;
+  const _Viewing({required this.sheetId, required final  List<String> pagesSvgContent, required this.currentPage, required this.totalPages, required final  List<Annotation> annotations}): _pagesSvgContent = pagesSvgContent,_annotations = annotations;
   
 
  final  String sheetId;
- final  String svgContent;
+ final  List<String> _pagesSvgContent;
+ List<String> get pagesSvgContent {
+  if (_pagesSvgContent is EqualUnmodifiableListView) return _pagesSvgContent;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_pagesSvgContent);
+}
+
  final  int currentPage;
  final  int totalPages;
  final  List<Annotation> _annotations;
@@ -282,16 +288,16 @@ _$ViewingCopyWith<_Viewing> get copyWith => __$ViewingCopyWithImpl<_Viewing>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Viewing&&(identical(other.sheetId, sheetId) || other.sheetId == sheetId)&&(identical(other.svgContent, svgContent) || other.svgContent == svgContent)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages)&&const DeepCollectionEquality().equals(other._annotations, _annotations));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Viewing&&(identical(other.sheetId, sheetId) || other.sheetId == sheetId)&&const DeepCollectionEquality().equals(other._pagesSvgContent, _pagesSvgContent)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages)&&const DeepCollectionEquality().equals(other._annotations, _annotations));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,sheetId,svgContent,currentPage,totalPages,const DeepCollectionEquality().hash(_annotations));
+int get hashCode => Object.hash(runtimeType,sheetId,const DeepCollectionEquality().hash(_pagesSvgContent),currentPage,totalPages,const DeepCollectionEquality().hash(_annotations));
 
 @override
 String toString() {
-  return 'SheetMusicState.viewing(sheetId: $sheetId, svgContent: $svgContent, currentPage: $currentPage, totalPages: $totalPages, annotations: $annotations)';
+  return 'SheetMusicState.viewing(sheetId: $sheetId, pagesSvgContent: $pagesSvgContent, currentPage: $currentPage, totalPages: $totalPages, annotations: $annotations)';
 }
 
 
@@ -302,7 +308,7 @@ abstract mixin class _$ViewingCopyWith<$Res> implements $SheetMusicStateCopyWith
   factory _$ViewingCopyWith(_Viewing value, $Res Function(_Viewing) _then) = __$ViewingCopyWithImpl;
 @useResult
 $Res call({
- String sheetId, String svgContent, int currentPage, int totalPages, List<Annotation> annotations
+ String sheetId, List<String> pagesSvgContent, int currentPage, int totalPages, List<Annotation> annotations
 });
 
 
@@ -319,11 +325,11 @@ class __$ViewingCopyWithImpl<$Res>
 
 /// Create a copy of SheetMusicState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? sheetId = null,Object? svgContent = null,Object? currentPage = null,Object? totalPages = null,Object? annotations = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? sheetId = null,Object? pagesSvgContent = null,Object? currentPage = null,Object? totalPages = null,Object? annotations = null,}) {
   return _then(_Viewing(
 sheetId: null == sheetId ? _self.sheetId : sheetId // ignore: cast_nullable_to_non_nullable
-as String,svgContent: null == svgContent ? _self.svgContent : svgContent // ignore: cast_nullable_to_non_nullable
-as String,currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
+as String,pagesSvgContent: null == pagesSvgContent ? _self._pagesSvgContent : pagesSvgContent // ignore: cast_nullable_to_non_nullable
+as List<String>,currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
 as int,totalPages: null == totalPages ? _self.totalPages : totalPages // ignore: cast_nullable_to_non_nullable
 as int,annotations: null == annotations ? _self._annotations : annotations // ignore: cast_nullable_to_non_nullable
 as List<Annotation>,

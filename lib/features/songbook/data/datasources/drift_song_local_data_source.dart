@@ -54,8 +54,11 @@ class DriftSongLocalDataSource implements SongLocalDataSource {
 
   @override
   Future<List<entity.Song>> searchSongs(String query) async {
-    final queryExpr = database.select(database.songs)
-      ..where((t) => t.title.like('%$query%') | t.artist.like('%$query%'));
+    final queryExpr = database.select(database.songs);
+    
+    if (query.isNotEmpty) {
+      queryExpr.where((t) => t.title.like('%$query%') | t.artist.like('%$query%'));
+    }
       
     final results = await queryExpr.get();
     
@@ -113,6 +116,22 @@ class DriftSongLocalDataSource implements SongLocalDataSource {
       syncStatus: row.syncStatus,
       version: row.version,
     )).toList();
+  }
+
+  @override
+  Future<void> updateSongFormat({
+    required String songId,
+    required String formatType,
+    required String content,
+  }) async {
+    await (database.update(database.songFormats)
+          ..where((t) => t.songId.equals(songId) & t.formatType.equals(formatType)))
+        .write(
+      SongFormatsCompanion(
+        content: Value(content),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
   }
 
   @override

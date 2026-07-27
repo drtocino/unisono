@@ -125,10 +125,10 @@ return transpose(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String rawText)?  loadChart,TResult Function( String text)?  textChanged,TResult Function( int steps)?  transpose,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String songId,  String rawText)?  loadChart,TResult Function( String text)?  textChanged,TResult Function( int steps)?  transpose,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoadChart() when loadChart != null:
-return loadChart(_that.rawText);case _TextChanged() when textChanged != null:
+return loadChart(_that.songId,_that.rawText);case _TextChanged() when textChanged != null:
 return textChanged(_that.text);case _Transpose() when transpose != null:
 return transpose(_that.steps);case _:
   return orElse();
@@ -148,10 +148,10 @@ return transpose(_that.steps);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String rawText)  loadChart,required TResult Function( String text)  textChanged,required TResult Function( int steps)  transpose,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String songId,  String rawText)  loadChart,required TResult Function( String text)  textChanged,required TResult Function( int steps)  transpose,}) {final _that = this;
 switch (_that) {
 case _LoadChart():
-return loadChart(_that.rawText);case _TextChanged():
+return loadChart(_that.songId,_that.rawText);case _TextChanged():
 return textChanged(_that.text);case _Transpose():
 return transpose(_that.steps);case _:
   throw StateError('Unexpected subclass');
@@ -170,10 +170,10 @@ return transpose(_that.steps);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String rawText)?  loadChart,TResult? Function( String text)?  textChanged,TResult? Function( int steps)?  transpose,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String songId,  String rawText)?  loadChart,TResult? Function( String text)?  textChanged,TResult? Function( int steps)?  transpose,}) {final _that = this;
 switch (_that) {
 case _LoadChart() when loadChart != null:
-return loadChart(_that.rawText);case _TextChanged() when textChanged != null:
+return loadChart(_that.songId,_that.rawText);case _TextChanged() when textChanged != null:
 return textChanged(_that.text);case _Transpose() when transpose != null:
 return transpose(_that.steps);case _:
   return null;
@@ -187,9 +187,10 @@ return transpose(_that.steps);case _:
 
 
 class _LoadChart implements ChordChartEvent {
-  const _LoadChart(this.rawText);
+  const _LoadChart(this.songId, this.rawText);
   
 
+ final  String songId;
  final  String rawText;
 
 /// Create a copy of ChordChartEvent
@@ -202,16 +203,16 @@ _$LoadChartCopyWith<_LoadChart> get copyWith => __$LoadChartCopyWithImpl<_LoadCh
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadChart&&(identical(other.rawText, rawText) || other.rawText == rawText));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadChart&&(identical(other.songId, songId) || other.songId == songId)&&(identical(other.rawText, rawText) || other.rawText == rawText));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,rawText);
+int get hashCode => Object.hash(runtimeType,songId,rawText);
 
 @override
 String toString() {
-  return 'ChordChartEvent.loadChart(rawText: $rawText)';
+  return 'ChordChartEvent.loadChart(songId: $songId, rawText: $rawText)';
 }
 
 
@@ -222,7 +223,7 @@ abstract mixin class _$LoadChartCopyWith<$Res> implements $ChordChartEventCopyWi
   factory _$LoadChartCopyWith(_LoadChart value, $Res Function(_LoadChart) _then) = __$LoadChartCopyWithImpl;
 @useResult
 $Res call({
- String rawText
+ String songId, String rawText
 });
 
 
@@ -239,9 +240,10 @@ class __$LoadChartCopyWithImpl<$Res>
 
 /// Create a copy of ChordChartEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? rawText = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? songId = null,Object? rawText = null,}) {
   return _then(_LoadChart(
-null == rawText ? _self.rawText : rawText // ignore: cast_nullable_to_non_nullable
+null == songId ? _self.songId : songId // ignore: cast_nullable_to_non_nullable
+as String,null == rawText ? _self.rawText : rawText // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -492,11 +494,11 @@ return editing(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( String rawText,  ChordChart parsedChart,  int transpositionSteps)?  editing,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( String songId,  String rawText,  ChordChart parsedChart,  int transpositionSteps)?  editing,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Editing() when editing != null:
-return editing(_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
+return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
   return orElse();
 
 }
@@ -514,11 +516,11 @@ return editing(_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( String rawText,  ChordChart parsedChart,  int transpositionSteps)  editing,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( String songId,  String rawText,  ChordChart parsedChart,  int transpositionSteps)  editing,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Editing():
-return editing(_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
+return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -535,11 +537,11 @@ return editing(_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( String rawText,  ChordChart parsedChart,  int transpositionSteps)?  editing,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( String songId,  String rawText,  ChordChart parsedChart,  int transpositionSteps)?  editing,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Editing() when editing != null:
-return editing(_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
+return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
   return null;
 
 }
@@ -583,9 +585,10 @@ String toString() {
 
 
 class _Editing implements ChordChartState {
-  const _Editing({required this.rawText, required this.parsedChart, required this.transpositionSteps});
+  const _Editing({required this.songId, required this.rawText, required this.parsedChart, required this.transpositionSteps});
   
 
+ final  String songId;
  final  String rawText;
  final  ChordChart parsedChart;
  final  int transpositionSteps;
@@ -600,16 +603,16 @@ _$EditingCopyWith<_Editing> get copyWith => __$EditingCopyWithImpl<_Editing>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Editing&&(identical(other.rawText, rawText) || other.rawText == rawText)&&(identical(other.parsedChart, parsedChart) || other.parsedChart == parsedChart)&&(identical(other.transpositionSteps, transpositionSteps) || other.transpositionSteps == transpositionSteps));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Editing&&(identical(other.songId, songId) || other.songId == songId)&&(identical(other.rawText, rawText) || other.rawText == rawText)&&(identical(other.parsedChart, parsedChart) || other.parsedChart == parsedChart)&&(identical(other.transpositionSteps, transpositionSteps) || other.transpositionSteps == transpositionSteps));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,rawText,parsedChart,transpositionSteps);
+int get hashCode => Object.hash(runtimeType,songId,rawText,parsedChart,transpositionSteps);
 
 @override
 String toString() {
-  return 'ChordChartState.editing(rawText: $rawText, parsedChart: $parsedChart, transpositionSteps: $transpositionSteps)';
+  return 'ChordChartState.editing(songId: $songId, rawText: $rawText, parsedChart: $parsedChart, transpositionSteps: $transpositionSteps)';
 }
 
 
@@ -620,7 +623,7 @@ abstract mixin class _$EditingCopyWith<$Res> implements $ChordChartStateCopyWith
   factory _$EditingCopyWith(_Editing value, $Res Function(_Editing) _then) = __$EditingCopyWithImpl;
 @useResult
 $Res call({
- String rawText, ChordChart parsedChart, int transpositionSteps
+ String songId, String rawText, ChordChart parsedChart, int transpositionSteps
 });
 
 
@@ -637,9 +640,10 @@ class __$EditingCopyWithImpl<$Res>
 
 /// Create a copy of ChordChartState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? rawText = null,Object? parsedChart = null,Object? transpositionSteps = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? songId = null,Object? rawText = null,Object? parsedChart = null,Object? transpositionSteps = null,}) {
   return _then(_Editing(
-rawText: null == rawText ? _self.rawText : rawText // ignore: cast_nullable_to_non_nullable
+songId: null == songId ? _self.songId : songId // ignore: cast_nullable_to_non_nullable
+as String,rawText: null == rawText ? _self.rawText : rawText // ignore: cast_nullable_to_non_nullable
 as String,parsedChart: null == parsedChart ? _self.parsedChart : parsedChart // ignore: cast_nullable_to_non_nullable
 as ChordChart,transpositionSteps: null == transpositionSteps ? _self.transpositionSteps : transpositionSteps // ignore: cast_nullable_to_non_nullable
 as int,

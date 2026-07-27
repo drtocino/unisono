@@ -1,11 +1,13 @@
 class ParsedSong {
   final String title;
-  final String lyrics;
   final String? artist;
+  final String formatType;
+  final String content;
 
   ParsedSong({
     required this.title,
-    required this.lyrics,
     this.artist,
+    required this.formatType,
+    required this.content,
   });
 }

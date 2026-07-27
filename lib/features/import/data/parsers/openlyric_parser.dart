@@ -39,13 +39,17 @@ class OpenLyricParser implements SongParser {
         }
         lyricsBuffer.writeln(); // Blank line between verses
       }
+      
+      final lyricsText = lyricsBuffer.toString().trim();
 
       return Right(ParsedSong(
         title: title,
-        lyrics: lyricsBuffer.toString().trim(),
+        artist: null,
+        formatType: 'lyrics',
+        content: lyricsText,
       ));
     } catch (e) {
-      return Left('Failed to parse OpenLyric file: \${e.toString()}');
+      return Left('Failed to parse OpenLyric file: ${e.toString()}');
     }
   }
 }

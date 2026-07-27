@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -33,7 +34,14 @@ class _SheetMusicViewerView extends StatelessWidget {
 
     if (result != null && result.files.single.path != null) {
       final file = File(result.files.single.path!);
-      final content = await file.readAsString();
+      final extension = result.files.single.extension?.toLowerCase();
+      String content;
+      if (extension == 'mxl') {
+        final bytes = await file.readAsBytes();
+        content = 'mxl_base64:${base64Encode(bytes)}';
+      } else {
+        content = await file.readAsString();
+      }
       if (context.mounted) {
         context.read<SheetMusicBloc>().add(
           SheetMusicEvent.loadFileContent('local_${DateTime.now().millisecondsSinceEpoch}', content),
@@ -67,7 +75,9 @@ class _SheetMusicViewerView extends StatelessWidget {
               return Stack(
                 children: [
                   SheetMusicCanvas(
-                    svgString: viewingState.svgContent,
+                    svgString: viewingState.pagesSvgContent.isNotEmpty
+                        ? viewingState.pagesSvgContent[viewingState.currentPage - 1]
+                        : '',
                     overlay: AnnotationOverlay(annotations: viewingState.annotations),
                   ),
                   Positioned(
@@ -75,10 +85,31 @@ class _SheetMusicViewerView extends StatelessWidget {
                     right: 16,
                     child: Card(
                       child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          'Page ${viewingState.currentPage} / ${viewingState.totalPages}',
-                          style: Theme.of(context).textTheme.bodyLarge,
+                        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.chevron_left),
+                              onPressed: viewingState.currentPage > 1
+                                  ? () => context.read<SheetMusicBloc>().add(
+                                        SheetMusicEvent.changePage(viewingState.currentPage - 1),
+                                      )
+                                  : null,
+                            ),
+                            Text(
+                              'Page ${viewingState.currentPage} / ${viewingState.totalPages}',
+                              style: Theme.of(context).textTheme.bodyLarge,
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.chevron_right),
+                              onPressed: viewingState.currentPage < viewingState.totalPages
+                                  ? () => context.read<SheetMusicBloc>().add(
+                                        SheetMusicEvent.changePage(viewingState.currentPage + 1),
+                                      )
+                                  : null,
+                            ),
+                          ],
                         ),
                       ),
                     ),

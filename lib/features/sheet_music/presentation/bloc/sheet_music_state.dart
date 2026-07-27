@@ -9,7 +9,7 @@ class SheetMusicState with _$SheetMusicState {
   const factory SheetMusicState.loading() = _Loading;
   const factory SheetMusicState.viewing({
     required String sheetId,
-    required String svgContent,
+    required List<String> pagesSvgContent,
     required int currentPage,
     required int totalPages,
     required List<Annotation> annotations,

@@ -28,16 +28,9 @@ class ChordChartEditorPage extends StatelessWidget {
                 return IconButton(
                   icon: const Icon(Icons.save),
                   onPressed: () {
-                    // Logic to save the raw text back to the song repository
                     final state = ctx.read<ChordChartBloc>().state;
-                    if (state is _Editing) {
-                      final content = state.rawText; // Not accessible here because _Editing is private, let's just use a simple callback for now
-                      // Actually, the BLoC state is public if we don't use private names in freezed, 
-                      // but we did. I should just use state.maybeWhen.
-                    }
-                    
                     state.maybeWhen(
-                      editing: (rawText, _, __) {
+                      editing: (songId, rawText, _, __) {
                         // TODO: Save to repository
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text('Saved locally')),
@@ -53,6 +46,7 @@ class ChordChartEditorPage extends StatelessWidget {
           ],
         ),
         body: ChordEditor(
+          songId: songId,
           initialText: initialContent.isEmpty ? '# Verse 1\nC' : initialContent,
         ),
       ),

@@ -99,6 +99,24 @@ class SongRepositoryImpl implements SongRepository {
   }
 
   @override
+  Future<Either<String, void>> updateSongFormat({
+    required String songId,
+    required String formatType,
+    required String content,
+  }) async {
+    try {
+      await localDataSource.updateSongFormat(
+        songId: songId,
+        formatType: formatType,
+        content: content,
+      );
+      return const Right(null);
+    } catch (e) {
+      return Left(e.toString());
+    }
+  }
+
+  @override
   Future<Either<String, String>> createCollection({
     required String name,
     required String ownerId,

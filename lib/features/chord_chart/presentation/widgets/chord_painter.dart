@@ -3,20 +3,18 @@ import 'package:unisono/features/chord_chart/domain/entities/chord_chart.dart';
 
 class ChordPainter extends CustomPainter {
   final ChordChart chart;
+  final Color textColor;
 
-  ChordPainter({required this.chart});
+  ChordPainter({required this.chart, required this.textColor});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final chordStyle = const TextStyle(
+    const chordStyle = TextStyle(
       color: Colors.blue,
       fontWeight: FontWeight.bold,
       fontSize: 16,
     );
-    final lyricStyle = const TextStyle(
-      color: Colors.black,
-      fontSize: 16,
-    );
+    final lyricStyle = TextStyle(color: textColor, fontSize: 16);
 
     double yOffset = 0;
 
@@ -25,7 +23,11 @@ class ChordPainter extends CustomPainter {
         final titlePainter = TextPainter(
           text: TextSpan(
             text: section.title,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.grey),
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+              color: Colors.grey,
+            ),
           ),
           textDirection: TextDirection.ltr,
         );
@@ -43,7 +45,7 @@ class ChordPainter extends CustomPainter {
               textDirection: TextDirection.ltr,
             );
             chordPainter.layout();
-            
+
             // Very simple alignment logic: approximate 9 pixels per character
             double xOffset = pos.position * 9.0;
             chordPainter.paint(canvas, Offset(xOffset, yOffset));

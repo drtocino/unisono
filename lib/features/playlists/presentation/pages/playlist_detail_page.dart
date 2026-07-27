@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:unisono/features/playlists/domain/entities/playlist_item.dart';
 import 'package:unisono/features/playlists/presentation/bloc/playlists_bloc.dart';
 import 'package:unisono/features/playlists/presentation/bloc/playlists_event.dart';
 import 'package:unisono/features/playlists/presentation/bloc/playlists_state.dart';
@@ -38,7 +37,9 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
           FilledButton(
             onPressed: () {
               if (controller.text.trim().isNotEmpty) {
-                _playlistsBloc.add(AddSongToPlaylistEvent(controller.text.trim()));
+                _playlistsBloc.add(
+                  AddSongToPlaylistEvent(controller.text.trim()),
+                );
                 Navigator.pop(ctx);
               }
             },
@@ -71,7 +72,8 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
       child: Scaffold(
         appBar: AppBar(
           title: BlocBuilder<PlaylistsBloc, PlaylistsState>(
-            builder: (context, state) => Text(state.selectedPlaylist?.name ?? 'Loading...'),
+            builder: (context, state) =>
+                Text(state.selectedPlaylist?.name ?? 'Loading...'),
           ),
           actions: [
             BlocBuilder<PlaylistsBloc, PlaylistsState>(
@@ -100,10 +102,20 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
         body: BlocConsumer<PlaylistsBloc, PlaylistsState>(
           listener: (context, state) {
             if (state.error != null) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.error!), backgroundColor: Colors.red));
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(state.error!),
+                  backgroundColor: Colors.red,
+                ),
+              );
             }
             if (state.successMessage != null) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.successMessage!), backgroundColor: Colors.green));
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(state.successMessage!),
+                  backgroundColor: Colors.green,
+                ),
+              );
             }
           },
           builder: (context, state) {
@@ -131,7 +143,7 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
               itemBuilder: (context, index) {
                 final item = items[index];
                 final song = state.songsCache[item.songId];
-                
+
                 return ListTile(
                   key: ValueKey(item.id),
                   title: Text(song?.title ?? 'Unknown Song (${item.songId})'),

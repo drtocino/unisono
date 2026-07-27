@@ -193,8 +193,7 @@ class _GroupDashboardPageState extends State<GroupDashboardPage> {
                     },
                     itemBuilder: (context) => [
                       const PopupMenuItem(value: GroupRole.admin, child: Text('Make Admin')),
-                      const PopupMenuItem(value: GroupRole.editor, child: Text('Make Editor')),
-                      const PopupMenuItem(value: GroupRole.viewer, child: Text('Make Viewer')),
+                      const PopupMenuItem(value: GroupRole.member, child: Text('Make Member')),
                     ],
                   ),
                 );

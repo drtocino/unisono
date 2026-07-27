@@ -6,5 +6,5 @@ abstract class AnnotationRepository {
 }
 
 abstract class SheetMusicRenderPort {
-  Future<RenderedPage?> renderSheet(String data, {int page = 1});
+  Future<RenderedDocument?> renderSheet(String data);
 }

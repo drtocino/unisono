@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:unisono/features/songbook/presentation/pages/library_page.dart';
@@ -14,23 +13,22 @@ final GoRouter appRouter = GoRouter(
   routes: [
     GoRoute(
       path: '/library',
-      builder: (context, state) => BlocProvider.value(
-        value: getIt<SongbookBloc>(),
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<SongbookBloc>(),
         child: const LibraryPage(),
       ),
     ),
     GoRoute(
       path: '/create',
-      builder: (context, state) => BlocProvider.value(
-        value: getIt<SongbookBloc>(),
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<SongbookBloc>(),
         child: const CreateSongPage(),
       ),
     ),
     GoRoute(
       path: '/song/:id',
-      builder: (context, state) => SongDetailPage(
-        songId: state.pathParameters['id']!,
-      ),
+      builder: (context, state) =>
+          SongDetailPage(songId: state.pathParameters['id']!),
     ),
     GoRoute(
       path: '/performance',

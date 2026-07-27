@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:unisono/features/import/data/parsers/propresenter_parser.dart';
 import 'package:unisono/features/import/data/parsers/openlyric_parser.dart';
-import 'package:unisono/features/songbook/domain/entities/song.dart';
 
 void main() {
   group('Import Mappers', () {
@@ -12,17 +11,14 @@ void main() {
         <RVTextElement text="Verse 1\nHello world" />
       </RVPresentation>
       ''';
-      
+
       final result = await parser.parse(xmlContent);
-      
+
       expect(result.isRight(), isTrue);
-      result.fold(
-        (l) => fail('Should be right'),
-        (r) {
-          expect(r.title, 'Test Song');
-          expect(r.lyrics, contains('Hello world'));
-        },
-      );
+      result.fold((l) => fail('Should be right'), (r) {
+        expect(r.title, 'Test Song');
+        expect(r.content, contains('Hello world'));
+      });
     });
 
     test('OpenLyricParser extracts title and lyrics', () async {
@@ -41,17 +37,14 @@ void main() {
         </lyrics>
       </song>
       ''';
-      
+
       final result = await parser.parse(xmlContent);
-      
+
       expect(result.isRight(), isTrue);
-      result.fold(
-        (l) => fail('Should be right'),
-        (r) {
-          expect(r.title, 'OpenLyric Song');
-          expect(r.lyrics, contains('Line 1\nLine 2'));
-        },
-      );
+      result.fold((l) => fail('Should be right'), (r) {
+        expect(r.title, 'OpenLyric Song');
+        expect(r.content, contains('Line 1\nLine 2'));
+      });
     });
   });
 }

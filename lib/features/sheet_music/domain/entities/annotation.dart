@@ -33,9 +33,10 @@ sealed class SheetMusic with _$SheetMusic {
 }
 
 // Data class to wrap the rendered output from Verovio
-class RenderedPage {
-  final String svgContent;
-  final int totalPages;
+class RenderedDocument {
+  final List<String> pages;
 
-  RenderedPage({required this.svgContent, required this.totalPages});
+  RenderedDocument({required this.pages});
+
+  int get totalPages => pages.length;
 }

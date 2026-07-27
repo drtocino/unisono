@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:fpdart/fpdart.dart';
 import 'package:unisono/features/songbook/domain/entities/song.dart';
 import 'package:unisono/features/songbook/data/repositories/song_repository_impl.dart';
 import 'package:unisono/features/songbook/data/datasources/song_local_data_source.dart';
@@ -30,10 +29,16 @@ void main() {
       const title = 'Test Song';
       const ownerId = 'user1';
       const formatType = 'chord_chart';
-      
-      when(mockLocalDataSource.cacheSong(any)).thenAnswer((_) async => Future.value());
-      when(mockLocalDataSource.cacheSongFormat(any)).thenAnswer((_) async => Future.value());
-      when(mockRemoteDataSource.createSong(any)).thenAnswer((_) async => Future.value());
+
+      when(
+        mockLocalDataSource.cacheSong(any),
+      ).thenAnswer((_) async => Future.value());
+      when(
+        mockLocalDataSource.cacheSongFormat(any),
+      ).thenAnswer((_) async => Future.value());
+      when(
+        mockRemoteDataSource.createSong(any),
+      ).thenAnswer((_) async => Future.value());
 
       // act
       final result = await repository.createSong(
@@ -44,13 +49,15 @@ void main() {
 
       // assert
       expect(result.isRight(), isTrue);
-      
-      final songCaptured = verify(mockLocalDataSource.cacheSong(captureAny)).captured.single as Song;
+
+      final songCaptured =
+          verify(mockLocalDataSource.cacheSong(captureAny)).captured.single
+              as Song;
       expect(songCaptured.title, title);
       expect(songCaptured.ownerId, ownerId);
-      
+
       verify(mockLocalDataSource.cacheSongFormat(any));
-      
+
       verify(mockRemoteDataSource.createSong(songCaptured));
     });
   });
@@ -64,7 +71,7 @@ void main() {
           title: 'Test Song',
           ownerType: 'user',
           ownerId: 'user1',
-        )
+        ),
       ];
       when(mockLocalDataSource.searchSongs(any)).thenAnswer((_) async => songs);
 

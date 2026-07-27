@@ -75,6 +75,33 @@ class MockSongLocalDataSource extends _i1.Mock
           as _i3.Future<_i4.Song?>);
 
   @override
+  _i3.Future<List<_i5.SongFormat>> getSongFormats(String? songId) =>
+      (super.noSuchMethod(
+            Invocation.method(#getSongFormats, [songId]),
+            returnValue: _i3.Future<List<_i5.SongFormat>>.value(
+              <_i5.SongFormat>[],
+            ),
+          )
+          as _i3.Future<List<_i5.SongFormat>>);
+
+  @override
+  _i3.Future<void> updateSongFormat({
+    required String? songId,
+    required String? formatType,
+    required String? content,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#updateSongFormat, [], {
+              #songId: songId,
+              #formatType: formatType,
+              #content: content,
+            }),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
   _i3.Future<void> cacheCollection(_i6.PersonalCollection? collection) =>
       (super.noSuchMethod(
             Invocation.method(#cacheCollection, [collection]),

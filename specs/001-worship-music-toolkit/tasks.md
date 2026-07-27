@@ -343,7 +343,7 @@ Task: "Create Song, SongFormat, and PersonalCollection domain entities in lib/fe
 
 ## Phase 14: Convergence
 
-- [ ] T108 Implement updateSongFormat in SongRepository and SongLocalDataSource to persist song format content changes per FR-004 (missing)
-- [ ] T109 Replace mocked AutoSaveLyrics usecase implementation with actual SongRepository.updateSongFormat calls per FR-014 (partial)
-- [ ] T110 Implement SaveChart usecase and wire it into ChordChartBloc to persist text and transposition changes per FR-002, FR-004 (missing)
-- [ ] T111 Ensure PropagateFormatEdits is called when saving linked formats (lyrics) so edits propagate to all linked instances per FR-048 (missing)
+- [x] T108 Implement updateSongFormat in SongRepository and SongLocalDataSource to persist song format content changes per FR-004 (missing)
+- [x] T109 Replace mocked AutoSaveLyrics usecase implementation with actual SongRepository.updateSongFormat calls per FR-014 (partial)
+- [x] T110 Implement SaveChart usecase and wire it into ChordChartBloc to persist text and transposition changes per FR-002, FR-004 (missing)
+- [x] T111 Ensure PropagateFormatEdits is called when saving linked formats (lyrics) so edits propagate to all linked instances per FR-048 (missing)

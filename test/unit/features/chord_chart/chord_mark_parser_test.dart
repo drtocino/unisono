@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:unisono/features/chord_chart/data/engines/chord_mark_parser.dart';
-import 'package:unisono/features/chord_chart/domain/entities/chord_chart.dart';
 
 void main() {
   group('ChordMarkParser', () {
@@ -23,7 +22,7 @@ Amazing grace
 
       final line = section.lines.first;
       expect(line.lyrics, 'Amazing grace');
-      
+
       expect(line.chords.length, 2);
       expect(line.chords[0].chord, 'C');
       expect(line.chords[0].position, 0); // Above 'A'

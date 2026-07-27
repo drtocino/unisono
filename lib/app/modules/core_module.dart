@@ -17,6 +17,8 @@ abstract class CoreModule {
 
   @preResolve
   @singleton
-  Future<VerovioAsyncService> get verovioAsyncService => 
-      VerovioAsyncService.spawn(resourcePath: 'assets/verovio');
+  Future<VerovioAsyncService> get verovioAsyncService async {
+    final resourcePath = await VerovioResourceManager.ensureVerovioAssetsReady();
+    return VerovioAsyncService.spawn(resourcePath: resourcePath);
+  }
 }
