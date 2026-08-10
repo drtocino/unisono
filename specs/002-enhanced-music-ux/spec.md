@@ -8,6 +8,16 @@
 
 **Input**: User description: "Music sheet viewer should allow to resize since the verovio package supports several sizes for the same sheet, it should also allow to view it in different sizes on the same screen. Chord charts should also allow to show grades instead of chords. Performance mode sometimes do not allow to exit the mode, fix that to be a button pressed for 3 seconds. Implement a music sheet editor, on music sheet creation it should create an empty file but with a C staff. Menu for creation should have a cards options for the selection of format, and display extra options when one of them is selected. Charts should also be able to view as just lyrics and also as just chords, also its display of chords if misaligned it should be perfect."
 
+## Clarifications
+
+### Session 2026-08-10
+
+- Q: Which editing operations should the sheet music editor include in this version (basic vs advanced scope)? → A: Note/rest entry plus basic editing — pitch, duration, rests, delete, ties, dynamics markings, and barline insertion. Tuplets, grace notes, articulations, multiple voices, and text annotations are out of scope for v1.
+- Q: What is the canonical term for chord numeral display (grades, numerals, Nashville Number System)? → A: "Nashville Numbers" is the canonical term. Avoid "grades" (ambiguous with academic scale degrees) and generic "numerals."
+- Q: Should zoom level, Nashville Numbers display, and view mode preferences be per-document or global? → A: Per-document. Each song/format remembers its own zoom, display mode, and view mode settings independently.
+- Q: How should the creation menu be presented (full-screen page, bottom sheet, or modal dialog)? → A: Bottom sheet that slides up from the bottom, overlaying the current songbook view, dismissible by swipe-down.
+- Q: Where should the performance mode exit button be placed? → A: Fixed top-right corner, semi-transparent icon that becomes fully opaque on touch.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 — Music Sheet Resizable Viewer (Priority: P1)
@@ -28,21 +38,21 @@ A musician viewing sheet music needs to adjust the size of the rendered notation
 
 ---
 
-### User Story 2 — Chord Chart Grade/Numeral Display (Priority: P1)
+### User Story 2 — Chord Chart Nashville Numbers Display (Priority: P1)
 
-A worship leader or musician wants to see chord charts displayed using Nashville Number System (grades/numerals) instead of absolute chord names. This allows the chart to be key-independent, making it easier to transpose on the fly during rehearsal or when a vocalist requests a key change. The user should be able to toggle between chord names and grade numerals on any chord chart.
+A worship leader or musician wants to see chord charts displayed using Nashville Numbers instead of absolute chord names. This allows the chart to be key-independent, making it easier to transpose on the fly during rehearsal or when a vocalist requests a key change. The user should be able to toggle between chord names and Nashville Numbers on any chord chart.
 
-**Why this priority**: The Nashville Number System is a standard tool in worship and session musician contexts. Supporting it greatly expands the usefulness of chord charts for transposition-heavy workflows and aligns with the existing transposition feature.
+**Why this priority**: Nashville Numbers are a standard tool in worship and session musician contexts. Supporting them greatly expands the usefulness of chord charts for transposition-heavy workflows and aligns with the existing transposition feature.
 
-**Independent Test**: A user can open any chord chart and toggle between standard chord names (e.g., Am, G, C) and Nashville numerals (e.g., vi, V, I) based on the song's declared key—all offline.
+**Independent Test**: A user can open any chord chart and toggle between standard chord names (e.g., Am, G, C) and Nashville Numbers (e.g., vi, V, I) based on the song's declared key—all offline.
 
 **Acceptance Scenarios**:
 
-1. **Given** a chord chart has a declared key (e.g., key of C), **When** the user selects "Show as Grades/Numerals," **Then** all chord symbols are converted to their corresponding Nashville numbers (C→I, Dm→ii, Em→iii, F→IV, G→V, Am→vi, Bdim→vii°) and displayed in place of the original chord names.
-2. **Given** a chord chart is displayed in numeral mode, **When** the user switches back to "Show as Chords," **Then** all numerals revert to the absolute chord names in the current key.
-3. **Given** a chord chart contains extended or altered chords (e.g., Cmaj7, G/B, Fsus4), **When** displayed in numeral mode, **Then** the extensions and alterations are preserved (e.g., Imaj7, V/vii, IVsus4).
-4. **Given** a chord chart has no declared key, **When** the user selects numeral display, **Then** the system prompts the user to set a key before converting, and does not display incorrect numerals.
-5. **Given** a chord chart is in numeral mode and the user transposes to a new key, **When** the transposition is applied, **Then** the numerals remain unchanged (since they are key-independent) but switching back to chord name view reflects the new key's chord names.
+1. **Given** a chord chart has a declared key (e.g., key of C), **When** the user selects "Show as Nashville Numbers," **Then** all chord symbols are converted to their corresponding Nashville Numbers (C→I, Dm→ii, Em→iii, F→IV, G→V, Am→vi, Bdim→vii°) and displayed in place of the original chord names.
+2. **Given** a chord chart is displayed in Nashville Numbers mode, **When** the user switches back to "Show as Chords," **Then** all Nashville Numbers revert to the absolute chord names in the current key.
+3. **Given** a chord chart contains extended or altered chords (e.g., Cmaj7, G/B, Fsus4), **When** displayed in Nashville Numbers mode, **Then** the extensions and alterations are preserved (e.g., Imaj7, V/vii, IVsus4).
+4. **Given** a chord chart has no declared key, **When** the user selects Nashville Numbers display, **Then** the system prompts the user to set a key before converting, and does not display incorrect numbers.
+5. **Given** a chord chart is in Nashville Numbers mode and the user transposes to a new key, **When** the transposition is applied, **Then** the Nashville Numbers remain unchanged (since they are key-independent) but switching back to chord name view reflects the new key's chord names.
 
 ---
 
@@ -56,7 +66,7 @@ A musician in performance mode sometimes cannot exit the mode due to accidental 
 
 **Acceptance Scenarios**:
 
-1. **Given** a user is in performance mode, **When** they locate the exit button, **Then** a small, non-intrusive exit icon is visible in a consistent screen position (e.g., top-right corner) that does not interfere with content.
+1. **Given** a user is in performance mode, **When** they look for the exit control, **Then** a semi-transparent exit icon is visible in the fixed top-right corner of the screen, becoming fully opaque when touched, and does not interfere with content scrolling or reading.
 2. **Given** a user presses and holds the exit button, **When** they have held it for 3 continuous seconds, **Then** performance mode exits and the user returns to the editing/browsing view.
 3. **Given** a user presses and holds the exit button, **When** a circular progress indicator fills over the 3-second duration, **Then** the user has clear visual feedback of how long they must continue holding.
 4. **Given** a user presses the exit button but releases before 3 seconds, **When** they lift their finger, **Then** the progress resets and performance mode remains active—no partial exit occurs.
@@ -66,7 +76,7 @@ A musician in performance mode sometimes cannot exit the mode due to accidental 
 
 ### User Story 4 — Music Sheet Editor with Default C Staff (Priority: P2)
 
-A musician wants to create new sheet music directly within the app rather than only importing files. When creating a new sheet music entry, the editor should generate an empty MusicXML document pre-configured with a treble clef C major staff (no key signature accidentals, 4/4 time), ready for the musician to begin notating. The editor provides basic notation input capabilities.
+A musician wants to create new sheet music directly within the app rather than only importing files. When creating a new sheet music entry, the editor should generate an empty MusicXML document pre-configured with a treble clef C major staff (no key signature accidentals, 4/4 time), ready for the musician to begin notating. The editor provides note and rest entry with basic editing operations: pitch selection, duration selection, rest placement, note deletion, ties between notes, dynamics markings, and barline insertion. Advanced features (tuplets, grace notes, articulations, multiple voices per staff, text annotations) are out of scope for this version.
 
 **Why this priority**: The ability to create sheet music in-app completes the content creation story. Currently, users can only import sheet music files—this feature turns the viewer into a full editor, paralleling the chord chart and lyric editors.
 
@@ -84,7 +94,7 @@ A musician wants to create new sheet music directly within the app rather than o
 
 ### User Story 5 — Card-Based Creation Menu (Priority: P2)
 
-When a user wants to create a new song, the creation menu should present format options (Chord Chart, Lyrics, Sheet Music) as visually distinct cards rather than a plain list or dropdown. Selecting a card should reveal additional format-specific options (e.g., key, time signature, template selection) before the user proceeds to the editor.
+When a user wants to create a new song, the creation menu should appear as a bottom sheet that slides up from the current songbook view. It presents format options (Chord Chart, Lyrics, Sheet Music) as visually distinct cards. Selecting a card reveals additional format-specific options (e.g., key, time signature, template selection) within the bottom sheet before the user proceeds to the editor. The bottom sheet is dismissible by swiping down.
 
 **Why this priority**: The creation flow is a first-impression moment for new users. A well-designed card-based menu with contextual options reduces friction, communicates available formats clearly, and guides users to provide relevant metadata upfront.
 
@@ -92,7 +102,7 @@ When a user wants to create a new song, the creation menu should present format 
 
 **Acceptance Scenarios**:
 
-1. **Given** a user taps "Add Song" or the creation action, **When** the creation menu appears, **Then** three visually distinct cards are displayed for "Chord Chart," "Lyrics," and "Sheet Music," each with an icon and brief description.
+1. **Given** a user taps "Add Song" or the creation action, **When** the creation bottom sheet appears, **Then** three visually distinct cards are displayed for "Chord Chart," "Lyrics," and "Sheet Music," each with an icon and brief description, overlaying the current songbook view.
 2. **Given** a user selects the "Chord Chart" card, **When** the card is selected, **Then** additional options appear below or within the card: song title (required), artist (optional), key (optional dropdown), and tempo (optional).
 3. **Given** a user selects the "Lyrics" card, **When** the card is selected, **Then** additional options appear: song title (required), artist (optional), and an option to start from a template or blank.
 4. **Given** a user selects the "Sheet Music" card, **When** the card is selected, **Then** additional options appear: song title (required), artist (optional), key signature (default C major), time signature (default 4/4), and clef selection (default treble).
@@ -122,7 +132,7 @@ A musician viewing a chord chart needs the ability to switch between three disti
 
 ### Edge Cases
 
-- What happens when a user attempts to show grades/numerals on a chord chart with non-standard or ambiguous chords (e.g., polychords, slash chords with non-diatonic bass notes)? → The system displays the best approximation with the slash bass note shown as a separate numeral (e.g., V/3) and flags truly unresolvable chords with a visual indicator.
+- What happens when a user attempts to show Nashville Numbers on a chord chart with non-standard or ambiguous chords (e.g., polychords, slash chords with non-diatonic bass notes)? → The system displays the best approximation with the slash bass note shown as a separate number (e.g., V/3) and flags truly unresolvable chords with a visual indicator.
 - How does the system handle sheet music zoom at extreme levels (e.g., 10% or 500%)? → Zoom is clamped to a reasonable range (25%–400%) with the UI disabling further zoom beyond bounds.
 - What happens if the 3-second exit press timer is interrupted by a system event (incoming call, notification overlay)? → The timer resets on any interruption; the user must restart the 3-second hold.
 - What happens when a user tries to create sheet music but the Verovio engine fails to initialize? → The system shows a clear error message and offers to create the entry as a placeholder that will render once the engine is available.
@@ -136,38 +146,39 @@ A musician viewing a chord chart needs the ability to switch between three disti
 - **FR-001**: System MUST render sheet music at multiple predefined zoom levels (Small, Medium, Large, Full Width) using the Verovio rendering engine with no quality degradation.
 - **FR-002**: System MUST support pinch-to-zoom and toolbar button zoom controls for sheet music, clamped between 25% and 400%.
 - **FR-003**: System MUST provide a split-view mode for sheet music that displays two independently zoomable panes of the same document.
-- **FR-004**: System MUST convert chord symbols to Nashville Number System numerals based on the song's declared key, preserving chord extensions and alterations.
-- **FR-005**: System MUST allow toggling between chord name display and numeral display on any chord chart.
-- **FR-006**: System MUST prompt the user to set a key before allowing numeral display on a chart with no declared key.
+- **FR-004**: System MUST convert chord symbols to Nashville Numbers based on the song's declared key, preserving chord extensions and alterations.
+- **FR-005**: System MUST allow toggling between chord name display and Nashville Numbers display on any chord chart.
+- **FR-006**: System MUST prompt the user to set a key before allowing Nashville Numbers display on a chart with no declared key.
 - **FR-007**: System MUST provide a performance mode exit mechanism via a single button requiring exactly 3 seconds of continuous press.
 - **FR-008**: System MUST display a circular progress indicator during the exit button hold that fills over the 3-second duration.
 - **FR-009**: System MUST reset the exit progress if the user releases before 3 seconds, keeping performance mode active.
-- **FR-010**: System MUST guarantee the exit button is always visible and functional in performance mode across all format types.
+- **FR-010**: System MUST position the exit button in the fixed top-right corner of the screen during performance mode, rendered as a semi-transparent icon that becomes fully opaque on touch, always visible and functional across all format types.
 - **FR-011**: System MUST generate a valid MusicXML document with a treble clef, C major key signature, 4/4 time signature, and 4 empty measures when creating new sheet music.
-- **FR-012**: System MUST provide a basic notation editor allowing placement of notes on the staff with selectable duration and pitch.
+- **FR-012**: System MUST provide a notation editor supporting: note entry (selectable pitch and duration), rest placement, note deletion, ties between adjacent notes, dynamics markings (pp, p, mp, mf, f, ff), and barline insertion. Tuplets, grace notes, articulations, multiple voices per staff, and text annotations are explicitly out of scope for v1.
 - **FR-013**: System MUST persist sheet music content as valid MusicXML and render it correctly via the Verovio engine.
-- **FR-014**: System MUST present format selection as visually distinct cards (Chord Chart, Lyrics, Sheet Music) in the creation menu.
+- **FR-014**: System MUST present format selection as visually distinct cards (Chord Chart, Lyrics, Sheet Music) in a bottom sheet that slides up from the current view, dismissible by swipe-down.
 - **FR-015**: System MUST reveal format-specific metadata fields (key, time signature, clef, tempo, template) when a creation card is selected.
 - **FR-016**: System MUST support three view modes for chord charts: Full (chords + lyrics), Lyrics Only, and Chords Only.
 - **FR-017**: System MUST align each chord symbol's horizontal position precisely above the first character of its target syllable at any font size.
 - **FR-018**: System MUST maintain correct chord-syllable alignment when lyrics wrap to new lines on narrow screens.
 - **FR-019**: System MUST preserve scroll position when switching between chord chart view modes.
 - **FR-020**: System MUST allow view mode toggling in both editing and performance contexts.
+- **FR-021**: System MUST persist zoom level, Nashville Numbers display preference, and view mode preference per-document (keyed by song format ID) so each song remembers its own settings across sessions.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Sheet Music Rendering Configuration**: Represents a user's zoom preferences and split-view state for a given sheet music document. Attributes include zoom level, split-view enabled flag, and pane-specific zoom levels.
-- **Chord Display Mode**: A per-chart rendering preference indicating whether to display absolute chord names or Nashville numerals. Stored as a view-layer preference, not modifying the underlying chord data.
+- **Sheet Music Rendering Configuration**: Represents a user's zoom preferences and split-view state for a specific sheet music document. Persisted per-document. Attributes include zoom level, split-view enabled flag, and pane-specific zoom levels. Keyed by song format ID.
+- **Chord Display Mode**: A per-document rendering preference indicating whether to display absolute chord names or Nashville Numbers for a specific chord chart. Persisted per song format. Stored as a view-layer preference, not modifying the underlying chord data.
 - **Music Sheet Document**: A MusicXML document representing a piece of sheet music. Created with default C major configuration or imported from external files. Supports editing operations that modify the XML structure.
 - **Creation Menu Selection State**: Transient UI state tracking which format card is selected and the current values of format-specific metadata fields.
-- **Chord Chart View Mode**: An enumeration (Full, LyricsOnly, ChordsOnly) controlling which elements of a chord chart are rendered. Applied at the view layer without modifying stored data.
+- **Chord Chart View Mode**: A per-document enumeration (Full, LyricsOnly, ChordsOnly) controlling which elements of a chord chart are rendered. Persisted per song format. Applied at the view layer without modifying stored data.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
 - **SC-001**: Users can adjust sheet music rendering size within 1 second and the notation re-renders without any frame drops below 60fps.
-- **SC-002**: 100% of chord symbols in a chart are correctly converted to Nashville numerals when a key is declared, with zero conversion errors for standard diatonic and common extended chords.
+- **SC-002**: 100% of chord symbols in a chart are correctly converted to Nashville Numbers when a key is declared, with zero conversion errors for standard diatonic and common extended chords.
 - **SC-003**: Users can exit performance mode within 4 seconds (3-second hold + 1 second transition) on every attempt, with a 100% success rate—zero instances of being stuck.
 - **SC-004**: New sheet music creation produces a valid, renderable document in under 2 seconds, ready for immediate editing.
 - **SC-005**: Users can select a format and begin creating a song within 3 taps from the songbook view.
@@ -179,7 +190,7 @@ A musician viewing a chord chart needs the ability to switch between three disti
 
 - The existing Verovio Flutter integration supports dynamic resizing and re-rendering at different scale factors without requiring a full engine restart.
 - The current chord chart data model stores chord-to-syllable position mappings that can be used to compute precise alignment at render time.
-- Nashville Number System conversion covers standard Western harmony (major/minor diatonic chords plus common extensions). Exotic or microtonal tuning systems are out of scope.
+- Nashville Numbers conversion covers standard Western harmony (major/minor diatonic chords plus common extensions). Exotic or microtonal tuning systems are out of scope.
 - The MusicXML editor provides basic note entry (pitch, duration, rest) but does not attempt to replicate a full professional notation editor (e.g., no MIDI input, no real-time audio playback of entered notes in v1).
 - The existing creation flow (currently a simple form or dialog) can be replaced with the card-based menu without breaking existing data flows or navigation.
 - Performance mode already has some form of exit mechanism; this feature replaces it entirely with the 3-second long-press approach rather than adding an alternative alongside the existing one.

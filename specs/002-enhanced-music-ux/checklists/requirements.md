@@ -32,4 +32,4 @@
 ## Notes
 
 - "Verovio" and "MusicXML" are referenced as domain-level terms (the rendering engine and interchange format already integrated into the app). These are acceptable as they describe what the user interacts with, not prescriptive implementation choices.
-- All 16 checklist items pass. Spec is ready for `/speckit-clarify` or `/speckit-plan`.
+- Re-validated after `/speckit-clarify` session (2026-08-10, 5 questions). All 16 items remain passing. Spec is ready for `/speckit-plan`.
