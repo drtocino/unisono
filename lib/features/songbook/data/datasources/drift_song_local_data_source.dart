@@ -54,7 +54,8 @@ class DriftSongLocalDataSource implements SongLocalDataSource {
 
   @override
   Future<List<entity.Song>> searchSongs(String query) async {
-    final queryExpr = database.select(database.songs);
+    final queryExpr = database.select(database.songs)
+      ..where((t) => t.deletedAt.isNull());
     
     if (query.isNotEmpty) {
       queryExpr.where((t) => t.title.like('%$query%') | t.artist.like('%$query%'));
@@ -104,7 +105,7 @@ class DriftSongLocalDataSource implements SongLocalDataSource {
   @override
   Future<List<entity_format.SongFormat>> getSongFormats(String songId) async {
     final queryExpr = database.select(database.songFormats)
-      ..where((t) => t.songId.equals(songId));
+      ..where((t) => t.songId.equals(songId) & t.deletedAt.isNull());
 
     final results = await queryExpr.get();
 
@@ -191,5 +192,28 @@ class DriftSongLocalDataSource implements SongLocalDataSource {
     }
     
     return collections;
+  }
+
+  @override
+  Future<void> deleteSong(String id) async {
+    await database.transaction(() async {
+      // Soft delete the song
+      await (database.update(database.songs)..where((t) => t.id.equals(id))).write(
+        SongsCompanion(
+          deletedAt: Value(DateTime.now()),
+          syncStatus: const Value('pending'),
+          updatedAt: Value(DateTime.now()),
+        ),
+      );
+
+      // Soft delete associated formats
+      await (database.update(database.songFormats)..where((t) => t.songId.equals(id))).write(
+        SongFormatsCompanion(
+          deletedAt: Value(DateTime.now()),
+          syncStatus: const Value('pending'),
+          updatedAt: Value(DateTime.now()),
+        ),
+      );
+    });
   }
 }

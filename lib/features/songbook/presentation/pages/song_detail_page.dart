@@ -1,6 +1,9 @@
+import 'dart:io';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:unisono/features/songbook/domain/entities/song.dart';
 import 'package:unisono/features/songbook/domain/entities/song_format.dart';
 import 'package:unisono/features/songbook/domain/repositories/song_repository.dart';
@@ -14,6 +17,8 @@ import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_event
 import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_state.dart';
 import 'package:unisono/features/sheet_music/presentation/widgets/sheet_music_canvas.dart';
 import 'package:unisono/features/sheet_music/presentation/widgets/annotation_overlay.dart';
+import 'package:unisono/features/song_linking/presentation/widgets/link_formats_dialog.dart';
+import 'package:unisono/features/song_linking/domain/usecases/link_formats.dart';
 
 class SongDetailPage extends StatelessWidget {
   final String songId;
@@ -43,6 +48,7 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
   String? _error;
   late TabController _tabController;
   bool _loading = true;
+  bool _isChordReadOnly = false;
 
   @override
   void initState() {
@@ -81,6 +87,9 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
               length: formats.isNotEmpty ? formats.length : 1,
               vsync: this,
             );
+            _tabController.addListener(() {
+              if (mounted) setState(() {});
+            });
 
             setState(() {
               _song = song;
@@ -91,6 +100,37 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
         );
       },
     );
+  }
+
+  Future<void> _pickSheetMusicFile(BuildContext context, SongFormat format) async {
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['xml', 'musicxml', 'mxl', 'mei'],
+    );
+
+    if (result != null && result.files.single.path != null) {
+      final file = File(result.files.single.path!);
+      final extension = result.files.single.extension?.toLowerCase();
+      String content;
+      if (extension == 'mxl') {
+        final bytes = await file.readAsBytes();
+        content = 'mxl_base64:${base64Encode(bytes)}';
+      } else {
+        content = await file.readAsString();
+      }
+
+      // Save to repository
+      await _repo.updateSongFormat(
+        songId: format.songId,
+        formatType: format.formatType,
+        content: content,
+      );
+
+      // Reload song data
+      if (mounted) {
+        _load();
+      }
+    }
   }
 
   @override
@@ -125,8 +165,10 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
       return Scaffold(
         appBar: AppBar(title: const Text('Song')),
         body: Center(
-          child: Text('Error: $_error',
-              style: const TextStyle(color: Colors.red)),
+          child: Text(
+            'Error: $_error',
+            style: const TextStyle(color: Colors.red),
+          ),
         ),
       );
     }
@@ -142,8 +184,10 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
             children: [
               const Icon(Icons.music_note, size: 64, color: Colors.grey),
               const SizedBox(height: 16),
-              const Text('No content yet.',
-                  style: TextStyle(fontSize: 18, color: Colors.grey)),
+              const Text(
+                'No content yet.',
+                style: TextStyle(fontSize: 18, color: Colors.grey),
+              ),
               const SizedBox(height: 8),
               const Text('Add a format from the library to get started.'),
             ],
@@ -159,13 +203,71 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(song.title,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              Text(
+                song.title,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               if (song.artist != null)
-                Text(song.artist!,
-                    style: const TextStyle(fontSize: 13, color: Colors.white70)),
+                Text(
+                  song.artist!,
+                  style: const TextStyle(fontSize: 13, color: Colors.white70),
+                ),
             ],
           ),
+          actions: [
+            if (_formats.isNotEmpty &&
+                _formats[_tabController.index].formatType == 'chord_chart')
+              IconButton(
+                icon: Icon(_isChordReadOnly ? Icons.edit : Icons.visibility),
+                tooltip: _isChordReadOnly ? 'Edit Mode' : 'View Mode',
+                onPressed: () {
+                  setState(() {
+                    _isChordReadOnly = !_isChordReadOnly;
+                  });
+                },
+              ),
+            if (_formats.isNotEmpty &&
+                _formats[_tabController.index].formatType == 'sheet_music')
+              IconButton(
+                icon: const Icon(Icons.folder_open),
+                tooltip: 'Import Sheet Music',
+                onPressed: () => _pickSheetMusicFile(context, _formats[_tabController.index]),
+              ),
+            IconButton(
+              icon: const Icon(Icons.link),
+              tooltip: 'Link Formats',
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (_) => LinkFormatsDialog(
+                    currentSongId: widget.songId,
+                    onLink: (linkedSongId) async {
+                      final usecase = GetIt.I<LinkFormats>();
+                      final result = await usecase(widget.songId, linkedSongId);
+                      
+                      result.fold(
+                        (err) {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('Error linking: $err')),
+                            );
+                          }
+                        },
+                        (_) {
+                          if (context.mounted) {
+                            _load();
+                          }
+                        },
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+          ],
           bottom: _formats.length > 1
               ? TabBar(
                   controller: _tabController,
@@ -191,7 +293,10 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
           create: (_) => GetIt.I<ChordChartBloc>(),
           child: ChordEditor(
             songId: widget.songId,
-            initialText: format.content.isEmpty ? '# Verse 1\nC' : format.content,
+            initialText: format.content.isEmpty
+                ? '# Verse 1\nC'
+                : format.content,
+            readOnly: _isChordReadOnly,
           ),
         );
 
@@ -199,14 +304,16 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
         // Embed lyric widgets directly to avoid the LyricEditorPage Scaffold/AppBar
         return BlocProvider(
           create: (_) => GetIt.I<LyricBloc>()
-            ..add(LyricEvent.loadSheet(
-                songId: format.songId, rawText: format.content)),
+            ..add(
+              LyricEvent.loadSheet(
+                songId: format.songId,
+                rawText: format.content,
+              ),
+            ),
           child: Column(
             children: [
               const LyricSectionNavigator(),
-              Expanded(
-                child: LyricEditorField(initialText: format.content),
-              ),
+              Expanded(child: LyricEditorField(initialText: format.content)),
             ],
           ),
         );
@@ -215,30 +322,39 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
         // Embed the sheet music body without the file picker AppBar
         return BlocProvider(
           create: (_) => GetIt.I<SheetMusicBloc>()
-            ..add(SheetMusicEvent.loadFileContent(format.songId, format.content)),
+            ..add(
+              SheetMusicEvent.loadFileContent(format.songId, format.content),
+            ),
           child: BlocBuilder<SheetMusicBloc, SheetMusicState>(
             builder: (context, state) {
               return state.map(
                 initial: (_) => const Center(
                   child: Text(
-                      'Tap the \u{1F4C2} icon in the top bar to import a MusicXML or MEI file.'),
+                    'Tap the \u{1F4C2} icon in the top bar to import a MusicXML or MEI file.',
+                  ),
                 ),
-                loading: (_) => const Center(child: CircularProgressIndicator()),
+                loading: (_) =>
+                    const Center(child: CircularProgressIndicator()),
                 viewing: (viewingState) => Stack(
                   children: [
                     SheetMusicCanvas(
                       svgString: viewingState.pagesSvgContent.isNotEmpty
-                          ? viewingState.pagesSvgContent[viewingState.currentPage - 1]
+                          ? viewingState
+                                .pagesSvgContent[viewingState.currentPage - 1]
                           : '',
                       overlay: AnnotationOverlay(
-                          annotations: viewingState.annotations),
+                        annotations: viewingState.annotations,
+                      ),
                     ),
                     Positioned(
                       bottom: 16,
                       right: 16,
                       child: Card(
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8.0,
+                            vertical: 4.0,
+                          ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -246,8 +362,10 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
                                 icon: const Icon(Icons.chevron_left),
                                 onPressed: viewingState.currentPage > 1
                                     ? () => context.read<SheetMusicBloc>().add(
-                                          SheetMusicEvent.changePage(viewingState.currentPage - 1),
-                                        )
+                                        SheetMusicEvent.changePage(
+                                          viewingState.currentPage - 1,
+                                        ),
+                                      )
                                     : null,
                               ),
                               Text(
@@ -255,10 +373,14 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
                               ),
                               IconButton(
                                 icon: const Icon(Icons.chevron_right),
-                                onPressed: viewingState.currentPage < viewingState.totalPages
+                                onPressed:
+                                    viewingState.currentPage <
+                                        viewingState.totalPages
                                     ? () => context.read<SheetMusicBloc>().add(
-                                          SheetMusicEvent.changePage(viewingState.currentPage + 1),
-                                        )
+                                        SheetMusicEvent.changePage(
+                                          viewingState.currentPage + 1,
+                                        ),
+                                      )
                                     : null,
                               ),
                             ],
@@ -269,8 +391,10 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
                   ],
                 ),
                 error: (e) => Center(
-                  child: Text('Error: ${e.message}',
-                      style: const TextStyle(color: Colors.red)),
+                  child: Text(
+                    'Error: ${e.message}',
+                    style: const TextStyle(color: Colors.red),
+                  ),
                 ),
               );
             },

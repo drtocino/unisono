@@ -97,6 +97,19 @@ class MockSongRepository extends _i1.Mock implements _i2.SongRepository {
           as _i3.Future<_i4.Either<String, _i6.Song>>);
 
   @override
+  _i3.Future<_i4.Either<String, void>> deleteSong(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#deleteSong, [id]),
+            returnValue: _i3.Future<_i4.Either<String, void>>.value(
+              _i5.dummyValue<_i4.Either<String, void>>(
+                this,
+                Invocation.method(#deleteSong, [id]),
+              ),
+            ),
+          )
+          as _i3.Future<_i4.Either<String, void>>);
+
+  @override
   _i3.Future<_i4.Either<String, List<_i7.SongFormat>>> getSongFormats(
     String? songId,
   ) =>

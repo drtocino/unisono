@@ -89,6 +89,16 @@ class SongRepositoryImpl implements SongRepository {
   }
 
   @override
+  Future<Either<String, void>> deleteSong(String id) async {
+    try {
+      await localDataSource.deleteSong(id);
+      return const Right(null);
+    } catch (e) {
+      return Left(e.toString());
+    }
+  }
+
+  @override
   Future<Either<String, List<SongFormat>>> getSongFormats(String songId) async {
     try {
       final formats = await localDataSource.getSongFormats(songId);

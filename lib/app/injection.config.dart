@@ -96,8 +96,10 @@ import '../features/songbook/domain/repositories/song_repository.dart'
     as _i1028;
 import '../features/songbook/domain/usecases/create_collection.dart' as _i697;
 import '../features/songbook/domain/usecases/create_song.dart' as _i937;
+import '../features/songbook/domain/usecases/delete_song.dart' as _i530;
 import '../features/songbook/domain/usecases/get_collections.dart' as _i1041;
 import '../features/songbook/domain/usecases/search_songs.dart' as _i59;
+import '../features/songbook/domain/usecases/update_collection.dart' as _i494;
 import '../features/songbook/presentation/bloc/songbook_bloc.dart' as _i514;
 import '../features/sync/data/repositories/supabase_sync_adapter.dart' as _i495;
 import '../features/sync/domain/repositories/sync_repository.dart' as _i496;
@@ -122,7 +124,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i133.LyricParser>(() => _i133.LyricParser());
     gh.factory<_i138.ConfigureAutoScroll>(() => _i138.ConfigureAutoScroll());
     gh.factory<_i98.StartPerformance>(() => _i98.StartPerformance());
-    gh.factory<_i423.SyncStatusBloc>(() => _i423.SyncStatusBloc());
     await gh.singletonAsync<_i573.VerovioAsyncService>(
       () => coreModule.verovioAsyncService,
       preResolve: true,
@@ -199,6 +200,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i868.LinkingRepository>(
       () => _i178.LinkingRepositoryImpl(gh<_i505.LinkingLocalDataSource>()),
     );
+    gh.factory<_i423.SyncStatusBloc>(
+      () => _i423.SyncStatusBloc(gh<_i828.SyncEngine>()),
+    );
     gh.factory<_i999.SheetMusicBloc>(
       () => _i999.SheetMusicBloc(
         renderPort: gh<_i257.SheetMusicRenderPort>(),
@@ -251,11 +255,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i937.CreateSong>(
       () => _i937.CreateSong(gh<_i1028.SongRepository>()),
     );
+    gh.factory<_i530.DeleteSong>(
+      () => _i530.DeleteSong(gh<_i1028.SongRepository>()),
+    );
     gh.factory<_i1041.GetCollections>(
       () => _i1041.GetCollections(gh<_i1028.SongRepository>()),
     );
     gh.factory<_i59.SearchSongs>(
       () => _i59.SearchSongs(gh<_i1028.SongRepository>()),
+    );
+    gh.factory<_i494.UpdateCollection>(
+      () => _i494.UpdateCollection(gh<_i1028.SongRepository>()),
     );
     gh.factory<_i618.AutoSaveLyrics>(
       () => _i618.AutoSaveLyrics(
@@ -272,19 +282,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i573.UpdateMemberRole>(
       () => _i573.UpdateMemberRole(gh<_i1048.GroupRepository>()),
     );
+    gh.factory<_i671.ChordChartBloc>(
+      () => _i671.ChordChartBloc(
+        gh<_i790.ParseChordMark>(),
+        gh<_i155.TransposeChart>(),
+        gh<_i429.SaveChart>(),
+      ),
+    );
     gh.factory<_i514.SongbookBloc>(
       () => _i514.SongbookBloc(
         createSong: gh<_i937.CreateSong>(),
         searchSongs: gh<_i59.SearchSongs>(),
         getCollections: gh<_i1041.GetCollections>(),
         createCollection: gh<_i697.CreateCollection>(),
-      ),
-    );
-    gh.factory<_i671.ChordChartBloc>(
-      () => _i671.ChordChartBloc(
-        gh<_i790.ParseChordMark>(),
-        gh<_i155.TransposeChart>(),
-        gh<_i429.SaveChart>(),
+        updateCollection: gh<_i494.UpdateCollection>(),
+        deleteSong: gh<_i530.DeleteSong>(),
       ),
     );
     gh.factory<_i350.GroupsBloc>(

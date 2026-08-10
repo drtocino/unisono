@@ -8,5 +8,6 @@ sealed class SyncStatusState with _$SyncStatusState {
     @Default(SyncStateStatus.idle) SyncStateStatus status,
     DateTime? lastSyncTime,
     String? lastErrorMessage,
+    Conflict? pendingConflict,
   }) = _SyncStatusState;
 }

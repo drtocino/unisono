@@ -13,12 +13,19 @@ class LinkingLocalDataSourceImpl implements LinkingLocalDataSource {
   @override
   Future<void> linkFormats(String songId1, String songId2) async {
     await database.transaction(() async {
-      // By convention, we'll set songId2's linkedSongId to songId1
-      // or we can set them to point to each other.
-      // We will set songId2.linkedSongId = songId1.
+      // Migrate formats from songId2 to songId1
+      await (database.update(database.songFormats)..where((t) => t.songId.equals(songId2))).write(
+        SongFormatsCompanion(
+          songId: Value(songId1),
+          updatedAt: Value(DateTime.now()),
+        ),
+      );
+
+      // Soft-delete songId2
       await (database.update(database.songs)..where((t) => t.id.equals(songId2))).write(
         SongsCompanion(
-          linkedSongId: Value(songId1),
+          deletedAt: Value(DateTime.now()),
+          syncStatus: const Value('pending'),
           updatedAt: Value(DateTime.now()),
         ),
       );

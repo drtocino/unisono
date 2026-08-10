@@ -10,7 +10,7 @@ class LyricSectionNavigator extends StatelessWidget {
     return BlocBuilder<LyricBloc, LyricState>(
       builder: (context, state) {
         return state.maybeWhen(
-          editing: (_, __, sheet, ___) {
+          editing: (_, _, sheet, _) {
             if (sheet.sections.isEmpty) {
               return const SizedBox.shrink();
             }
@@ -24,10 +24,15 @@ class LyricSectionNavigator extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final section = sheet.sections[index];
                   final title = section.title ?? 'Section ${index + 1}';
-                  final rep = section.repetitions > 1 ? ' (x${section.repetitions})' : '';
+                  final rep = section.repetitions > 1
+                      ? ' (x${section.repetitions})'
+                      : '';
 
                   return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 8.0),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 4.0,
+                      vertical: 8.0,
+                    ),
                     child: ActionChip(
                       label: Text('$title$rep'),
                       onPressed: () {
@@ -35,7 +40,9 @@ class LyricSectionNavigator extends StatelessWidget {
                         // We would need a ScrollController passed down or a more complex sync mechanism.
                         // For this phase, it serves as an outline indicator.
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Jump to $title - coming soon!')),
+                          SnackBar(
+                            content: Text('Jump to $title - coming soon!'),
+                          ),
                         );
                       },
                     ),

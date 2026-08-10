@@ -348,7 +348,7 @@ as String,
 /// @nodoc
 mixin _$SyncStatusState {
 
- SyncStateStatus get status; DateTime? get lastSyncTime; String? get lastErrorMessage;
+ SyncStateStatus get status; DateTime? get lastSyncTime; String? get lastErrorMessage; Conflict? get pendingConflict;
 /// Create a copy of SyncStatusState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -359,16 +359,16 @@ $SyncStatusStateCopyWith<SyncStatusState> get copyWith => _$SyncStatusStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SyncStatusState&&(identical(other.status, status) || other.status == status)&&(identical(other.lastSyncTime, lastSyncTime) || other.lastSyncTime == lastSyncTime)&&(identical(other.lastErrorMessage, lastErrorMessage) || other.lastErrorMessage == lastErrorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SyncStatusState&&(identical(other.status, status) || other.status == status)&&(identical(other.lastSyncTime, lastSyncTime) || other.lastSyncTime == lastSyncTime)&&(identical(other.lastErrorMessage, lastErrorMessage) || other.lastErrorMessage == lastErrorMessage)&&(identical(other.pendingConflict, pendingConflict) || other.pendingConflict == pendingConflict));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,lastSyncTime,lastErrorMessage);
+int get hashCode => Object.hash(runtimeType,status,lastSyncTime,lastErrorMessage,pendingConflict);
 
 @override
 String toString() {
-  return 'SyncStatusState(status: $status, lastSyncTime: $lastSyncTime, lastErrorMessage: $lastErrorMessage)';
+  return 'SyncStatusState(status: $status, lastSyncTime: $lastSyncTime, lastErrorMessage: $lastErrorMessage, pendingConflict: $pendingConflict)';
 }
 
 
@@ -379,11 +379,11 @@ abstract mixin class $SyncStatusStateCopyWith<$Res>  {
   factory $SyncStatusStateCopyWith(SyncStatusState value, $Res Function(SyncStatusState) _then) = _$SyncStatusStateCopyWithImpl;
 @useResult
 $Res call({
- SyncStateStatus status, DateTime? lastSyncTime, String? lastErrorMessage
+ SyncStateStatus status, DateTime? lastSyncTime, String? lastErrorMessage, Conflict? pendingConflict
 });
 
 
-
+$ConflictCopyWith<$Res>? get pendingConflict;
 
 }
 /// @nodoc
@@ -396,15 +396,28 @@ class _$SyncStatusStateCopyWithImpl<$Res>
 
 /// Create a copy of SyncStatusState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? lastSyncTime = freezed,Object? lastErrorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? lastSyncTime = freezed,Object? lastErrorMessage = freezed,Object? pendingConflict = freezed,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as SyncStateStatus,lastSyncTime: freezed == lastSyncTime ? _self.lastSyncTime : lastSyncTime // ignore: cast_nullable_to_non_nullable
 as DateTime?,lastErrorMessage: freezed == lastErrorMessage ? _self.lastErrorMessage : lastErrorMessage // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,pendingConflict: freezed == pendingConflict ? _self.pendingConflict : pendingConflict // ignore: cast_nullable_to_non_nullable
+as Conflict?,
   ));
 }
+/// Create a copy of SyncStatusState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ConflictCopyWith<$Res>? get pendingConflict {
+    if (_self.pendingConflict == null) {
+    return null;
+  }
 
+  return $ConflictCopyWith<$Res>(_self.pendingConflict!, (value) {
+    return _then(_self.copyWith(pendingConflict: value));
+  });
+}
 }
 
 
@@ -483,10 +496,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SyncStateStatus status,  DateTime? lastSyncTime,  String? lastErrorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SyncStateStatus status,  DateTime? lastSyncTime,  String? lastErrorMessage,  Conflict? pendingConflict)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SyncStatusState() when $default != null:
-return $default(_that.status,_that.lastSyncTime,_that.lastErrorMessage);case _:
+return $default(_that.status,_that.lastSyncTime,_that.lastErrorMessage,_that.pendingConflict);case _:
   return orElse();
 
 }
@@ -504,10 +517,10 @@ return $default(_that.status,_that.lastSyncTime,_that.lastErrorMessage);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SyncStateStatus status,  DateTime? lastSyncTime,  String? lastErrorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SyncStateStatus status,  DateTime? lastSyncTime,  String? lastErrorMessage,  Conflict? pendingConflict)  $default,) {final _that = this;
 switch (_that) {
 case _SyncStatusState():
-return $default(_that.status,_that.lastSyncTime,_that.lastErrorMessage);}
+return $default(_that.status,_that.lastSyncTime,_that.lastErrorMessage,_that.pendingConflict);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -521,10 +534,10 @@ return $default(_that.status,_that.lastSyncTime,_that.lastErrorMessage);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SyncStateStatus status,  DateTime? lastSyncTime,  String? lastErrorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SyncStateStatus status,  DateTime? lastSyncTime,  String? lastErrorMessage,  Conflict? pendingConflict)?  $default,) {final _that = this;
 switch (_that) {
 case _SyncStatusState() when $default != null:
-return $default(_that.status,_that.lastSyncTime,_that.lastErrorMessage);case _:
+return $default(_that.status,_that.lastSyncTime,_that.lastErrorMessage,_that.pendingConflict);case _:
   return null;
 
 }
@@ -536,12 +549,13 @@ return $default(_that.status,_that.lastSyncTime,_that.lastErrorMessage);case _:
 
 
 class _SyncStatusState implements SyncStatusState {
-  const _SyncStatusState({this.status = SyncStateStatus.idle, this.lastSyncTime, this.lastErrorMessage});
+  const _SyncStatusState({this.status = SyncStateStatus.idle, this.lastSyncTime, this.lastErrorMessage, this.pendingConflict});
   
 
 @override@JsonKey() final  SyncStateStatus status;
 @override final  DateTime? lastSyncTime;
 @override final  String? lastErrorMessage;
+@override final  Conflict? pendingConflict;
 
 /// Create a copy of SyncStatusState
 /// with the given fields replaced by the non-null parameter values.
@@ -553,16 +567,16 @@ _$SyncStatusStateCopyWith<_SyncStatusState> get copyWith => __$SyncStatusStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SyncStatusState&&(identical(other.status, status) || other.status == status)&&(identical(other.lastSyncTime, lastSyncTime) || other.lastSyncTime == lastSyncTime)&&(identical(other.lastErrorMessage, lastErrorMessage) || other.lastErrorMessage == lastErrorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SyncStatusState&&(identical(other.status, status) || other.status == status)&&(identical(other.lastSyncTime, lastSyncTime) || other.lastSyncTime == lastSyncTime)&&(identical(other.lastErrorMessage, lastErrorMessage) || other.lastErrorMessage == lastErrorMessage)&&(identical(other.pendingConflict, pendingConflict) || other.pendingConflict == pendingConflict));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,lastSyncTime,lastErrorMessage);
+int get hashCode => Object.hash(runtimeType,status,lastSyncTime,lastErrorMessage,pendingConflict);
 
 @override
 String toString() {
-  return 'SyncStatusState(status: $status, lastSyncTime: $lastSyncTime, lastErrorMessage: $lastErrorMessage)';
+  return 'SyncStatusState(status: $status, lastSyncTime: $lastSyncTime, lastErrorMessage: $lastErrorMessage, pendingConflict: $pendingConflict)';
 }
 
 
@@ -573,11 +587,11 @@ abstract mixin class _$SyncStatusStateCopyWith<$Res> implements $SyncStatusState
   factory _$SyncStatusStateCopyWith(_SyncStatusState value, $Res Function(_SyncStatusState) _then) = __$SyncStatusStateCopyWithImpl;
 @override @useResult
 $Res call({
- SyncStateStatus status, DateTime? lastSyncTime, String? lastErrorMessage
+ SyncStateStatus status, DateTime? lastSyncTime, String? lastErrorMessage, Conflict? pendingConflict
 });
 
 
-
+@override $ConflictCopyWith<$Res>? get pendingConflict;
 
 }
 /// @nodoc
@@ -590,16 +604,29 @@ class __$SyncStatusStateCopyWithImpl<$Res>
 
 /// Create a copy of SyncStatusState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? lastSyncTime = freezed,Object? lastErrorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? lastSyncTime = freezed,Object? lastErrorMessage = freezed,Object? pendingConflict = freezed,}) {
   return _then(_SyncStatusState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as SyncStateStatus,lastSyncTime: freezed == lastSyncTime ? _self.lastSyncTime : lastSyncTime // ignore: cast_nullable_to_non_nullable
 as DateTime?,lastErrorMessage: freezed == lastErrorMessage ? _self.lastErrorMessage : lastErrorMessage // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,pendingConflict: freezed == pendingConflict ? _self.pendingConflict : pendingConflict // ignore: cast_nullable_to_non_nullable
+as Conflict?,
   ));
 }
 
+/// Create a copy of SyncStatusState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ConflictCopyWith<$Res>? get pendingConflict {
+    if (_self.pendingConflict == null) {
+    return null;
+  }
 
+  return $ConflictCopyWith<$Res>(_self.pendingConflict!, (value) {
+    return _then(_self.copyWith(pendingConflict: value));
+  });
+}
 }
 
 // dart format on

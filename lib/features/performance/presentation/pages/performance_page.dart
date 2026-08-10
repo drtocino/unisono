@@ -1,7 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fpdart/fpdart.dart' as fpdart;
 import 'package:go_router/go_router.dart';
 import 'package:unisono/features/songbook/domain/entities/song.dart';
+import 'package:unisono/features/songbook/domain/entities/song_format.dart';
+import 'package:unisono/features/songbook/domain/repositories/song_repository.dart';
+import 'package:unisono/features/chord_chart/presentation/widgets/chord_editor.dart';
+import 'package:unisono/features/chord_chart/presentation/bloc/chord_chart_bloc.dart';
+import 'package:unisono/features/lyrics/presentation/widgets/lyric_editor_field.dart';
+import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_bloc.dart';
+import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_state.dart';
+import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_event.dart';
+import 'package:unisono/features/sheet_music/presentation/widgets/sheet_music_canvas.dart';
 import 'package:unisono/features/performance/presentation/bloc/performance_bloc.dart';
 import 'package:unisono/features/performance/data/engines/ticker_auto_scroll.dart';
 import 'package:unisono/features/performance/data/engines/pedal_input_handler.dart';
@@ -23,6 +33,9 @@ class _PerformancePageState extends State<PerformancePage> with SingleTickerProv
   late final TickerAutoScroll _autoScroll;
   late final PedalInputHandler _pedalHandler;
   final FocusNode _focusNode = FocusNode();
+  
+  Future<fpdart.Either<String, List<SongFormat>>>? _formatsFuture;
+  String? _lastSongId;
 
   @override
   void initState() {
@@ -101,13 +114,13 @@ class _PerformancePageState extends State<PerformancePage> with SingleTickerProv
                         children: [
                           ListView(
                             controller: _scrollController,
-                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
                             children: [
                               Text(
                                 song.title,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 32,
+                                  fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -116,21 +129,111 @@ class _PerformancePageState extends State<PerformancePage> with SingleTickerProv
                                   song.artist!,
                                   style: const TextStyle(
                                     color: Colors.white70,
-                                    fontSize: 20,
+                                    fontSize: 14,
                                   ),
                                 ),
-                              const SizedBox(height: 32),
-                              Text(
-                                '[Lyrics for ${song.title} will be rendered here]',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 24,
-                                  height: 1.5,
-                                ),
+                              const SizedBox(height: 8),
+                              Builder(
+                                builder: (context) {
+                                  if (_lastSongId != song.id) {
+                                    _lastSongId = song.id;
+                                    _formatsFuture = getIt<SongRepository>().getSongFormats(song.id);
+                                  }
+                                  return FutureBuilder<fpdart.Either<String, List<SongFormat>>>(
+                                    future: _formatsFuture,
+                                    builder: (context, snapshot) {
+                                      if (snapshot.connectionState == ConnectionState.waiting) {
+                                        return const Center(child: CircularProgressIndicator(color: Colors.white));
+                                      }
+                                      if (snapshot.hasData) {
+                                        return snapshot.data!.fold(
+                                          (l) => Text('Error loading formats: $l', style: const TextStyle(color: Colors.red)),
+                                          (formats) {
+                                            if (formats.isEmpty) {
+                                              return Text(
+                                                '[No formats available for ${song.title}]',
+                                                style: const TextStyle(color: Colors.white, fontSize: 24, height: 1.5),
+                                              );
+                                            }
+                                            final format = formats.first; // Display the first format by default
+                                            switch (format.formatType) {
+                                              case 'chord_chart':
+                                                return BlocProvider(
+                                                  create: (_) => getIt<ChordChartBloc>(),
+                                                  child: AbsorbPointer(
+                                                    child: SizedBox(
+                                                      height: 2000,
+                                                      child: ChordEditor(
+                                                        songId: song.id,
+                                                        initialText: format.content,
+                                                        readOnly: true,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              case 'lyrics':
+                                                return AbsorbPointer(
+                                                  child: LyricEditorField(initialText: format.content),
+                                                );
+                                              case 'sheet_music':
+                                                return BlocProvider(
+                                                  create: (_) => getIt<SheetMusicBloc>()..add(SheetMusicEvent.loadFileContent(format.songId, format.content)),
+                                                  child: BlocBuilder<SheetMusicBloc, SheetMusicState>(
+                                                    builder: (context, sheetState) {
+                                                      return sheetState.maybeMap(
+                                                        viewing: (viewingState) => SizedBox(
+                                                          height: 800,
+                                                          child: SheetMusicCanvas(
+                                                            svgString: viewingState.pagesSvgContent.isNotEmpty
+                                                                ? viewingState.pagesSvgContent[viewingState.currentPage - 1]
+                                                                : '',
+                                                          ),
+                                                        ),
+                                                        loading: (_) => const Center(child: CircularProgressIndicator(color: Colors.white)),
+                                                        error: (e) => Center(child: Text('Error: ${e.message}', style: const TextStyle(color: Colors.red))),
+                                                        orElse: () => const SizedBox.shrink(),
+                                                      );
+                                                    },
+                                                  ),
+                                                );
+                                              default:
+                                                return Text('Unsupported format: ${format.formatType}', style: const TextStyle(color: Colors.white));
+                                            }
+                                          }
+                                        );
+                                      }
+                                      return const SizedBox.shrink();
+                                    },
+                                  );
+                                },
                               ),
                               // Extra space at bottom to scroll past
                               const SizedBox(height: 500),
                             ],
+                          ),
+                          // Prev/Next Navigation Overlay
+                          Positioned(
+                            bottom: 16,
+                            left: 16,
+                            child: Row(
+                              children: [
+                                if (currentIndex > 0)
+                                  FloatingActionButton(
+                                    heroTag: 'prev',
+                                    backgroundColor: Colors.white24,
+                                    onPressed: () => _bloc.add(const PerformanceEvent.previousSong()),
+                                    child: const Icon(Icons.skip_previous, color: Colors.white),
+                                  ),
+                                const SizedBox(width: 16),
+                                if (currentIndex < setlist.length - 1)
+                                  FloatingActionButton(
+                                    heroTag: 'next',
+                                    backgroundColor: Colors.white24,
+                                    onPressed: () => _bloc.add(const PerformanceEvent.nextSong()),
+                                    child: const Icon(Icons.skip_next, color: Colors.white),
+                                  ),
+                              ],
+                            ),
                           ),
                           // Controls overlay (could be hidden or faded out)
                           Positioned(

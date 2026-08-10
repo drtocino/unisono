@@ -16,6 +16,8 @@ abstract class SongRepository {
 
   Future<Either<String, Song>> getSongById(String id);
 
+  Future<Either<String, void>> deleteSong(String id);
+
   Future<Either<String, List<SongFormat>>> getSongFormats(String songId);
 
   Future<Either<String, void>> updateSongFormat({

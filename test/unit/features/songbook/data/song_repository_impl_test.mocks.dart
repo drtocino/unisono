@@ -85,6 +85,15 @@ class MockSongLocalDataSource extends _i1.Mock
           as _i3.Future<List<_i5.SongFormat>>);
 
   @override
+  _i3.Future<void> deleteSong(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#deleteSong, [id]),
+            returnValue: _i3.Future<void>.value(),
+            returnValueForMissingStub: _i3.Future<void>.value(),
+          )
+          as _i3.Future<void>);
+
+  @override
   _i3.Future<void> updateSongFormat({
     required String? songId,
     required String? formatType,

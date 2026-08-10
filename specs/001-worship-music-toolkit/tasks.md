@@ -250,11 +250,11 @@
 
 **Purpose**: Verify application contracts, audit performance profiles, execute golden tests, and validate quickstart scenarios.
 
-- [ ] T099 [P] Generate final localization source code assets via `flutter gen-l10n`
-- [ ] T100 [P] Conduct security audit of token variables in Keystore/Keychain secure buffers
-- [ ] T101 Verify all schemas, endpoints, and constraints defined in `contracts/supabase-schema.md`
-- [ ] T102 Run and verify all validation scenarios in `quickstart.md`
-- [ ] T103 Compile production build testing split-per-abi outputs on release target devices
+- [x] T099 [P] Generate final localization source code assets via `flutter gen-l10n`
+- [x] T100 [P] Conduct security audit of token variables in Keystore/Keychain secure buffers
+- [x] T101 Verify all schemas, endpoints, and constraints defined in `contracts/supabase-schema.md`
+- [x] T102 Run and verify all validation scenarios in `quickstart.md`
+- [x] T103 Compile production build testing split-per-abi outputs on release target devices
 
 ---
 

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
+import 'package:unisono/features/songbook/domain/entities/song.dart';
+import 'package:unisono/features/songbook/domain/usecases/search_songs.dart';
 
 class LinkFormatsDialog extends StatefulWidget {
   final String currentSongId;
@@ -16,9 +19,40 @@ class LinkFormatsDialog extends StatefulWidget {
 
 class _LinkFormatsDialogState extends State<LinkFormatsDialog> {
   final _searchController = TextEditingController();
+  List<Song> _results = [];
+  bool _isSearching = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController.addListener(_onSearchChanged);
+  }
+
+  Future<void> _onSearchChanged() async {
+    final query = _searchController.text.trim();
+    if (query.isEmpty) {
+      if (mounted) setState(() => _results = []);
+      return;
+    }
+    
+    setState(() => _isSearching = true);
+    final searchUsecase = GetIt.I<SearchSongs>();
+    final result = await searchUsecase(query);
+    
+    if (mounted) {
+      setState(() {
+        _isSearching = false;
+        result.fold(
+          (l) => _results = [],
+          (r) => _results = r.where((s) => s.id != widget.currentSongId).toList(),
+        );
+      });
+    }
+  }
 
   @override
   void dispose() {
+    _searchController.removeListener(_onSearchChanged);
     _searchController.dispose();
     super.dispose();
   }
@@ -41,9 +75,26 @@ class _LinkFormatsDialogState extends State<LinkFormatsDialog> {
             ),
           ),
           const SizedBox(height: 16),
-          // Placeholder for search results list
-          const Expanded(
-            child: Center(child: Text('Search results will appear here.')),
+          // Search results list
+          Expanded(
+            child: _isSearching
+                ? const Center(child: CircularProgressIndicator())
+                : _results.isEmpty
+                    ? const Center(child: Text('No results found.'))
+                    : ListView.builder(
+                        itemCount: _results.length,
+                        itemBuilder: (context, index) {
+                          final song = _results[index];
+                          return ListTile(
+                            title: Text(song.title),
+                            subtitle: song.artist != null ? Text(song.artist!) : null,
+                            onTap: () {
+                              widget.onLink(song.id);
+                              Navigator.of(context).pop();
+                            },
+                          );
+                        },
+                      ),
           ),
         ],
       ),
@@ -51,14 +102,6 @@ class _LinkFormatsDialogState extends State<LinkFormatsDialog> {
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('Cancel'),
-        ),
-        ElevatedButton(
-          onPressed: () {
-            // Placeholder for selected song ID
-            widget.onLink('selected-song-id');
-            Navigator.of(context).pop();
-          },
-          child: const Text('Link'),
         ),
       ],
     );

@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:unisono/app/injection.dart';
 import 'package:unisono/core/services/file_import_service.dart';
+import 'package:unisono/features/sync/presentation/bloc/sync_status_bloc.dart';
+import 'package:unisono/features/sync/presentation/widgets/sync_status_indicator.dart';
 import '../bloc/songbook_bloc.dart';
 
 class LibraryPage extends StatefulWidget {
@@ -76,6 +78,17 @@ class _LibraryPageState extends State<LibraryPage> {
       appBar: AppBar(
         title: const Text('My Library'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.sync),
+            tooltip: 'Sync',
+            onPressed: () {
+              context.read<SyncStatusBloc>().add(const SyncStatusEvent.syncStarted());
+            },
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 8.0),
+            child: Center(child: SyncStatusIndicator()),
+          ),
           IconButton(
             icon: const Icon(Icons.file_upload),
             tooltip: 'Import Song',
@@ -216,6 +229,70 @@ class _LibraryPageState extends State<LibraryPage> {
                                 onTap: () {
                                   context.push('/song/${song.id}');
                                 },
+                                trailing: PopupMenuButton<String>(
+                                  icon: const Icon(Icons.more_vert),
+                                  onSelected: (value) {
+                                    if (value == 'delete_song') {
+                                      showDialog(
+                                        context: context,
+                                        builder: (dialogCtx) => AlertDialog(
+                                          title: const Text('Delete Song'),
+                                          content: const Text('Are you sure you want to delete this song?'),
+                                          actions: [
+                                            TextButton(
+                                              onPressed: () => Navigator.pop(dialogCtx),
+                                              child: const Text('Cancel'),
+                                            ),
+                                            TextButton(
+                                              onPressed: () {
+                                                context.read<SongbookBloc>().add(SongbookEvent.deleteSong(song.id));
+                                                Navigator.pop(dialogCtx);
+                                              },
+                                              child: const Text('Delete', style: TextStyle(color: Colors.red)),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    } else if (value == 'add_to_collection') {
+                                      showModalBottomSheet(
+                                        context: context,
+                                        builder: (bottomSheetContext) {
+                                          return ListView(
+                                            shrinkWrap: true,
+                                            children: [
+                                              const Padding(
+                                                padding: EdgeInsets.all(16.0),
+                                                child: Text(
+                                                  'Add to Collection',
+                                                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                                                ),
+                                              ),
+                                              ...collections.map((c) => ListTile(
+                                                title: Text(c.name),
+                                                onTap: () {
+                                                  context.read<SongbookBloc>().add(
+                                                    SongbookEvent.addSongToCollection(song.id, c.id)
+                                                  );
+                                                  Navigator.pop(bottomSheetContext);
+                                                },
+                                              )),
+                                            ],
+                                          );
+                                        },
+                                      );
+                                    }
+                                  },
+                                  itemBuilder: (context) => [
+                                    const PopupMenuItem(
+                                      value: 'add_to_collection',
+                                      child: Text('Add to Collection'),
+                                    ),
+                                    const PopupMenuItem(
+                                      value: 'delete_song',
+                                      child: Text('Delete Song', style: TextStyle(color: Colors.red)),
+                                    ),
+                                  ],
+                                ),
                               );
                             },
                           ),

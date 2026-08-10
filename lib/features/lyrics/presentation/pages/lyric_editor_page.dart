@@ -28,7 +28,7 @@ class LyricEditorPage extends StatelessWidget {
             BlocBuilder<LyricBloc, LyricState>(
               builder: (context, state) {
                 return state.maybeWhen(
-                  editing: (_, __, ___, isSaving) {
+                  editing: (_, _, _, isSaving) {
                     if (isSaving) {
                       return const Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.0),
@@ -43,7 +43,9 @@ class LyricEditorPage extends StatelessWidget {
                     }
                     return const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Center(child: Icon(Icons.cloud_done, color: Colors.green)),
+                      child: Center(
+                        child: Icon(Icons.cloud_done, color: Colors.green),
+                      ),
                     );
                   },
                   orElse: () => const SizedBox.shrink(),
@@ -55,9 +57,7 @@ class LyricEditorPage extends StatelessWidget {
         body: Column(
           children: [
             const LyricSectionNavigator(),
-            Expanded(
-              child: LyricEditorField(initialText: initialContent),
-            ),
+            Expanded(child: LyricEditorField(initialText: initialContent)),
           ],
         ),
       ),

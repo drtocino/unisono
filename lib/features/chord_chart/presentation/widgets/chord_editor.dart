@@ -6,11 +6,13 @@ import 'chord_painter.dart';
 class ChordEditor extends StatefulWidget {
   final String songId;
   final String initialText;
+  final bool readOnly;
 
   const ChordEditor({
     super.key,
     required this.songId,
     required this.initialText,
+    this.readOnly = false,
   });
 
   @override
@@ -74,75 +76,73 @@ class _ChordEditorState extends State<ChordEditor> {
         ),
 
         Expanded(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Raw Text Editor
-              Expanded(
-                flex: 1,
-                child: Container(
-                  padding: const EdgeInsets.all(16.0),
-                  color: Theme.of(context).colorScheme.surface,
-                  child: TextField(
-                    controller: _controller,
-                    maxLines: null,
-                    expands: true,
-                    style: const TextStyle(fontFamily: 'monospace'),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      hintText:
-                          'Enter ChordMark here...\n\n# Verse 1\nC     G\nLyrics',
-                    ),
-                    onChanged: (val) {
-                      context.read<ChordChartBloc>().add(
-                        ChordChartEvent.textChanged(val),
-                      );
-                    },
-                  ),
-                ),
-              ),
+          child: widget.readOnly
+              ? _buildPreview(context)
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Raw Text Editor
+                    Expanded(flex: 1, child: _buildEditor(context)),
 
-              // Vertical Divider
-              const VerticalDivider(width: 1),
+                    // Vertical Divider
+                    const VerticalDivider(width: 1),
 
-              // Live Preview
-              Expanded(
-                flex: 1,
-                child: Container(
-                  padding: const EdgeInsets.all(16.0),
-                  color: Theme.of(context).colorScheme.background,
-                  child: SingleChildScrollView(
-                    child: BlocBuilder<ChordChartBloc, ChordChartState>(
-                      builder: (context, state) {
-                        return state.when(
-                          initial: () =>
-                              const Center(child: CircularProgressIndicator()),
-                          editing: (songId, rawText, chart, steps) {
-                            return CustomPaint(
-                              size: const Size(
-                                double.infinity,
-                                2000,
-                              ), // Height is an approximation for scrolling
-                              painter: ChordPainter(
-                                chart: chart,
-                                textColor:
-                                    Theme.of(
-                                      context,
-                                    ).textTheme.bodyMedium?.color ??
-                                    Colors.black,
-                              ),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                  ),
+                    // Live Preview
+                    Expanded(flex: 1, child: _buildPreview(context)),
+                  ],
                 ),
-              ),
-            ],
-          ),
         ),
       ],
+    );
+  }
+
+  Widget _buildEditor(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16.0),
+      color: Theme.of(context).colorScheme.surface,
+      child: TextField(
+        controller: _controller,
+        maxLines: null,
+        expands: true,
+        style: const TextStyle(fontFamily: 'monospace'),
+        decoration: const InputDecoration(
+          border: InputBorder.none,
+          hintText: 'Enter ChordMark here...\n\n# Verse 1\nC     G\nLyrics',
+        ),
+        onChanged: (val) {
+          context.read<ChordChartBloc>().add(ChordChartEvent.textChanged(val));
+        },
+      ),
+    );
+  }
+
+  Widget _buildPreview(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16.0),
+      color: Theme.of(context).colorScheme.surface,
+      child: SingleChildScrollView(
+        child: BlocBuilder<ChordChartBloc, ChordChartState>(
+          builder: (context, state) {
+            return state.when(
+              initial: () => const Center(child: CircularProgressIndicator()),
+              editing: (songId, rawText, chart, steps) {
+                return CustomPaint(
+                  size: const Size(
+                    double.infinity,
+                    2000,
+                  ), // Height is an approximation for scrolling
+                  painter: ChordPainter(
+                    chart: chart,
+                    textColor:
+                        Theme.of(context).textTheme.bodyMedium?.color ??
+                        Colors.black,
+                  ),
+                );
+              },
+            );
+          },
+        ),
+      ),
     );
   }
 }

@@ -8,6 +8,7 @@ abstract class SongLocalDataSource {
   Future<List<Song>> searchSongs(String query);
   Future<Song?> getSongById(String id);
   Future<List<SongFormat>> getSongFormats(String songId);
+  Future<void> deleteSong(String id);
   Future<void> updateSongFormat({
     required String songId,
     required String formatType,

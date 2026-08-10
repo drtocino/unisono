@@ -1,6 +1,8 @@
 import 'package:fpdart/fpdart.dart';
+import 'package:injectable/injectable.dart';
 import '../repositories/song_repository.dart';
 
+@injectable
 class UpdateCollection {
   final SongRepository repository;
 
