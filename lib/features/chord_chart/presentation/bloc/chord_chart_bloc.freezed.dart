@@ -55,13 +55,15 @@ extension ChordChartEventPatterns on ChordChartEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadChart value)?  loadChart,TResult Function( _TextChanged value)?  textChanged,TResult Function( _Transpose value)?  transpose,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadChart value)?  loadChart,TResult Function( _TextChanged value)?  textChanged,TResult Function( _Transpose value)?  transpose,TResult Function( _ToggleNashville value)?  toggleNashville,TResult Function( _ChangeViewMode value)?  changeViewMode,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _LoadChart() when loadChart != null:
 return loadChart(_that);case _TextChanged() when textChanged != null:
 return textChanged(_that);case _Transpose() when transpose != null:
-return transpose(_that);case _:
+return transpose(_that);case _ToggleNashville() when toggleNashville != null:
+return toggleNashville(_that);case _ChangeViewMode() when changeViewMode != null:
+return changeViewMode(_that);case _:
   return orElse();
 
 }
@@ -79,13 +81,15 @@ return transpose(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadChart value)  loadChart,required TResult Function( _TextChanged value)  textChanged,required TResult Function( _Transpose value)  transpose,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadChart value)  loadChart,required TResult Function( _TextChanged value)  textChanged,required TResult Function( _Transpose value)  transpose,required TResult Function( _ToggleNashville value)  toggleNashville,required TResult Function( _ChangeViewMode value)  changeViewMode,}){
 final _that = this;
 switch (_that) {
 case _LoadChart():
 return loadChart(_that);case _TextChanged():
 return textChanged(_that);case _Transpose():
-return transpose(_that);case _:
+return transpose(_that);case _ToggleNashville():
+return toggleNashville(_that);case _ChangeViewMode():
+return changeViewMode(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -102,13 +106,15 @@ return transpose(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadChart value)?  loadChart,TResult? Function( _TextChanged value)?  textChanged,TResult? Function( _Transpose value)?  transpose,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadChart value)?  loadChart,TResult? Function( _TextChanged value)?  textChanged,TResult? Function( _Transpose value)?  transpose,TResult? Function( _ToggleNashville value)?  toggleNashville,TResult? Function( _ChangeViewMode value)?  changeViewMode,}){
 final _that = this;
 switch (_that) {
 case _LoadChart() when loadChart != null:
 return loadChart(_that);case _TextChanged() when textChanged != null:
 return textChanged(_that);case _Transpose() when transpose != null:
-return transpose(_that);case _:
+return transpose(_that);case _ToggleNashville() when toggleNashville != null:
+return toggleNashville(_that);case _ChangeViewMode() when changeViewMode != null:
+return changeViewMode(_that);case _:
   return null;
 
 }
@@ -125,12 +131,14 @@ return transpose(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String songId,  String rawText)?  loadChart,TResult Function( String text)?  textChanged,TResult Function( int steps)?  transpose,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String songId,  String rawText,  String songKey)?  loadChart,TResult Function( String text)?  textChanged,TResult Function( int steps)?  transpose,TResult Function()?  toggleNashville,TResult Function( String mode)?  changeViewMode,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoadChart() when loadChart != null:
-return loadChart(_that.songId,_that.rawText);case _TextChanged() when textChanged != null:
+return loadChart(_that.songId,_that.rawText,_that.songKey);case _TextChanged() when textChanged != null:
 return textChanged(_that.text);case _Transpose() when transpose != null:
-return transpose(_that.steps);case _:
+return transpose(_that.steps);case _ToggleNashville() when toggleNashville != null:
+return toggleNashville();case _ChangeViewMode() when changeViewMode != null:
+return changeViewMode(_that.mode);case _:
   return orElse();
 
 }
@@ -148,12 +156,14 @@ return transpose(_that.steps);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String songId,  String rawText)  loadChart,required TResult Function( String text)  textChanged,required TResult Function( int steps)  transpose,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String songId,  String rawText,  String songKey)  loadChart,required TResult Function( String text)  textChanged,required TResult Function( int steps)  transpose,required TResult Function()  toggleNashville,required TResult Function( String mode)  changeViewMode,}) {final _that = this;
 switch (_that) {
 case _LoadChart():
-return loadChart(_that.songId,_that.rawText);case _TextChanged():
+return loadChart(_that.songId,_that.rawText,_that.songKey);case _TextChanged():
 return textChanged(_that.text);case _Transpose():
-return transpose(_that.steps);case _:
+return transpose(_that.steps);case _ToggleNashville():
+return toggleNashville();case _ChangeViewMode():
+return changeViewMode(_that.mode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -170,12 +180,14 @@ return transpose(_that.steps);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String songId,  String rawText)?  loadChart,TResult? Function( String text)?  textChanged,TResult? Function( int steps)?  transpose,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String songId,  String rawText,  String songKey)?  loadChart,TResult? Function( String text)?  textChanged,TResult? Function( int steps)?  transpose,TResult? Function()?  toggleNashville,TResult? Function( String mode)?  changeViewMode,}) {final _that = this;
 switch (_that) {
 case _LoadChart() when loadChart != null:
-return loadChart(_that.songId,_that.rawText);case _TextChanged() when textChanged != null:
+return loadChart(_that.songId,_that.rawText,_that.songKey);case _TextChanged() when textChanged != null:
 return textChanged(_that.text);case _Transpose() when transpose != null:
-return transpose(_that.steps);case _:
+return transpose(_that.steps);case _ToggleNashville() when toggleNashville != null:
+return toggleNashville();case _ChangeViewMode() when changeViewMode != null:
+return changeViewMode(_that.mode);case _:
   return null;
 
 }
@@ -187,11 +199,12 @@ return transpose(_that.steps);case _:
 
 
 class _LoadChart implements ChordChartEvent {
-  const _LoadChart(this.songId, this.rawText);
+  const _LoadChart(this.songId, this.rawText, {this.songKey = 'C'});
   
 
  final  String songId;
  final  String rawText;
+@JsonKey() final  String songKey;
 
 /// Create a copy of ChordChartEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -203,16 +216,16 @@ _$LoadChartCopyWith<_LoadChart> get copyWith => __$LoadChartCopyWithImpl<_LoadCh
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadChart&&(identical(other.songId, songId) || other.songId == songId)&&(identical(other.rawText, rawText) || other.rawText == rawText));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadChart&&(identical(other.songId, songId) || other.songId == songId)&&(identical(other.rawText, rawText) || other.rawText == rawText)&&(identical(other.songKey, songKey) || other.songKey == songKey));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,songId,rawText);
+int get hashCode => Object.hash(runtimeType,songId,rawText,songKey);
 
 @override
 String toString() {
-  return 'ChordChartEvent.loadChart(songId: $songId, rawText: $rawText)';
+  return 'ChordChartEvent.loadChart(songId: $songId, rawText: $rawText, songKey: $songKey)';
 }
 
 
@@ -223,7 +236,7 @@ abstract mixin class _$LoadChartCopyWith<$Res> implements $ChordChartEventCopyWi
   factory _$LoadChartCopyWith(_LoadChart value, $Res Function(_LoadChart) _then) = __$LoadChartCopyWithImpl;
 @useResult
 $Res call({
- String songId, String rawText
+ String songId, String rawText, String songKey
 });
 
 
@@ -240,10 +253,11 @@ class __$LoadChartCopyWithImpl<$Res>
 
 /// Create a copy of ChordChartEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? songId = null,Object? rawText = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? songId = null,Object? rawText = null,Object? songKey = null,}) {
   return _then(_LoadChart(
 null == songId ? _self.songId : songId // ignore: cast_nullable_to_non_nullable
 as String,null == rawText ? _self.rawText : rawText // ignore: cast_nullable_to_non_nullable
+as String,songKey: null == songKey ? _self.songKey : songKey // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -384,6 +398,104 @@ as int,
 }
 
 /// @nodoc
+
+
+class _ToggleNashville implements ChordChartEvent {
+  const _ToggleNashville();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToggleNashville);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'ChordChartEvent.toggleNashville()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _ChangeViewMode implements ChordChartEvent {
+  const _ChangeViewMode(this.mode);
+  
+
+ final  String mode;
+
+/// Create a copy of ChordChartEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ChangeViewModeCopyWith<_ChangeViewMode> get copyWith => __$ChangeViewModeCopyWithImpl<_ChangeViewMode>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChangeViewMode&&(identical(other.mode, mode) || other.mode == mode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,mode);
+
+@override
+String toString() {
+  return 'ChordChartEvent.changeViewMode(mode: $mode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ChangeViewModeCopyWith<$Res> implements $ChordChartEventCopyWith<$Res> {
+  factory _$ChangeViewModeCopyWith(_ChangeViewMode value, $Res Function(_ChangeViewMode) _then) = __$ChangeViewModeCopyWithImpl;
+@useResult
+$Res call({
+ String mode
+});
+
+
+
+
+}
+/// @nodoc
+class __$ChangeViewModeCopyWithImpl<$Res>
+    implements _$ChangeViewModeCopyWith<$Res> {
+  __$ChangeViewModeCopyWithImpl(this._self, this._then);
+
+  final _ChangeViewMode _self;
+  final $Res Function(_ChangeViewMode) _then;
+
+/// Create a copy of ChordChartEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? mode = null,}) {
+  return _then(_ChangeViewMode(
+null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$ChordChartState {
 
 
@@ -494,11 +606,11 @@ return editing(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( String songId,  String rawText,  ChordChart parsedChart,  int transpositionSteps)?  editing,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( String songId,  String rawText,  ChordChart parsedChart,  int transpositionSteps,  bool useNashvilleNumbers,  String viewMode,  String songKey)?  editing,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Editing() when editing != null:
-return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
+return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionSteps,_that.useNashvilleNumbers,_that.viewMode,_that.songKey);case _:
   return orElse();
 
 }
@@ -516,11 +628,11 @@ return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionS
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( String songId,  String rawText,  ChordChart parsedChart,  int transpositionSteps)  editing,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( String songId,  String rawText,  ChordChart parsedChart,  int transpositionSteps,  bool useNashvilleNumbers,  String viewMode,  String songKey)  editing,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Editing():
-return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
+return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionSteps,_that.useNashvilleNumbers,_that.viewMode,_that.songKey);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -537,11 +649,11 @@ return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionS
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( String songId,  String rawText,  ChordChart parsedChart,  int transpositionSteps)?  editing,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( String songId,  String rawText,  ChordChart parsedChart,  int transpositionSteps,  bool useNashvilleNumbers,  String viewMode,  String songKey)?  editing,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Editing() when editing != null:
-return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionSteps);case _:
+return editing(_that.songId,_that.rawText,_that.parsedChart,_that.transpositionSteps,_that.useNashvilleNumbers,_that.viewMode,_that.songKey);case _:
   return null;
 
 }
@@ -585,13 +697,16 @@ String toString() {
 
 
 class _Editing implements ChordChartState {
-  const _Editing({required this.songId, required this.rawText, required this.parsedChart, required this.transpositionSteps});
+  const _Editing({required this.songId, required this.rawText, required this.parsedChart, required this.transpositionSteps, this.useNashvilleNumbers = false, this.viewMode = 'full', this.songKey = 'C'});
   
 
  final  String songId;
  final  String rawText;
  final  ChordChart parsedChart;
  final  int transpositionSteps;
+@JsonKey() final  bool useNashvilleNumbers;
+@JsonKey() final  String viewMode;
+@JsonKey() final  String songKey;
 
 /// Create a copy of ChordChartState
 /// with the given fields replaced by the non-null parameter values.
@@ -603,16 +718,16 @@ _$EditingCopyWith<_Editing> get copyWith => __$EditingCopyWithImpl<_Editing>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Editing&&(identical(other.songId, songId) || other.songId == songId)&&(identical(other.rawText, rawText) || other.rawText == rawText)&&(identical(other.parsedChart, parsedChart) || other.parsedChart == parsedChart)&&(identical(other.transpositionSteps, transpositionSteps) || other.transpositionSteps == transpositionSteps));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Editing&&(identical(other.songId, songId) || other.songId == songId)&&(identical(other.rawText, rawText) || other.rawText == rawText)&&(identical(other.parsedChart, parsedChart) || other.parsedChart == parsedChart)&&(identical(other.transpositionSteps, transpositionSteps) || other.transpositionSteps == transpositionSteps)&&(identical(other.useNashvilleNumbers, useNashvilleNumbers) || other.useNashvilleNumbers == useNashvilleNumbers)&&(identical(other.viewMode, viewMode) || other.viewMode == viewMode)&&(identical(other.songKey, songKey) || other.songKey == songKey));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,songId,rawText,parsedChart,transpositionSteps);
+int get hashCode => Object.hash(runtimeType,songId,rawText,parsedChart,transpositionSteps,useNashvilleNumbers,viewMode,songKey);
 
 @override
 String toString() {
-  return 'ChordChartState.editing(songId: $songId, rawText: $rawText, parsedChart: $parsedChart, transpositionSteps: $transpositionSteps)';
+  return 'ChordChartState.editing(songId: $songId, rawText: $rawText, parsedChart: $parsedChart, transpositionSteps: $transpositionSteps, useNashvilleNumbers: $useNashvilleNumbers, viewMode: $viewMode, songKey: $songKey)';
 }
 
 
@@ -623,7 +738,7 @@ abstract mixin class _$EditingCopyWith<$Res> implements $ChordChartStateCopyWith
   factory _$EditingCopyWith(_Editing value, $Res Function(_Editing) _then) = __$EditingCopyWithImpl;
 @useResult
 $Res call({
- String songId, String rawText, ChordChart parsedChart, int transpositionSteps
+ String songId, String rawText, ChordChart parsedChart, int transpositionSteps, bool useNashvilleNumbers, String viewMode, String songKey
 });
 
 
@@ -640,13 +755,16 @@ class __$EditingCopyWithImpl<$Res>
 
 /// Create a copy of ChordChartState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? songId = null,Object? rawText = null,Object? parsedChart = null,Object? transpositionSteps = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? songId = null,Object? rawText = null,Object? parsedChart = null,Object? transpositionSteps = null,Object? useNashvilleNumbers = null,Object? viewMode = null,Object? songKey = null,}) {
   return _then(_Editing(
 songId: null == songId ? _self.songId : songId // ignore: cast_nullable_to_non_nullable
 as String,rawText: null == rawText ? _self.rawText : rawText // ignore: cast_nullable_to_non_nullable
 as String,parsedChart: null == parsedChart ? _self.parsedChart : parsedChart // ignore: cast_nullable_to_non_nullable
 as ChordChart,transpositionSteps: null == transpositionSteps ? _self.transpositionSteps : transpositionSteps // ignore: cast_nullable_to_non_nullable
-as int,
+as int,useNashvilleNumbers: null == useNashvilleNumbers ? _self.useNashvilleNumbers : useNashvilleNumbers // ignore: cast_nullable_to_non_nullable
+as bool,viewMode: null == viewMode ? _self.viewMode : viewMode // ignore: cast_nullable_to_non_nullable
+as String,songKey: null == songKey ? _self.songKey : songKey // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

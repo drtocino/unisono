@@ -208,6 +208,26 @@ class UserPreferences extends Table {
   ];
 }
 
+class SongPreferences extends Table {
+  TextColumn get id => text().clientDefault(() => uuid())();
+  TextColumn get songFormatId => text().references(SongFormats, #id)();
+  RealColumn get zoomLevel => real().withDefault(const Constant(1.0))();
+  BoolColumn get isSplitViewEnabled => boolean().withDefault(const Constant(false))();
+  RealColumn get splitViewSecondaryZoom => real().withDefault(const Constant(1.0))();
+  TextColumn get viewMode => text().withDefault(const Constant('full'))();
+  BoolColumn get useNashvilleNumbers => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+  
+  @override
+  List<String> get customConstraints => [
+    'UNIQUE (song_format_id)'
+  ];
+}
+
 class OutboxEntries extends Table {
   TextColumn get operationId => text()();
   TextColumn get entityType => text()();
@@ -276,14 +296,48 @@ LazyDatabase _openConnection() {
 @DriftDatabase(tables: [
   Users, Songs, SongFormats, Annotations, Groups, GroupMembers, 
   Playlists, PlaylistItems, PersonalCollections, PersonalCollectionItems,
-  UserPreferences, OutboxEntries, Conflicts, SyncCheckpoints
+  UserPreferences, SongPreferences, OutboxEntries, Conflicts, SyncCheckpoints
 ])
 class UnisonoDatabase extends _$UnisonoDatabase {
   UnisonoDatabase() : super(_openConnection());
   UnisonoDatabase.forTesting(DatabaseConnection connection) : super(connection);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration {
+    return MigrationStrategy(
+      onCreate: (Migrator m) async {
+        await m.createAll();
+      },
+      onUpgrade: (Migrator m, int from, int to) async {
+        if (from < 2) {
+          await m.createTable(songPreferences);
+        }
+      },
+    );
+  }
+
+  // DAO methods for SongPreferences
+  Future<SongPreference> getSongPreferences(String songFormatId) async {
+    final query = select(songPreferences)..where((t) => t.songFormatId.equals(songFormatId));
+    final result = await query.getSingleOrNull();
+    if (result != null) return result;
+    
+    // Create default
+    final defaultPrefs = SongPreferencesCompanion.insert(
+      songFormatId: songFormatId,
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+    );
+    await into(songPreferences).insert(defaultPrefs);
+    return (select(songPreferences)..where((t) => t.songFormatId.equals(songFormatId))).getSingle();
+  }
+
+  Future<void> updateSongPreference(SongPreference prefs) async {
+    await update(songPreferences).replace(prefs.copyWith(updatedAt: DateTime.now()));
+  }
 }
 
 String uuid() {

@@ -8,5 +8,8 @@ class ChordChartState with _$ChordChartState {
     required String rawText,
     required ChordChart parsedChart,
     required int transpositionSteps,
+    @Default(false) bool useNashvilleNumbers,
+    @Default('full') String viewMode,
+    @Default('C') String songKey,
   }) = _Editing;
 }

@@ -6588,6 +6588,594 @@ class UserPreferencesCompanion extends UpdateCompanion<UserPreference> {
   }
 }
 
+class $SongPreferencesTable extends SongPreferences
+    with TableInfo<$SongPreferencesTable, SongPreference> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SongPreferencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: () => uuid(),
+  );
+  static const VerificationMeta _songFormatIdMeta = const VerificationMeta(
+    'songFormatId',
+  );
+  @override
+  late final GeneratedColumn<String> songFormatId = GeneratedColumn<String>(
+    'song_format_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES song_formats (id)',
+    ),
+  );
+  static const VerificationMeta _zoomLevelMeta = const VerificationMeta(
+    'zoomLevel',
+  );
+  @override
+  late final GeneratedColumn<double> zoomLevel = GeneratedColumn<double>(
+    'zoom_level',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1.0),
+  );
+  static const VerificationMeta _isSplitViewEnabledMeta =
+      const VerificationMeta('isSplitViewEnabled');
+  @override
+  late final GeneratedColumn<bool> isSplitViewEnabled = GeneratedColumn<bool>(
+    'is_split_view_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_split_view_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _splitViewSecondaryZoomMeta =
+      const VerificationMeta('splitViewSecondaryZoom');
+  @override
+  late final GeneratedColumn<double> splitViewSecondaryZoom =
+      GeneratedColumn<double>(
+        'split_view_secondary_zoom',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(1.0),
+      );
+  static const VerificationMeta _viewModeMeta = const VerificationMeta(
+    'viewMode',
+  );
+  @override
+  late final GeneratedColumn<String> viewMode = GeneratedColumn<String>(
+    'view_mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('full'),
+  );
+  static const VerificationMeta _useNashvilleNumbersMeta =
+      const VerificationMeta('useNashvilleNumbers');
+  @override
+  late final GeneratedColumn<bool> useNashvilleNumbers = GeneratedColumn<bool>(
+    'use_nashville_numbers',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("use_nashville_numbers" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    songFormatId,
+    zoomLevel,
+    isSplitViewEnabled,
+    splitViewSecondaryZoom,
+    viewMode,
+    useNashvilleNumbers,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'song_preferences';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SongPreference> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('song_format_id')) {
+      context.handle(
+        _songFormatIdMeta,
+        songFormatId.isAcceptableOrUnknown(
+          data['song_format_id']!,
+          _songFormatIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_songFormatIdMeta);
+    }
+    if (data.containsKey('zoom_level')) {
+      context.handle(
+        _zoomLevelMeta,
+        zoomLevel.isAcceptableOrUnknown(data['zoom_level']!, _zoomLevelMeta),
+      );
+    }
+    if (data.containsKey('is_split_view_enabled')) {
+      context.handle(
+        _isSplitViewEnabledMeta,
+        isSplitViewEnabled.isAcceptableOrUnknown(
+          data['is_split_view_enabled']!,
+          _isSplitViewEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('split_view_secondary_zoom')) {
+      context.handle(
+        _splitViewSecondaryZoomMeta,
+        splitViewSecondaryZoom.isAcceptableOrUnknown(
+          data['split_view_secondary_zoom']!,
+          _splitViewSecondaryZoomMeta,
+        ),
+      );
+    }
+    if (data.containsKey('view_mode')) {
+      context.handle(
+        _viewModeMeta,
+        viewMode.isAcceptableOrUnknown(data['view_mode']!, _viewModeMeta),
+      );
+    }
+    if (data.containsKey('use_nashville_numbers')) {
+      context.handle(
+        _useNashvilleNumbersMeta,
+        useNashvilleNumbers.isAcceptableOrUnknown(
+          data['use_nashville_numbers']!,
+          _useNashvilleNumbersMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SongPreference map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SongPreference(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      songFormatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}song_format_id'],
+      )!,
+      zoomLevel: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}zoom_level'],
+      )!,
+      isSplitViewEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_split_view_enabled'],
+      )!,
+      splitViewSecondaryZoom: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}split_view_secondary_zoom'],
+      )!,
+      viewMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}view_mode'],
+      )!,
+      useNashvilleNumbers: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}use_nashville_numbers'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SongPreferencesTable createAlias(String alias) {
+    return $SongPreferencesTable(attachedDatabase, alias);
+  }
+}
+
+class SongPreference extends DataClass implements Insertable<SongPreference> {
+  final String id;
+  final String songFormatId;
+  final double zoomLevel;
+  final bool isSplitViewEnabled;
+  final double splitViewSecondaryZoom;
+  final String viewMode;
+  final bool useNashvilleNumbers;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const SongPreference({
+    required this.id,
+    required this.songFormatId,
+    required this.zoomLevel,
+    required this.isSplitViewEnabled,
+    required this.splitViewSecondaryZoom,
+    required this.viewMode,
+    required this.useNashvilleNumbers,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['song_format_id'] = Variable<String>(songFormatId);
+    map['zoom_level'] = Variable<double>(zoomLevel);
+    map['is_split_view_enabled'] = Variable<bool>(isSplitViewEnabled);
+    map['split_view_secondary_zoom'] = Variable<double>(splitViewSecondaryZoom);
+    map['view_mode'] = Variable<String>(viewMode);
+    map['use_nashville_numbers'] = Variable<bool>(useNashvilleNumbers);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SongPreferencesCompanion toCompanion(bool nullToAbsent) {
+    return SongPreferencesCompanion(
+      id: Value(id),
+      songFormatId: Value(songFormatId),
+      zoomLevel: Value(zoomLevel),
+      isSplitViewEnabled: Value(isSplitViewEnabled),
+      splitViewSecondaryZoom: Value(splitViewSecondaryZoom),
+      viewMode: Value(viewMode),
+      useNashvilleNumbers: Value(useNashvilleNumbers),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SongPreference.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SongPreference(
+      id: serializer.fromJson<String>(json['id']),
+      songFormatId: serializer.fromJson<String>(json['songFormatId']),
+      zoomLevel: serializer.fromJson<double>(json['zoomLevel']),
+      isSplitViewEnabled: serializer.fromJson<bool>(json['isSplitViewEnabled']),
+      splitViewSecondaryZoom: serializer.fromJson<double>(
+        json['splitViewSecondaryZoom'],
+      ),
+      viewMode: serializer.fromJson<String>(json['viewMode']),
+      useNashvilleNumbers: serializer.fromJson<bool>(
+        json['useNashvilleNumbers'],
+      ),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'songFormatId': serializer.toJson<String>(songFormatId),
+      'zoomLevel': serializer.toJson<double>(zoomLevel),
+      'isSplitViewEnabled': serializer.toJson<bool>(isSplitViewEnabled),
+      'splitViewSecondaryZoom': serializer.toJson<double>(
+        splitViewSecondaryZoom,
+      ),
+      'viewMode': serializer.toJson<String>(viewMode),
+      'useNashvilleNumbers': serializer.toJson<bool>(useNashvilleNumbers),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SongPreference copyWith({
+    String? id,
+    String? songFormatId,
+    double? zoomLevel,
+    bool? isSplitViewEnabled,
+    double? splitViewSecondaryZoom,
+    String? viewMode,
+    bool? useNashvilleNumbers,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => SongPreference(
+    id: id ?? this.id,
+    songFormatId: songFormatId ?? this.songFormatId,
+    zoomLevel: zoomLevel ?? this.zoomLevel,
+    isSplitViewEnabled: isSplitViewEnabled ?? this.isSplitViewEnabled,
+    splitViewSecondaryZoom:
+        splitViewSecondaryZoom ?? this.splitViewSecondaryZoom,
+    viewMode: viewMode ?? this.viewMode,
+    useNashvilleNumbers: useNashvilleNumbers ?? this.useNashvilleNumbers,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  SongPreference copyWithCompanion(SongPreferencesCompanion data) {
+    return SongPreference(
+      id: data.id.present ? data.id.value : this.id,
+      songFormatId: data.songFormatId.present
+          ? data.songFormatId.value
+          : this.songFormatId,
+      zoomLevel: data.zoomLevel.present ? data.zoomLevel.value : this.zoomLevel,
+      isSplitViewEnabled: data.isSplitViewEnabled.present
+          ? data.isSplitViewEnabled.value
+          : this.isSplitViewEnabled,
+      splitViewSecondaryZoom: data.splitViewSecondaryZoom.present
+          ? data.splitViewSecondaryZoom.value
+          : this.splitViewSecondaryZoom,
+      viewMode: data.viewMode.present ? data.viewMode.value : this.viewMode,
+      useNashvilleNumbers: data.useNashvilleNumbers.present
+          ? data.useNashvilleNumbers.value
+          : this.useNashvilleNumbers,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SongPreference(')
+          ..write('id: $id, ')
+          ..write('songFormatId: $songFormatId, ')
+          ..write('zoomLevel: $zoomLevel, ')
+          ..write('isSplitViewEnabled: $isSplitViewEnabled, ')
+          ..write('splitViewSecondaryZoom: $splitViewSecondaryZoom, ')
+          ..write('viewMode: $viewMode, ')
+          ..write('useNashvilleNumbers: $useNashvilleNumbers, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    songFormatId,
+    zoomLevel,
+    isSplitViewEnabled,
+    splitViewSecondaryZoom,
+    viewMode,
+    useNashvilleNumbers,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SongPreference &&
+          other.id == this.id &&
+          other.songFormatId == this.songFormatId &&
+          other.zoomLevel == this.zoomLevel &&
+          other.isSplitViewEnabled == this.isSplitViewEnabled &&
+          other.splitViewSecondaryZoom == this.splitViewSecondaryZoom &&
+          other.viewMode == this.viewMode &&
+          other.useNashvilleNumbers == this.useNashvilleNumbers &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SongPreferencesCompanion extends UpdateCompanion<SongPreference> {
+  final Value<String> id;
+  final Value<String> songFormatId;
+  final Value<double> zoomLevel;
+  final Value<bool> isSplitViewEnabled;
+  final Value<double> splitViewSecondaryZoom;
+  final Value<String> viewMode;
+  final Value<bool> useNashvilleNumbers;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const SongPreferencesCompanion({
+    this.id = const Value.absent(),
+    this.songFormatId = const Value.absent(),
+    this.zoomLevel = const Value.absent(),
+    this.isSplitViewEnabled = const Value.absent(),
+    this.splitViewSecondaryZoom = const Value.absent(),
+    this.viewMode = const Value.absent(),
+    this.useNashvilleNumbers = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SongPreferencesCompanion.insert({
+    this.id = const Value.absent(),
+    required String songFormatId,
+    this.zoomLevel = const Value.absent(),
+    this.isSplitViewEnabled = const Value.absent(),
+    this.splitViewSecondaryZoom = const Value.absent(),
+    this.viewMode = const Value.absent(),
+    this.useNashvilleNumbers = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : songFormatId = Value(songFormatId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<SongPreference> custom({
+    Expression<String>? id,
+    Expression<String>? songFormatId,
+    Expression<double>? zoomLevel,
+    Expression<bool>? isSplitViewEnabled,
+    Expression<double>? splitViewSecondaryZoom,
+    Expression<String>? viewMode,
+    Expression<bool>? useNashvilleNumbers,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (songFormatId != null) 'song_format_id': songFormatId,
+      if (zoomLevel != null) 'zoom_level': zoomLevel,
+      if (isSplitViewEnabled != null)
+        'is_split_view_enabled': isSplitViewEnabled,
+      if (splitViewSecondaryZoom != null)
+        'split_view_secondary_zoom': splitViewSecondaryZoom,
+      if (viewMode != null) 'view_mode': viewMode,
+      if (useNashvilleNumbers != null)
+        'use_nashville_numbers': useNashvilleNumbers,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SongPreferencesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? songFormatId,
+    Value<double>? zoomLevel,
+    Value<bool>? isSplitViewEnabled,
+    Value<double>? splitViewSecondaryZoom,
+    Value<String>? viewMode,
+    Value<bool>? useNashvilleNumbers,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return SongPreferencesCompanion(
+      id: id ?? this.id,
+      songFormatId: songFormatId ?? this.songFormatId,
+      zoomLevel: zoomLevel ?? this.zoomLevel,
+      isSplitViewEnabled: isSplitViewEnabled ?? this.isSplitViewEnabled,
+      splitViewSecondaryZoom:
+          splitViewSecondaryZoom ?? this.splitViewSecondaryZoom,
+      viewMode: viewMode ?? this.viewMode,
+      useNashvilleNumbers: useNashvilleNumbers ?? this.useNashvilleNumbers,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (songFormatId.present) {
+      map['song_format_id'] = Variable<String>(songFormatId.value);
+    }
+    if (zoomLevel.present) {
+      map['zoom_level'] = Variable<double>(zoomLevel.value);
+    }
+    if (isSplitViewEnabled.present) {
+      map['is_split_view_enabled'] = Variable<bool>(isSplitViewEnabled.value);
+    }
+    if (splitViewSecondaryZoom.present) {
+      map['split_view_secondary_zoom'] = Variable<double>(
+        splitViewSecondaryZoom.value,
+      );
+    }
+    if (viewMode.present) {
+      map['view_mode'] = Variable<String>(viewMode.value);
+    }
+    if (useNashvilleNumbers.present) {
+      map['use_nashville_numbers'] = Variable<bool>(useNashvilleNumbers.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SongPreferencesCompanion(')
+          ..write('id: $id, ')
+          ..write('songFormatId: $songFormatId, ')
+          ..write('zoomLevel: $zoomLevel, ')
+          ..write('isSplitViewEnabled: $isSplitViewEnabled, ')
+          ..write('splitViewSecondaryZoom: $splitViewSecondaryZoom, ')
+          ..write('viewMode: $viewMode, ')
+          ..write('useNashvilleNumbers: $useNashvilleNumbers, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $OutboxEntriesTable extends OutboxEntries
     with TableInfo<$OutboxEntriesTable, OutboxEntry> {
   @override
@@ -8596,6 +9184,9 @@ abstract class _$UnisonoDatabase extends GeneratedDatabase {
   late final $UserPreferencesTable userPreferences = $UserPreferencesTable(
     this,
   );
+  late final $SongPreferencesTable songPreferences = $SongPreferencesTable(
+    this,
+  );
   late final $OutboxEntriesTable outboxEntries = $OutboxEntriesTable(this);
   late final $ConflictsTable conflicts = $ConflictsTable(this);
   late final $SyncCheckpointsTable syncCheckpoints = $SyncCheckpointsTable(
@@ -8617,6 +9208,7 @@ abstract class _$UnisonoDatabase extends GeneratedDatabase {
     personalCollections,
     personalCollectionItems,
     userPreferences,
+    songPreferences,
     outboxEntries,
     conflicts,
     syncCheckpoints,
@@ -10268,6 +10860,30 @@ final class $$SongFormatsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$SongPreferencesTable, List<SongPreference>>
+  _songPreferencesRefsTable(_$UnisonoDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.songPreferences,
+        aliasName: $_aliasNameGenerator(
+          db.songFormats.id,
+          db.songPreferences.songFormatId,
+        ),
+      );
+
+  $$SongPreferencesTableProcessedTableManager get songPreferencesRefs {
+    final manager = $$SongPreferencesTableTableManager(
+      $_db,
+      $_db.songPreferences,
+    ).filter((f) => f.songFormatId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _songPreferencesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$SongFormatsTableFilterComposer
@@ -10373,6 +10989,31 @@ class $$SongFormatsTableFilterComposer
           }) => $$AnnotationsTableFilterComposer(
             $db: $db,
             $table: $db.annotations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> songPreferencesRefs(
+    Expression<bool> Function($$SongPreferencesTableFilterComposer f) f,
+  ) {
+    final $$SongPreferencesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.songPreferences,
+      getReferencedColumn: (t) => t.songFormatId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SongPreferencesTableFilterComposer(
+            $db: $db,
+            $table: $db.songPreferences,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -10568,6 +11209,31 @@ class $$SongFormatsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> songPreferencesRefs<T extends Object>(
+    Expression<T> Function($$SongPreferencesTableAnnotationComposer a) f,
+  ) {
+    final $$SongPreferencesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.songPreferences,
+      getReferencedColumn: (t) => t.songFormatId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SongPreferencesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.songPreferences,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$SongFormatsTableTableManager
@@ -10583,7 +11249,11 @@ class $$SongFormatsTableTableManager
           $$SongFormatsTableUpdateCompanionBuilder,
           (SongFormat, $$SongFormatsTableReferences),
           SongFormat,
-          PrefetchHooks Function({bool songId, bool annotationsRefs})
+          PrefetchHooks Function({
+            bool songId,
+            bool annotationsRefs,
+            bool songPreferencesRefs,
+          })
         > {
   $$SongFormatsTableTableManager(_$UnisonoDatabase db, $SongFormatsTable table)
     : super(
@@ -10664,69 +11334,100 @@ class $$SongFormatsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({songId = false, annotationsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (annotationsRefs) db.annotations],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (songId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.songId,
-                                referencedTable: $$SongFormatsTableReferences
-                                    ._songIdTable(db),
-                                referencedColumn: $$SongFormatsTableReferences
-                                    ._songIdTable(db)
-                                    .id,
-                              )
-                              as T;
-                    }
+          prefetchHooksCallback:
+              ({
+                songId = false,
+                annotationsRefs = false,
+                songPreferencesRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (annotationsRefs) db.annotations,
+                    if (songPreferencesRefs) db.songPreferences,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (songId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.songId,
+                                    referencedTable:
+                                        $$SongFormatsTableReferences
+                                            ._songIdTable(db),
+                                    referencedColumn:
+                                        $$SongFormatsTableReferences
+                                            ._songIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (annotationsRefs)
+                        await $_getPrefetchedData<
+                          SongFormat,
+                          $SongFormatsTable,
+                          Annotation
+                        >(
+                          currentTable: table,
+                          referencedTable: $$SongFormatsTableReferences
+                              ._annotationsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$SongFormatsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).annotationsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.songFormatId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (songPreferencesRefs)
+                        await $_getPrefetchedData<
+                          SongFormat,
+                          $SongFormatsTable,
+                          SongPreference
+                        >(
+                          currentTable: table,
+                          referencedTable: $$SongFormatsTableReferences
+                              ._songPreferencesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$SongFormatsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).songPreferencesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.songFormatId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (annotationsRefs)
-                    await $_getPrefetchedData<
-                      SongFormat,
-                      $SongFormatsTable,
-                      Annotation
-                    >(
-                      currentTable: table,
-                      referencedTable: $$SongFormatsTableReferences
-                          ._annotationsRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$SongFormatsTableReferences(
-                            db,
-                            table,
-                            p0,
-                          ).annotationsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where(
-                            (e) => e.songFormatId == item.id,
-                          ),
-                      typedResults: items,
-                    ),
-                ];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -10743,7 +11444,11 @@ typedef $$SongFormatsTableProcessedTableManager =
       $$SongFormatsTableUpdateCompanionBuilder,
       (SongFormat, $$SongFormatsTableReferences),
       SongFormat,
-      PrefetchHooks Function({bool songId, bool annotationsRefs})
+      PrefetchHooks Function({
+        bool songId,
+        bool annotationsRefs,
+        bool songPreferencesRefs,
+      })
     >;
 typedef $$AnnotationsTableCreateCompanionBuilder =
     AnnotationsCompanion Function({
@@ -15005,6 +15710,423 @@ typedef $$UserPreferencesTableProcessedTableManager =
       UserPreference,
       PrefetchHooks Function({bool userId, bool groupId})
     >;
+typedef $$SongPreferencesTableCreateCompanionBuilder =
+    SongPreferencesCompanion Function({
+      Value<String> id,
+      required String songFormatId,
+      Value<double> zoomLevel,
+      Value<bool> isSplitViewEnabled,
+      Value<double> splitViewSecondaryZoom,
+      Value<String> viewMode,
+      Value<bool> useNashvilleNumbers,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$SongPreferencesTableUpdateCompanionBuilder =
+    SongPreferencesCompanion Function({
+      Value<String> id,
+      Value<String> songFormatId,
+      Value<double> zoomLevel,
+      Value<bool> isSplitViewEnabled,
+      Value<double> splitViewSecondaryZoom,
+      Value<String> viewMode,
+      Value<bool> useNashvilleNumbers,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$SongPreferencesTableReferences
+    extends
+        BaseReferences<
+          _$UnisonoDatabase,
+          $SongPreferencesTable,
+          SongPreference
+        > {
+  $$SongPreferencesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $SongFormatsTable _songFormatIdTable(_$UnisonoDatabase db) =>
+      db.songFormats.createAlias(
+        $_aliasNameGenerator(
+          db.songPreferences.songFormatId,
+          db.songFormats.id,
+        ),
+      );
+
+  $$SongFormatsTableProcessedTableManager get songFormatId {
+    final $_column = $_itemColumn<String>('song_format_id')!;
+
+    final manager = $$SongFormatsTableTableManager(
+      $_db,
+      $_db.songFormats,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_songFormatIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SongPreferencesTableFilterComposer
+    extends Composer<_$UnisonoDatabase, $SongPreferencesTable> {
+  $$SongPreferencesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get zoomLevel => $composableBuilder(
+    column: $table.zoomLevel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isSplitViewEnabled => $composableBuilder(
+    column: $table.isSplitViewEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get splitViewSecondaryZoom => $composableBuilder(
+    column: $table.splitViewSecondaryZoom,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get viewMode => $composableBuilder(
+    column: $table.viewMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get useNashvilleNumbers => $composableBuilder(
+    column: $table.useNashvilleNumbers,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$SongFormatsTableFilterComposer get songFormatId {
+    final $$SongFormatsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.songFormatId,
+      referencedTable: $db.songFormats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SongFormatsTableFilterComposer(
+            $db: $db,
+            $table: $db.songFormats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SongPreferencesTableOrderingComposer
+    extends Composer<_$UnisonoDatabase, $SongPreferencesTable> {
+  $$SongPreferencesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get zoomLevel => $composableBuilder(
+    column: $table.zoomLevel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isSplitViewEnabled => $composableBuilder(
+    column: $table.isSplitViewEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get splitViewSecondaryZoom => $composableBuilder(
+    column: $table.splitViewSecondaryZoom,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get viewMode => $composableBuilder(
+    column: $table.viewMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get useNashvilleNumbers => $composableBuilder(
+    column: $table.useNashvilleNumbers,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$SongFormatsTableOrderingComposer get songFormatId {
+    final $$SongFormatsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.songFormatId,
+      referencedTable: $db.songFormats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SongFormatsTableOrderingComposer(
+            $db: $db,
+            $table: $db.songFormats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SongPreferencesTableAnnotationComposer
+    extends Composer<_$UnisonoDatabase, $SongPreferencesTable> {
+  $$SongPreferencesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<double> get zoomLevel =>
+      $composableBuilder(column: $table.zoomLevel, builder: (column) => column);
+
+  GeneratedColumn<bool> get isSplitViewEnabled => $composableBuilder(
+    column: $table.isSplitViewEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get splitViewSecondaryZoom => $composableBuilder(
+    column: $table.splitViewSecondaryZoom,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get viewMode =>
+      $composableBuilder(column: $table.viewMode, builder: (column) => column);
+
+  GeneratedColumn<bool> get useNashvilleNumbers => $composableBuilder(
+    column: $table.useNashvilleNumbers,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$SongFormatsTableAnnotationComposer get songFormatId {
+    final $$SongFormatsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.songFormatId,
+      referencedTable: $db.songFormats,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SongFormatsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.songFormats,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SongPreferencesTableTableManager
+    extends
+        RootTableManager<
+          _$UnisonoDatabase,
+          $SongPreferencesTable,
+          SongPreference,
+          $$SongPreferencesTableFilterComposer,
+          $$SongPreferencesTableOrderingComposer,
+          $$SongPreferencesTableAnnotationComposer,
+          $$SongPreferencesTableCreateCompanionBuilder,
+          $$SongPreferencesTableUpdateCompanionBuilder,
+          (SongPreference, $$SongPreferencesTableReferences),
+          SongPreference,
+          PrefetchHooks Function({bool songFormatId})
+        > {
+  $$SongPreferencesTableTableManager(
+    _$UnisonoDatabase db,
+    $SongPreferencesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SongPreferencesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SongPreferencesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SongPreferencesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> songFormatId = const Value.absent(),
+                Value<double> zoomLevel = const Value.absent(),
+                Value<bool> isSplitViewEnabled = const Value.absent(),
+                Value<double> splitViewSecondaryZoom = const Value.absent(),
+                Value<String> viewMode = const Value.absent(),
+                Value<bool> useNashvilleNumbers = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SongPreferencesCompanion(
+                id: id,
+                songFormatId: songFormatId,
+                zoomLevel: zoomLevel,
+                isSplitViewEnabled: isSplitViewEnabled,
+                splitViewSecondaryZoom: splitViewSecondaryZoom,
+                viewMode: viewMode,
+                useNashvilleNumbers: useNashvilleNumbers,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String songFormatId,
+                Value<double> zoomLevel = const Value.absent(),
+                Value<bool> isSplitViewEnabled = const Value.absent(),
+                Value<double> splitViewSecondaryZoom = const Value.absent(),
+                Value<String> viewMode = const Value.absent(),
+                Value<bool> useNashvilleNumbers = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SongPreferencesCompanion.insert(
+                id: id,
+                songFormatId: songFormatId,
+                zoomLevel: zoomLevel,
+                isSplitViewEnabled: isSplitViewEnabled,
+                splitViewSecondaryZoom: splitViewSecondaryZoom,
+                viewMode: viewMode,
+                useNashvilleNumbers: useNashvilleNumbers,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$SongPreferencesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({songFormatId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (songFormatId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.songFormatId,
+                                referencedTable:
+                                    $$SongPreferencesTableReferences
+                                        ._songFormatIdTable(db),
+                                referencedColumn:
+                                    $$SongPreferencesTableReferences
+                                        ._songFormatIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$SongPreferencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$UnisonoDatabase,
+      $SongPreferencesTable,
+      SongPreference,
+      $$SongPreferencesTableFilterComposer,
+      $$SongPreferencesTableOrderingComposer,
+      $$SongPreferencesTableAnnotationComposer,
+      $$SongPreferencesTableCreateCompanionBuilder,
+      $$SongPreferencesTableUpdateCompanionBuilder,
+      (SongPreference, $$SongPreferencesTableReferences),
+      SongPreference,
+      PrefetchHooks Function({bool songFormatId})
+    >;
 typedef $$OutboxEntriesTableCreateCompanionBuilder =
     OutboxEntriesCompanion Function({
       required String operationId,
@@ -16121,6 +17243,8 @@ class $UnisonoDatabaseManager {
       );
   $$UserPreferencesTableTableManager get userPreferences =>
       $$UserPreferencesTableTableManager(_db, _db.userPreferences);
+  $$SongPreferencesTableTableManager get songPreferences =>
+      $$SongPreferencesTableTableManager(_db, _db.songPreferences);
   $$OutboxEntriesTableTableManager get outboxEntries =>
       $$OutboxEntriesTableTableManager(_db, _db.outboxEntries);
   $$ConflictsTableTableManager get conflicts =>

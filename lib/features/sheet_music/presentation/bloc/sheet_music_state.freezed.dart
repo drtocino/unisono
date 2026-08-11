@@ -128,12 +128,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String sheetId,  List<String> pagesSvgContent,  int currentPage,  int totalPages,  List<Annotation> annotations)?  viewing,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String sheetId,  String meiData,  double zoomLevel,  bool isSplitViewEnabled,  double splitViewSecondaryZoom,  List<Annotation> annotations)?  viewing,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Viewing() when viewing != null:
-return viewing(_that.sheetId,_that.pagesSvgContent,_that.currentPage,_that.totalPages,_that.annotations);case _Error() when error != null:
+return viewing(_that.sheetId,_that.meiData,_that.zoomLevel,_that.isSplitViewEnabled,_that.splitViewSecondaryZoom,_that.annotations);case _Error() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -152,12 +152,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String sheetId,  List<String> pagesSvgContent,  int currentPage,  int totalPages,  List<Annotation> annotations)  viewing,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String sheetId,  String meiData,  double zoomLevel,  bool isSplitViewEnabled,  double splitViewSecondaryZoom,  List<Annotation> annotations)  viewing,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
 return loading();case _Viewing():
-return viewing(_that.sheetId,_that.pagesSvgContent,_that.currentPage,_that.totalPages,_that.annotations);case _Error():
+return viewing(_that.sheetId,_that.meiData,_that.zoomLevel,_that.isSplitViewEnabled,_that.splitViewSecondaryZoom,_that.annotations);case _Error():
 return error(_that.message);case _:
   throw StateError('Unexpected subclass');
 
@@ -175,12 +175,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String sheetId,  List<String> pagesSvgContent,  int currentPage,  int totalPages,  List<Annotation> annotations)?  viewing,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String sheetId,  String meiData,  double zoomLevel,  bool isSplitViewEnabled,  double splitViewSecondaryZoom,  List<Annotation> annotations)?  viewing,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Viewing() when viewing != null:
-return viewing(_that.sheetId,_that.pagesSvgContent,_that.currentPage,_that.totalPages,_that.annotations);case _Error() when error != null:
+return viewing(_that.sheetId,_that.meiData,_that.zoomLevel,_that.isSplitViewEnabled,_that.splitViewSecondaryZoom,_that.annotations);case _Error() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -257,19 +257,14 @@ String toString() {
 
 
 class _Viewing implements SheetMusicState {
-  const _Viewing({required this.sheetId, required final  List<String> pagesSvgContent, required this.currentPage, required this.totalPages, required final  List<Annotation> annotations}): _pagesSvgContent = pagesSvgContent,_annotations = annotations;
+  const _Viewing({required this.sheetId, required this.meiData, this.zoomLevel = 1.0, this.isSplitViewEnabled = false, this.splitViewSecondaryZoom = 1.0, required final  List<Annotation> annotations}): _annotations = annotations;
   
 
  final  String sheetId;
- final  List<String> _pagesSvgContent;
- List<String> get pagesSvgContent {
-  if (_pagesSvgContent is EqualUnmodifiableListView) return _pagesSvgContent;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_pagesSvgContent);
-}
-
- final  int currentPage;
- final  int totalPages;
+ final  String meiData;
+@JsonKey() final  double zoomLevel;
+@JsonKey() final  bool isSplitViewEnabled;
+@JsonKey() final  double splitViewSecondaryZoom;
  final  List<Annotation> _annotations;
  List<Annotation> get annotations {
   if (_annotations is EqualUnmodifiableListView) return _annotations;
@@ -288,16 +283,16 @@ _$ViewingCopyWith<_Viewing> get copyWith => __$ViewingCopyWithImpl<_Viewing>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Viewing&&(identical(other.sheetId, sheetId) || other.sheetId == sheetId)&&const DeepCollectionEquality().equals(other._pagesSvgContent, _pagesSvgContent)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages)&&const DeepCollectionEquality().equals(other._annotations, _annotations));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Viewing&&(identical(other.sheetId, sheetId) || other.sheetId == sheetId)&&(identical(other.meiData, meiData) || other.meiData == meiData)&&(identical(other.zoomLevel, zoomLevel) || other.zoomLevel == zoomLevel)&&(identical(other.isSplitViewEnabled, isSplitViewEnabled) || other.isSplitViewEnabled == isSplitViewEnabled)&&(identical(other.splitViewSecondaryZoom, splitViewSecondaryZoom) || other.splitViewSecondaryZoom == splitViewSecondaryZoom)&&const DeepCollectionEquality().equals(other._annotations, _annotations));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,sheetId,const DeepCollectionEquality().hash(_pagesSvgContent),currentPage,totalPages,const DeepCollectionEquality().hash(_annotations));
+int get hashCode => Object.hash(runtimeType,sheetId,meiData,zoomLevel,isSplitViewEnabled,splitViewSecondaryZoom,const DeepCollectionEquality().hash(_annotations));
 
 @override
 String toString() {
-  return 'SheetMusicState.viewing(sheetId: $sheetId, pagesSvgContent: $pagesSvgContent, currentPage: $currentPage, totalPages: $totalPages, annotations: $annotations)';
+  return 'SheetMusicState.viewing(sheetId: $sheetId, meiData: $meiData, zoomLevel: $zoomLevel, isSplitViewEnabled: $isSplitViewEnabled, splitViewSecondaryZoom: $splitViewSecondaryZoom, annotations: $annotations)';
 }
 
 
@@ -308,7 +303,7 @@ abstract mixin class _$ViewingCopyWith<$Res> implements $SheetMusicStateCopyWith
   factory _$ViewingCopyWith(_Viewing value, $Res Function(_Viewing) _then) = __$ViewingCopyWithImpl;
 @useResult
 $Res call({
- String sheetId, List<String> pagesSvgContent, int currentPage, int totalPages, List<Annotation> annotations
+ String sheetId, String meiData, double zoomLevel, bool isSplitViewEnabled, double splitViewSecondaryZoom, List<Annotation> annotations
 });
 
 
@@ -325,13 +320,14 @@ class __$ViewingCopyWithImpl<$Res>
 
 /// Create a copy of SheetMusicState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? sheetId = null,Object? pagesSvgContent = null,Object? currentPage = null,Object? totalPages = null,Object? annotations = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? sheetId = null,Object? meiData = null,Object? zoomLevel = null,Object? isSplitViewEnabled = null,Object? splitViewSecondaryZoom = null,Object? annotations = null,}) {
   return _then(_Viewing(
 sheetId: null == sheetId ? _self.sheetId : sheetId // ignore: cast_nullable_to_non_nullable
-as String,pagesSvgContent: null == pagesSvgContent ? _self._pagesSvgContent : pagesSvgContent // ignore: cast_nullable_to_non_nullable
-as List<String>,currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
-as int,totalPages: null == totalPages ? _self.totalPages : totalPages // ignore: cast_nullable_to_non_nullable
-as int,annotations: null == annotations ? _self._annotations : annotations // ignore: cast_nullable_to_non_nullable
+as String,meiData: null == meiData ? _self.meiData : meiData // ignore: cast_nullable_to_non_nullable
+as String,zoomLevel: null == zoomLevel ? _self.zoomLevel : zoomLevel // ignore: cast_nullable_to_non_nullable
+as double,isSplitViewEnabled: null == isSplitViewEnabled ? _self.isSplitViewEnabled : isSplitViewEnabled // ignore: cast_nullable_to_non_nullable
+as bool,splitViewSecondaryZoom: null == splitViewSecondaryZoom ? _self.splitViewSecondaryZoom : splitViewSecondaryZoom // ignore: cast_nullable_to_non_nullable
+as double,annotations: null == annotations ? _self._annotations : annotations // ignore: cast_nullable_to_non_nullable
 as List<Annotation>,
   ));
 }

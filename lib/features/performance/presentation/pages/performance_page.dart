@@ -8,6 +8,7 @@ import 'package:unisono/features/songbook/domain/repositories/song_repository.da
 import 'package:unisono/features/chord_chart/presentation/widgets/chord_editor.dart';
 import 'package:unisono/features/chord_chart/presentation/bloc/chord_chart_bloc.dart';
 import 'package:unisono/features/lyrics/presentation/widgets/lyric_editor_field.dart';
+import 'package:unisono/features/sheet_music/presentation/widgets/notemus_viewer.dart';
 import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_bloc.dart';
 import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_state.dart';
 import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_event.dart';
@@ -183,10 +184,9 @@ class _PerformancePageState extends State<PerformancePage> with SingleTickerProv
                                                       return sheetState.maybeMap(
                                                         viewing: (viewingState) => SizedBox(
                                                           height: 800,
-                                                          child: SheetMusicCanvas(
-                                                            svgString: viewingState.pagesSvgContent.isNotEmpty
-                                                                ? viewingState.pagesSvgContent[viewingState.currentPage - 1]
-                                                                : '',
+                                                          child: NotemusViewer(
+                                                            meiData: viewingState.meiData,
+                                                            zoomLevel: viewingState.zoomLevel,
                                                           ),
                                                         ),
                                                         loading: (_) => const Center(child: CircularProgressIndicator(color: Colors.white)),

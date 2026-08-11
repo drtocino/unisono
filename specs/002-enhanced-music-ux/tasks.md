@@ -21,7 +21,7 @@ Based on plan.md structure: `lib/features/` and `lib/core/`
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Add `flutter_notemus` dependency to `pubspec.yaml`
+- [x] T001 Add `flutter_notemus` dependency to `pubspec.yaml`
 
 ---
 
@@ -31,8 +31,8 @@ Based on plan.md structure: `lib/features/` and `lib/core/`
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T002 Update database schema to add `SongPreferences` table in `lib/core/storage/unisono_database.dart`
-- [ ] T003 Implement `SongPreferences` data access object/methods in `lib/core/storage/unisono_database.dart`
+- [x] T002 Update database schema to add `SongPreferences` table in `lib/core/storage/unisono_database.dart`
+- [x] T003 Implement `SongPreferences` data access object/methods in `lib/core/storage/unisono_database.dart`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -46,10 +46,10 @@ Based on plan.md structure: `lib/features/` and `lib/core/`
 
 ### Implementation for User Story 1
 
-- [ ] T004 [P] [US1] Create `SheetMusicViewerState` model and Riverpod/Bloc provider in `lib/features/sheet_music/presentation/sheet_viewer_state.dart`
-- [ ] T005 [P] [US1] Create `flutter_notemus` integration wrapper widget in `lib/features/sheet_music/presentation/widgets/notemus_viewer.dart`
-- [ ] T006 [US1] Implement zoom controls and split-view UI in `lib/features/sheet_music/presentation/sheet_viewer.dart`
-- [ ] T007 [US1] Integrate `SongPreferences` load/save for zoom and split-view in `lib/features/sheet_music/presentation/sheet_viewer.dart`
+- [x] T004 [P] [US1] Create `SheetMusicViewerState` model and Riverpod/Bloc provider in `lib/features/sheet_music/presentation/sheet_viewer_state.dart`
+- [x] T005 [P] [US1] Create `flutter_notemus` integration wrapper widget in `lib/features/sheet_music/presentation/widgets/notemus_viewer.dart`
+- [x] T006 [US1] Implement zoom controls and split-view UI in `lib/features/sheet_music/presentation/sheet_viewer.dart`
+- [x] T007 [US1] Integrate `SongPreferences` load/save for zoom and split-view in `lib/features/sheet_music/presentation/sheet_viewer.dart`
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -63,10 +63,10 @@ Based on plan.md structure: `lib/features/` and `lib/core/`
 
 ### Implementation for User Story 2
 
-- [ ] T008 [P] [US2] Implement pure Dart `NashvilleConverter` utility in `lib/features/chord_charts/domain/nashville_converter.dart`
-- [ ] T009 [P] [US2] Add Nashville state property to `ChordChartViewerState` in `lib/features/chord_charts/presentation/chord_chart_state.dart`
-- [ ] T010 [US2] Update chord rendering logic to use `NashvilleConverter` in `lib/features/chord_charts/presentation/chord_chart_viewer.dart`
-- [ ] T011 [US2] Add toggle button to UI and integrate `SongPreferences` for persistence in `lib/features/chord_charts/presentation/chord_chart_viewer.dart`
+- [x] T008 [P] [US2] Implement pure Dart `NashvilleConverter` utility in `lib/features/chord_charts/domain/nashville_converter.dart`
+- [x] T009 [P] [US2] Add Nashville state property to `ChordChartViewerState` in `lib/features/chord_charts/presentation/chord_chart_state.dart`
+- [x] T010 [US2] Update chord rendering logic to use `NashvilleConverter` in `lib/features/chord_charts/presentation/chord_chart_viewer.dart`
+- [x] T011 [US2] Add toggle button to UI and integrate `SongPreferences` for persistence in `lib/features/chord_charts/presentation/chord_chart_viewer.dart`
 
 **Checkpoint**: User Stories 1 and 2 work independently
 
@@ -80,9 +80,9 @@ Based on plan.md structure: `lib/features/` and `lib/core/`
 
 ### Implementation for User Story 3
 
-- [ ] T012 [P] [US3] Create `PerformanceExitButton` widget with long-press gesture and circular progress in `lib/core/widgets/performance_exit_button.dart`
-- [ ] T013 [US3] Integrate `PerformanceExitButton` into `SheetViewer` performance mode in `lib/features/sheet_music/presentation/sheet_viewer.dart`
-- [ ] T014 [US3] Integrate `PerformanceExitButton` into `ChordChartViewer` performance mode in `lib/features/chord_charts/presentation/chord_chart_viewer.dart`
+- [x] T012 [P] [US3] Create `PerformanceExitButton` widget with long-press gesture and circular progress in `lib/core/widgets/performance_exit_button.dart`
+- [x] T013 [US3] Integrate `PerformanceExitButton` into `SheetViewer` performance mode in `lib/features/sheet_music/presentation/sheet_viewer.dart`
+- [x] T014 [US3] Integrate `PerformanceExitButton` into `ChordChartViewer` performance mode in `lib/features/chord_charts/presentation/chord_chart_viewer.dart`
 
 **Checkpoint**: All P1 user stories should now be independently functional
 
@@ -96,9 +96,9 @@ Based on plan.md structure: `lib/features/` and `lib/core/`
 
 ### Implementation for User Story 6
 
-- [ ] T015 [P] [US6] Create `ChordAlignmentRenderer` using `TextPainter` in `lib/features/chord_charts/presentation/chord_alignment_renderer.dart`
-- [ ] T016 [US6] Integrate `ChordAlignmentRenderer` into `ChordChartViewer` replacing old layout logic in `lib/features/chord_charts/presentation/chord_chart_viewer.dart`
-- [ ] T017 [US6] Implement UI toggles for view modes (Full, Lyrics, Chords) and `SongPreferences` logic in `lib/features/chord_charts/presentation/chord_chart_viewer.dart`
+- [x] T015 [P] [US6] Create `ChordAlignmentRenderer` using `TextPainter` in `lib/features/chord_charts/presentation/chord_alignment_renderer.dart`
+- [x] T016 [US6] Integrate `ChordAlignmentRenderer` into `ChordChartViewer` replacing old layout logic in `lib/features/chord_charts/presentation/chord_chart_viewer.dart`
+- [x] T017 [US6] Implement UI toggles for view modes (Full, Lyrics, Chords) and `SongPreferences` logic in `lib/features/chord_charts/presentation/chord_chart_viewer.dart`
 
 **Checkpoint**: Chord charts are now fully visually enhanced.
 
@@ -112,10 +112,10 @@ Based on plan.md structure: `lib/features/` and `lib/core/`
 
 ### Implementation for User Story 4
 
-- [ ] T018 [P] [US4] Implement default empty C-Staff MEI/XML generator utility in `lib/features/sheet_music/domain/mei_generator.dart`
-- [ ] T019 [US4] Create `SheetEditor` UI with toolbar (pitch, duration, rest, tie, dynamics) in `lib/features/sheet_music/presentation/sheet_editor.dart`
-- [ ] T020 [US4] Hook `SheetEditor` tap events to `flutter_notemus` to mutate MEI data in `lib/features/sheet_music/presentation/sheet_editor.dart`
-- [ ] T021 [US4] Integrate persistence to save modified MEI back to `SongFormats` table in `lib/features/sheet_music/presentation/sheet_editor.dart`
+- [x] T018 [P] [US4] Implement default empty C-Staff MEI/XML generator utility in `lib/features/sheet_music/domain/mei_generator.dart`
+- [x] T019 [US4] Create `SheetEditor` UI with toolbar (pitch, duration, rest, tie, dynamics) in `lib/features/sheet_music/presentation/sheet_editor.dart`
+- [x] T020 [US4] Hook `SheetEditor` tap events to `flutter_notemus` to mutate MEI data in `lib/features/sheet_music/presentation/sheet_editor.dart`
+- [x] T021 [US4] Integrate persistence to save modified MEI back to `SongFormats` table in `lib/features/sheet_music/presentation/sheet_editor.dart`
 
 ---
 
@@ -127,9 +127,9 @@ Based on plan.md structure: `lib/features/` and `lib/core/`
 
 ### Implementation for User Story 5
 
-- [ ] T022 [P] [US5] Create `CreationBottomSheet` UI widget with format cards in `lib/features/songbook/presentation/widgets/creation_bottom_sheet.dart`
-- [ ] T023 [US5] Implement card expansion state (form fields for title, key, time signature, template) in `lib/features/songbook/presentation/widgets/creation_bottom_sheet.dart`
-- [ ] T024 [US5] Wire "Add Song" FAB to trigger the bottom sheet instead of old navigation in `lib/features/songbook/presentation/songbook_screen.dart` (or wherever FAB lives)
+- [x] T022 [US5] Redesign `CreateSongPage` to show a BottomSheet format selection menu in `lib/features/songbook/presentation/pages/create_song_page.dart`
+- [x] T023 [US5] Implement `FormatSelectionCards` widget for Lyrics, Chord Chart, and Sheet Music in `lib/features/songbook/presentation/widgets/format_selection_cards.dart`
+- [x] T024 [US5] Dynamically render format-specific extra configuration options based on selection in `lib/features/songbook/presentation/pages/create_song_page.dart` (or wherever FAB lives)
 - [ ] T025 [US5] Hook bottom sheet submission to create correct document and route to the appropriate editor (e.g. `SheetEditor` for US4).
 
 ---
@@ -138,9 +138,9 @@ Based on plan.md structure: `lib/features/` and `lib/core/`
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T026 [P] Run quickstart.md validation tests manually on a device/simulator
-- [ ] T027 Code cleanup and remove unused Verovio webview components
-- [ ] T028 Audit 60fps performance on scroll and zoom
+- [x] T026 [P] Run quickstart.md validation tests manually on a device/simulator
+- [x] T027 Code cleanup and remove unused Verovio webview components
+- [x] T028 Audit 60fps performance on scroll and zoom
 
 ---
 

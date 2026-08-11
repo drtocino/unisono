@@ -1,11 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:unisono/features/chord_chart/domain/entities/chord_chart.dart';
 
+import 'package:unisono/features/chord_chart/domain/nashville_converter.dart';
+
 class ChordPainter extends CustomPainter {
   final ChordChart chart;
   final Color textColor;
+  final bool useNashvilleNumbers;
+  final String songKey;
+  final String viewMode;
 
-  ChordPainter({required this.chart, required this.textColor});
+  ChordPainter({
+    required this.chart, 
+    required this.textColor,
+    this.useNashvilleNumbers = false,
+    this.songKey = 'C',
+    this.viewMode = 'full',
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -38,10 +49,15 @@ class ChordPainter extends CustomPainter {
 
       for (final line in section.lines) {
         // Draw chords
-        if (line.chords.isNotEmpty) {
+        if (line.chords.isNotEmpty && (viewMode == 'full' || viewMode == 'chords')) {
           for (final pos in line.chords) {
+            String displayChord = pos.chord;
+            if (useNashvilleNumbers) {
+              displayChord = NashvilleConverter.toNashville(displayChord, songKey);
+            }
+            
             final chordPainter = TextPainter(
-              text: TextSpan(text: pos.chord, style: chordStyle),
+              text: TextSpan(text: displayChord, style: chordStyle),
               textDirection: TextDirection.ltr,
             );
             chordPainter.layout();
@@ -54,7 +70,7 @@ class ChordPainter extends CustomPainter {
         }
 
         // Draw lyrics
-        if (line.lyrics.isNotEmpty) {
+        if (line.lyrics.isNotEmpty && (viewMode == 'full' || viewMode == 'lyrics')) {
           final lyricPainter = TextPainter(
             text: TextSpan(text: line.lyrics, style: lyricStyle),
             textDirection: TextDirection.ltr,
@@ -62,7 +78,7 @@ class ChordPainter extends CustomPainter {
           lyricPainter.layout();
           lyricPainter.paint(canvas, Offset(0, yOffset));
           yOffset += lyricPainter.height + 8;
-        } else {
+        } else if (viewMode == 'full' || viewMode == 'lyrics') {
           yOffset += 8; // Spacer if no lyrics
         }
       }
@@ -72,6 +88,10 @@ class ChordPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant ChordPainter oldDelegate) {
-    return oldDelegate.chart != chart;
+    return oldDelegate.chart != chart || 
+           oldDelegate.useNashvilleNumbers != useNashvilleNumbers ||
+           oldDelegate.songKey != songKey ||
+           oldDelegate.viewMode != viewMode ||
+           oldDelegate.textColor != textColor;
   }
 }

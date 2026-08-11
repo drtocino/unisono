@@ -9,9 +9,10 @@ class SheetMusicState with _$SheetMusicState {
   const factory SheetMusicState.loading() = _Loading;
   const factory SheetMusicState.viewing({
     required String sheetId,
-    required List<String> pagesSvgContent,
-    required int currentPage,
-    required int totalPages,
+    required String meiData,
+    @Default(1.0) double zoomLevel,
+    @Default(false) bool isSplitViewEnabled,
+    @Default(1.0) double splitViewSecondaryZoom,
     required List<Annotation> annotations,
   }) = _Viewing;
   const factory SheetMusicState.error(String message) = _Error;

@@ -1,51 +1,65 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-
 import 'sheet_music_event.dart';
 import 'sheet_music_state.dart';
-import '../../domain/repositories/sheet_music_ports.dart';
+import 'package:unisono/core/storage/unisono_database.dart';
+import '../../domain/repositories/annotation_repository.dart';
 
 @injectable
 class SheetMusicBloc extends Bloc<SheetMusicEvent, SheetMusicState> {
-  final SheetMusicRenderPort renderPort;
   final AnnotationRepository annotationRepository;
+  final UnisonoDatabase database;
 
   SheetMusicBloc({
-    required this.renderPort,
     required this.annotationRepository,
+    required this.database,
   }) : super(const SheetMusicState.initial()) {
     on<SheetMusicEvent>((event, emit) async {
       await event.map(
         loadFileContent: (e) async {
           emit(const SheetMusicState.loading());
           try {
-            final rendered = await renderPort.renderSheet(e.rawData);
-            if (rendered == null) {
-              emit(const SheetMusicState.error('Failed to parse sheet music data'));
-              return;
-            }
-            final annotations = await annotationRepository.getAnnotationsForSheet(e.sheetId);
+            final annotations = await annotationRepository.getAnnotations(e.sheetId);
+            final prefs = await database.getSongPreferences(e.sheetId);
 
+            // Temporarily bypassing the renderPort since flutter_notemus will render natively
             emit(SheetMusicState.viewing(
               sheetId: e.sheetId,
-              pagesSvgContent: rendered.pages,
-              currentPage: 1,
-              totalPages: rendered.totalPages,
+              meiData: e.rawData,
               annotations: annotations,
+              zoomLevel: prefs.zoomLevel,
+              isSplitViewEnabled: prefs.isSplitViewEnabled,
+              splitViewSecondaryZoom: prefs.splitViewSecondaryZoom,
             ));
           } catch (error) {
             emit(const SheetMusicState.error('Failed to parse sheet music data'));
           }
         },
-        changePage: (e) async {
+        changeZoom: (e) async {
           await state.mapOrNull(
             viewing: (viewingState) async {
-              if (e.page < 1 || e.page > viewingState.totalPages) return;
-              if (e.page == viewingState.currentPage) return;
-              
-              emit(viewingState.copyWith(
-                currentPage: e.page,
-              ));
+              emit(viewingState.copyWith(zoomLevel: e.zoom));
+              final prefs = await database.getSongPreferences(viewingState.sheetId);
+              await database.updateSongPreference(prefs.copyWith(zoomLevel: e.zoom));
+            },
+          );
+        },
+        toggleSplitView: (e) async {
+          await state.mapOrNull(
+            viewing: (viewingState) async {
+              final newValue = !viewingState.isSplitViewEnabled;
+              emit(viewingState.copyWith(isSplitViewEnabled: newValue));
+              final prefs = await database.getSongPreferences(viewingState.sheetId);
+              await database.updateSongPreference(prefs.copyWith(isSplitViewEnabled: newValue));
+            },
+          );
+        },
+        changeSecondaryZoom: (e) async {
+          await state.mapOrNull(
+            viewing: (viewingState) async {
+              emit(viewingState.copyWith(splitViewSecondaryZoom: e.zoom));
+              final prefs = await database.getSongPreferences(viewingState.sheetId);
+              await database.updateSongPreference(prefs.copyWith(splitViewSecondaryZoom: e.zoom));
             },
           );
         },

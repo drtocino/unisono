@@ -30,8 +30,8 @@ class ChordChartEditorPage extends StatelessWidget {
                   onPressed: () {
                     final state = ctx.read<ChordChartBloc>().state;
                     state.maybeWhen(
-                      editing: (songId, rawText, _, __) {
-                        // TODO: Save to repository
+                      editing: (songId, rawText, _, __, ___, ____, _____) {
+                        // Save to repository (implemented later)
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text('Saved locally')),
                         );

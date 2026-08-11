@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/chord_chart_bloc.dart';
-import 'chord_painter.dart';
+import 'chord_alignment_renderer.dart';
 
 class ChordEditor extends StatefulWidget {
   final String songId;
   final String initialText;
   final bool readOnly;
+  final String songKey;
 
   const ChordEditor({
     super.key,
     required this.songId,
     required this.initialText,
     this.readOnly = false,
+    this.songKey = 'C',
   });
 
   @override
@@ -27,7 +29,7 @@ class _ChordEditorState extends State<ChordEditor> {
     super.initState();
     _controller = TextEditingController(text: widget.initialText);
     context.read<ChordChartBloc>().add(
-      ChordChartEvent.loadChart(widget.songId, widget.initialText),
+      ChordChartEvent.loadChart(widget.songId, widget.initialText, songKey: widget.songKey),
     );
   }
 
@@ -57,7 +59,7 @@ class _ChordEditorState extends State<ChordEditor> {
               BlocBuilder<ChordChartBloc, ChordChartState>(
                 builder: (context, state) {
                   return state.maybeWhen(
-                    editing: (songId, rawText, parsedChart, steps) => Text(
+                    editing: (songId, rawText, parsedChart, steps, nashville, viewMode, key) => Text(
                       steps > 0 ? '+$steps' : '$steps',
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
@@ -70,6 +72,39 @@ class _ChordEditorState extends State<ChordEditor> {
                 onPressed: () => context.read<ChordChartBloc>().add(
                   const ChordChartEvent.transpose(1),
                 ),
+              ),
+              const Spacer(),
+              BlocBuilder<ChordChartBloc, ChordChartState>(
+                builder: (context, state) {
+                  return state.maybeWhen(
+                    editing: (songId, rawText, parsedChart, steps, nashville, viewMode, key) {
+                      return Row(
+                        children: [
+                          FilterChip(
+                            label: const Text('Nashville'),
+                            selected: nashville,
+                            onSelected: (_) => context.read<ChordChartBloc>().add(const ChordChartEvent.toggleNashville()),
+                          ),
+                          const SizedBox(width: 8),
+                          DropdownButton<String>(
+                            value: viewMode,
+                            items: const [
+                              DropdownMenuItem(value: 'full', child: Text('Full')),
+                              DropdownMenuItem(value: 'lyrics', child: Text('Lyrics Only')),
+                              DropdownMenuItem(value: 'chords', child: Text('Chords Only')),
+                            ],
+                            onChanged: (val) {
+                              if (val != null) {
+                                context.read<ChordChartBloc>().add(ChordChartEvent.changeViewMode(val));
+                              }
+                            },
+                          ),
+                        ],
+                      );
+                    },
+                    orElse: () => const SizedBox.shrink(),
+                  );
+                },
               ),
             ],
           ),
@@ -125,17 +160,20 @@ class _ChordEditorState extends State<ChordEditor> {
           builder: (context, state) {
             return state.when(
               initial: () => const Center(child: CircularProgressIndicator()),
-              editing: (songId, rawText, chart, steps) {
+              editing: (songId, rawText, chart, steps, nashville, viewMode, key) {
                 return CustomPaint(
                   size: const Size(
                     double.infinity,
                     2000,
                   ), // Height is an approximation for scrolling
-                  painter: ChordPainter(
+                  painter: ChordAlignmentRenderer(
                     chart: chart,
                     textColor:
                         Theme.of(context).textTheme.bodyMedium?.color ??
                         Colors.black,
+                    useNashvilleNumbers: nashville,
+                    songKey: key,
+                    viewMode: viewMode,
                   ),
                 );
               },

@@ -7,15 +7,30 @@ import 'package:unisono/features/lyrics/domain/usecases/parse_lyrics.dart';
 import 'package:unisono/features/lyrics/data/engines/lyric_parser.dart';
 import 'package:unisono/features/song_linking/domain/usecases/propagate_format_edits.dart';
 import 'package:unisono/features/songbook/domain/repositories/song_repository.dart';
-
+import 'package:unisono/features/song_linking/domain/repositories/linking_repository.dart';
+import 'package:fpdart/fpdart.dart';
 class FakeSongRepository implements SongRepository {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class FakePropagateFormatEdits extends PropagateFormatEdits {
+  FakePropagateFormatEdits() : super(FakeLinkingRepository());
+
+  @override
+  Future<Either<String, Unit>> call(String sourceSongId, String newLyrics) async {
+    return const Right(unit);
+  }
+}
+
+class FakeLinkingRepository implements LinkingRepository {
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class FakeAutoSaveLyrics extends AutoSaveLyrics {
   FakeAutoSaveLyrics()
-    : super(FakeSongRepository(), GetIt.I<PropagateFormatEdits>());
+    : super(FakeSongRepository(), FakePropagateFormatEdits());
   int calls = 0;
 
   @override

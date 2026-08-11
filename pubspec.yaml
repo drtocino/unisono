@@ -38,7 +38,6 @@ dependencies:
   flutter_bloc: ^9.1.1
   get_it: any
   injectable: any
-  verovio_flutter: ^0.3.3
   path_provider: ^2.1.6
   fpdart: ^1.2.0
   dio: ^5.10.0
@@ -56,6 +55,7 @@ dependencies:
   json_annotation: ^4.9.0
   xml: ^6.6.1
   webview_flutter: ^4.14.1
+  flutter_notemus: ^2.6.0
 
 dev_dependencies:
   flutter_test:

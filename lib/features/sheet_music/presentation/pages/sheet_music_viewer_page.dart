@@ -8,7 +8,7 @@ import 'package:file_picker/file_picker.dart';
 import '../bloc/sheet_music_bloc.dart';
 import '../bloc/sheet_music_event.dart';
 import '../bloc/sheet_music_state.dart';
-import '../widgets/sheet_music_canvas.dart';
+import '../widgets/notemus_viewer.dart';
 import '../widgets/annotation_overlay.dart';
 
 class SheetMusicViewerPage extends StatelessWidget {
@@ -72,47 +72,82 @@ class _SheetMusicViewerView extends StatelessWidget {
               child: CircularProgressIndicator(),
             ),
             viewing: (viewingState) {
-              return Stack(
+              return Column(
                 children: [
-                  SheetMusicCanvas(
-                    svgString: viewingState.pagesSvgContent.isNotEmpty
-                        ? viewingState.pagesSvgContent[viewingState.currentPage - 1]
-                        : '',
-                    overlay: AnnotationOverlay(annotations: viewingState.annotations),
-                  ),
-                  Positioned(
-                    bottom: 16,
-                    right: 16,
-                    child: Card(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            IconButton(
-                              icon: const Icon(Icons.chevron_left),
-                              onPressed: viewingState.currentPage > 1
-                                  ? () => context.read<SheetMusicBloc>().add(
-                                        SheetMusicEvent.changePage(viewingState.currentPage - 1),
-                                      )
-                                  : null,
-                            ),
-                            Text(
-                              'Page ${viewingState.currentPage} / ${viewingState.totalPages}',
-                              style: Theme.of(context).textTheme.bodyLarge,
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.chevron_right),
-                              onPressed: viewingState.currentPage < viewingState.totalPages
-                                  ? () => context.read<SheetMusicBloc>().add(
-                                        SheetMusicEvent.changePage(viewingState.currentPage + 1),
-                                      )
-                                  : null,
-                            ),
-                          ],
+                  // Toolbar for View Controls
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    color: Theme.of(context).cardColor,
+                    child: Row(
+                      children: [
+                        const Text('Zoom:'),
+                        Expanded(
+                          child: Slider(
+                            value: viewingState.zoomLevel,
+                            min: 0.25,
+                            max: 4.0,
+                            onChanged: (val) {
+                              context.read<SheetMusicBloc>().add(SheetMusicEvent.changeZoom(val));
+                            },
+                          ),
                         ),
-                      ),
+                        IconButton(
+                          icon: Icon(viewingState.isSplitViewEnabled ? Icons.splitscreen : Icons.splitscreen_outlined),
+                          tooltip: 'Toggle Split View',
+                          onPressed: () {
+                            context.read<SheetMusicBloc>().add(const SheetMusicEvent.toggleSplitView());
+                          },
+                        ),
+                      ],
                     ),
+                  ),
+                  Expanded(
+                    child: viewingState.isSplitViewEnabled
+                        ? Row(
+                            children: [
+                              Expanded(
+                                child: Stack(
+                                  children: [
+                                    NotemusViewer(
+                                      meiData: viewingState.meiData,
+                                      zoomLevel: viewingState.zoomLevel,
+                                    ),
+                                    AnnotationOverlay(annotations: viewingState.annotations),
+                                  ],
+                                ),
+                              ),
+                              const VerticalDivider(width: 1),
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    Slider(
+                                      value: viewingState.splitViewSecondaryZoom,
+                                      min: 0.25,
+                                      max: 4.0,
+                                      onChanged: (val) {
+                                        context.read<SheetMusicBloc>().add(SheetMusicEvent.changeSecondaryZoom(val));
+                                      },
+                                    ),
+                                    Expanded(
+                                      child: NotemusViewer(
+                                        meiData: viewingState.meiData,
+                                        zoomLevel: viewingState.splitViewSecondaryZoom,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          )
+                        : Stack(
+                            children: [
+                              NotemusViewer(
+                                meiData: viewingState.meiData,
+                                zoomLevel: viewingState.zoomLevel,
+                              ),
+                              AnnotationOverlay(annotations: viewingState.annotations),
+                            ],
+                          ),
                   ),
                 ],
               );

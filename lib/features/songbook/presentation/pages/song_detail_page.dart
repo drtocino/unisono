@@ -15,7 +15,7 @@ import 'package:unisono/features/lyrics/presentation/widgets/lyric_section_navig
 import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_bloc.dart';
 import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_event.dart';
 import 'package:unisono/features/sheet_music/presentation/bloc/sheet_music_state.dart';
-import 'package:unisono/features/sheet_music/presentation/widgets/sheet_music_canvas.dart';
+import 'package:unisono/features/sheet_music/presentation/widgets/notemus_viewer.dart';
 import 'package:unisono/features/sheet_music/presentation/widgets/annotation_overlay.dart';
 import 'package:unisono/features/song_linking/presentation/widgets/link_formats_dialog.dart';
 import 'package:unisono/features/song_linking/domain/usecases/link_formats.dart';
@@ -337,56 +337,12 @@ class _SongDetailLoaderState extends State<_SongDetailLoader>
                     const Center(child: CircularProgressIndicator()),
                 viewing: (viewingState) => Stack(
                   children: [
-                    SheetMusicCanvas(
-                      svgString: viewingState.pagesSvgContent.isNotEmpty
-                          ? viewingState
-                                .pagesSvgContent[viewingState.currentPage - 1]
-                          : '',
-                      overlay: AnnotationOverlay(
-                        annotations: viewingState.annotations,
-                      ),
+                    NotemusViewer(
+                      meiData: viewingState.meiData,
+                      zoomLevel: viewingState.zoomLevel,
                     ),
-                    Positioned(
-                      bottom: 16,
-                      right: 16,
-                      child: Card(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8.0,
-                            vertical: 4.0,
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                icon: const Icon(Icons.chevron_left),
-                                onPressed: viewingState.currentPage > 1
-                                    ? () => context.read<SheetMusicBloc>().add(
-                                        SheetMusicEvent.changePage(
-                                          viewingState.currentPage - 1,
-                                        ),
-                                      )
-                                    : null,
-                              ),
-                              Text(
-                                'Page ${viewingState.currentPage} / ${viewingState.totalPages}',
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.chevron_right),
-                                onPressed:
-                                    viewingState.currentPage <
-                                        viewingState.totalPages
-                                    ? () => context.read<SheetMusicBloc>().add(
-                                        SheetMusicEvent.changePage(
-                                          viewingState.currentPage + 1,
-                                        ),
-                                      )
-                                    : null,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                    AnnotationOverlay(
+                      annotations: viewingState.annotations,
                     ),
                   ],
                 ),
